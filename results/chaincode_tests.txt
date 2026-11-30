@@ -1,0 +1,15 @@
+ok  	github.com/phantomtrace/chaincode/core	0.006s
+=== RUN   TestAnchorChainSignedByPythonCollector
+--- PASS: TestAnchorChainSignedByPythonCollector (0.00s)
+=== RUN   TestAnchorRejections
+--- PASS: TestAnchorRejections (0.00s)
+=== RUN   TestKeyRotationNeedsSecondOrganization
+--- PASS: TestKeyRotationNeedsSecondOrganization (0.00s)
+=== RUN   TestVerificationResultSetByChaincode
+--- PASS: TestVerificationResultSetByChaincode (0.00s)
+=== RUN   TestReadScopeAndHistory
+--- PASS: TestReadScopeAndHistory (0.00s)
+=== RUN   TestRevokeStopsAnchoring
+--- PASS: TestRevokeStopsAnchoring (0.00s)
+PASS
+ok  	github.com/phantomtrace/chaincode/core	0.007s

@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Go
+chaincode/vendor/
+chaincode/chaincode
+chaincode/phantomtrace
+*.exe
+*.test
+*.out
+
+# Fabric / Caliper artifacts
+*.tar.gz
+wallet/
+organizations/
+crypto-config/
+*_sk
+*.key
+caliper-workspace/report.html
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

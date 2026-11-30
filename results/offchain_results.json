@@ -1,0 +1,94 @@
+{
+  "setup": {
+    "batches": 50,
+    "eventsPerBatch": 1000,
+    "trialsPerAttack": 100,
+    "seed": 2026,
+    "cpu": "x86_64",
+    "python": "3.13.18"
+  },
+  "attacks": [
+    {
+      "attack": "Modify one byte in one event",
+      "trials": 100,
+      "detected": 100,
+      "localized": 100,
+      "falsePositiveBatches": 0
+    },
+    {
+      "attack": "Delete 15 consecutive events",
+      "trials": 100,
+      "detected": 100,
+      "localized": 100,
+      "falsePositiveBatches": 0
+    },
+    {
+      "attack": "Insert one forged event",
+      "trials": 100,
+      "detected": 100,
+      "localized": 100,
+      "falsePositiveBatches": 0
+    },
+    {
+      "attack": "Swap the order of two events",
+      "trials": 100,
+      "detected": 100,
+      "localized": 100,
+      "falsePositiveBatches": 0
+    },
+    {
+      "attack": "Rewrite a whole batch",
+      "trials": 100,
+      "detected": 100,
+      "localized": 100,
+      "falsePositiveBatches": 0
+    },
+    {
+      "attack": "Delete a whole batch",
+      "trials": 100,
+      "detected": 100,
+      "localized": 100,
+      "falsePositiveBatches": 0
+    },
+    {
+      "attack": "Delete the last 1-5 batches",
+      "trials": 100,
+      "detected": 100,
+      "localized": 100,
+      "falsePositiveBatches": 0
+    },
+    {
+      "attack": "No tampering (control)",
+      "trials": 100,
+      "detected": null,
+      "localized": null,
+      "falsePositiveBatches": 0
+    }
+  ],
+  "collectorMsPerBatch": {
+    "mean": 1.519,
+    "p95": 2.072,
+    "max": 7.837
+  },
+  "verifyMsPerBatch": {
+    "mean": 1.217,
+    "p95": 1.302,
+    "max": 2.406
+  },
+  "verifyAll50BatchesMs": 60.9,
+  "proofHashes": 10,
+  "proofBytes": 320,
+  "proofGenMs": {
+    "mean": 1.241,
+    "p95": 1.412,
+    "max": 2.93
+  },
+  "proofVerifyMs": {
+    "mean": 0.016,
+    "p95": 0.025,
+    "max": 0.044
+  },
+  "rawLogBytes": 4917313,
+  "anchorBytes": 671,
+  "onChainBytesFor50Batches": 33550
+}

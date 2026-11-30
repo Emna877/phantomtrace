@@ -1,0 +1,46 @@
+{
+  "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEb/VQ2xSN1W59D8vdWkmxT3v+q6WW\nobbBjhUi9YzDV4H7MlYr4i0cCF1TXz5tFxHvxrmLbCyyGN2ANkTX+DNQFQ==\n-----END PUBLIC KEY-----\n",
+  "rotatedKeyPem": "-----BEGIN PUBLIC KEY-----\nMFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE+K6+mIkAxRdQeVbzQLDYVZJS0CXT\nS6xl3MMwmhNogNWz+fAiM+f3bbz4JYaxt6oXM8ZcIazMGuKjMURND4R+mA==\n-----END PUBLIC KEY-----\n",
+  "anchors": [
+    {
+      "sourceId": "web-01",
+      "batchNumber": 1,
+      "firstEvent": 1,
+      "lastEvent": 1000,
+      "merkleRoot": "d3ed841c6fe37f4f95012f848db4b3e5e6688b1beb2edbbcad1181b5ee4f74d6",
+      "previousRoot": "0000000000000000000000000000000000000000000000000000000000000000",
+      "collectedAt": "2026-11-29T10:00:00Z",
+      "collectorSignature": "304502205df79a067e5f3f8df5c0cfefdbbc05ee9dcec2771b77be4d3a36c1409ec1f0a2022100b640ebe94ed2cf656c22992c3191b62afe4b5447f7393f24edc5e6623f5fddc5"
+    },
+    {
+      "sourceId": "web-01",
+      "batchNumber": 2,
+      "firstEvent": 1001,
+      "lastEvent": 2000,
+      "merkleRoot": "82d4c09a5006643db1c17405e22ee67de7151f4f1bdbd3815cd8a7712e30d4bb",
+      "previousRoot": "d3ed841c6fe37f4f95012f848db4b3e5e6688b1beb2edbbcad1181b5ee4f74d6",
+      "collectedAt": "2026-11-29T10:05:00Z",
+      "collectorSignature": "3046022100e47842fc2010c366a417abe623433668d8638ce89d2ec06684935a7a51e8ecf6022100d620af98c441d3cda454e5126d1c60638316d80ec63f32ade7362b1dc6f421ce"
+    },
+    {
+      "sourceId": "web-01",
+      "batchNumber": 3,
+      "firstEvent": 2001,
+      "lastEvent": 2437,
+      "merkleRoot": "d66414c9150511fefba93d26e3fc2dcf907231ab084fd0a77fb993e5666a7914",
+      "previousRoot": "82d4c09a5006643db1c17405e22ee67de7151f4f1bdbd3815cd8a7712e30d4bb",
+      "collectedAt": "2026-11-29T10:10:00Z",
+      "collectorSignature": "304402205057e024a2d7aee8bd0799f1fb94799bf9d9439095548b6d0b64c3bbc59b034a022042cf0ae2f9116901ddcbccf3d2068ccf4135c1d35c3c935f94ae0b76dfd0ce38"
+    },
+    {
+      "sourceId": "web-01",
+      "batchNumber": 4,
+      "firstEvent": 2438,
+      "lastEvent": 2438,
+      "merkleRoot": "f1aca77e3809a5bfb9fbc3d286f9c341eead4aace5631bede0c5f36864e94fed",
+      "previousRoot": "d66414c9150511fefba93d26e3fc2dcf907231ab084fd0a77fb993e5666a7914",
+      "collectedAt": "2026-11-29T10:15:00Z",
+      "collectorSignature": "304602210084775ffec99f29a98353513795a41bc7a66937dddb2233c2e95e128ec53b8337022100f607b103f8feeab7fe32f528af3e2164fb29d88e5bdb69cfcfe2b27daa2c4dae"
+    }
+  ]
+}

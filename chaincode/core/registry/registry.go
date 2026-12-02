@@ -50,11 +50,12 @@ func Load(c core.Ctx, sourceID string) (*LogSource, error) {
 }
 
 // CanRead applies the read scope of section 6.2: the monitored organization
-// sees only its own sources; investigators, the lab and the auditor see all.
-// Anchors and verifications inherit the scope of their source.
+// sees only its own sources; investigators and the lab (which also issues
+// the auditor identities) see all. Anchors and verifications inherit the
+// scope of their source.
 func CanRead(id core.Identity, s *LogSource) error {
 	switch id.MSPID() {
-	case core.InvestigationMSP, core.LabMSP, core.AuditorMSP:
+	case core.InvestigationMSP, core.LabMSP:
 		return nil
 	case s.OwnerOrg:
 		return nil

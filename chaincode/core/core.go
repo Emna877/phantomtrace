@@ -22,12 +22,14 @@ import (
 	"time"
 )
 
-// Organizations (Fabric MSP IDs) of the consortium.
+// Organizations (Fabric MSP IDs) of the consortium, named as in the
+// fabric-samples test network. The auditor has no organization of its own:
+// auditor identities are issued by the laboratory's CA (LabMSP) with the
+// "auditor" role, which reads everything and can write nothing.
 const (
-	MonitoredOrgMSP  = "MonitoredOrgMSP"
-	InvestigationMSP = "InvestigationMSP"
-	LabMSP           = "LabMSP"
-	AuditorMSP       = "AuditorMSP"
+	MonitoredOrgMSP  = "Org1MSP"
+	InvestigationMSP = "Org2MSP"
+	LabMSP           = "Org3MSP"
 )
 
 // Roles carried as the "role" attribute in each client certificate.

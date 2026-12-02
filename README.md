@@ -68,17 +68,27 @@ cd addOrg3 && ./addOrg3.sh up -c phantomtrace -ca && cd ..
   -ccep "OutOf(2,'Org1MSP.peer','Org2MSP.peer','Org3MSP.peer')"
 ```
 
-The test network names its organizations Org1MSP, Org2MSP and Org3MSP. Either rename
-the constants in `chaincode/core/core.go` (MonitoredOrgMSP, InvestigationMSP, LabMSP) to match,
-or generate the crypto material with the PhantomTrace names. Register client
-identities with a `role` attribute, for example:
+The chaincode uses the test network's organization names
+(`chaincode/core/core.go`):
+
+| MSP ID | PhantomTrace organization | Roles to register |
+|---|---|---|
+| `Org1MSP` | Monitored organization | `orgadmin`, `collector` (one per log source) |
+| `Org2MSP` | Investigation team | `orgadmin`, `investigator` |
+| `Org3MSP` | Forensic laboratory, also issues the auditor identities | `orgadmin`, `investigator`, `auditor` |
+
+Register client identities with the `role` attribute in the certificate (`:ecert`),
+using the CA of the organization in the table, for example:
 
 ```bash
 fabric-ca-client register --id.name collector-web-01 --id.secret pw --id.type client \
-  --id.attrs 'role=collector:ecert'
+  --id.attrs 'role=collector:ecert'          # Org1 CA
+fabric-ca-client register --id.name auditor1 --id.secret pw --id.type client \
+  --id.attrs 'role=auditor:ecert'            # Org3 CA
 ```
 
-Roles: `collector`, `orgadmin`, `investigator`, `auditor`.
+The test network's default users (User1, Admin) carry no `role` attribute, so the
+chaincode refuses every call they make.
 
 The ledger KPIs (commit latency, throughput, behaviour with one orderer down) are
 measured with Hyperledger Caliper against this deployment.

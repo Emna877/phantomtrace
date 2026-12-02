@@ -159,7 +159,7 @@ func newNet(t *testing.T) *net {
 			"collector": creator(t, core.MonitoredOrgMSP, "collector-web-01", core.RoleCollector),
 			"invest":    creator(t, core.InvestigationMSP, "analyst1", core.RoleInvestigator),
 			"labInv":    creator(t, core.LabMSP, "lab-analyst", core.RoleInvestigator),
-			"auditor":   creator(t, core.AuditorMSP, "auditor1", core.RoleAuditor),
+			"auditor":   creator(t, core.LabMSP, "auditor1", core.RoleAuditor),
 			"noRole":    creator(t, core.MonitoredOrgMSP, "User1", ""),
 		}}
 }

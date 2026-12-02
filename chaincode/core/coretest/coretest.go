@@ -68,7 +68,7 @@ var (
 	InvAdmin  = Ident{core.InvestigationMSP, core.RoleOrgAdmin, "inv-admin"}
 	LabInv    = Ident{core.LabMSP, core.RoleInvestigator, "lab-analyst"}
 	LabAdmin  = Ident{core.LabMSP, core.RoleOrgAdmin, "lab-admin"}
-	Auditor   = Ident{core.AuditorMSP, core.RoleAuditor, "auditor1"}
+	Auditor   = Ident{core.LabMSP, core.RoleAuditor, "auditor1"}
 	OtherOrg  = Ident{"OtherCompanyMSP", core.RoleOrgAdmin, "x"}
 )
 

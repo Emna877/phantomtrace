@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhantomTrace Console</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23090c12'/%3E%3Cpath d='M3 5h4v6H3zM9 5h4v6H9z' fill='none' stroke='%23367bf0' stroke-width='1.6'/%3E%3Cpath d='M7 8h2' stroke='%232fd4f7' stroke-width='1.6'/%3E%3C/svg%3E">
+<style>
+:root {
+  --bg: #090c12; --panel: #0e131b; --panel2: #121924; --line: #1d2836; --line2: #2a3a50;
+  --text: #c8d3e2; --dim: #6c7c93; --kali: #367bf0; --kali2: #6aa2ff; --cyan: #2fd4f7;
+  --ok: #3ddc84; --bad: #ff4d6d; --warn: #ffb547; --root: #ff5f5f;
+  --mono: ui-monospace, "JetBrains Mono", "Fira Code", "Cascadia Code", "Hack", Consolas, monospace;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background:
+    radial-gradient(1200px 500px at 85% -10%, rgba(54,123,240,.16), transparent 60%),
+    radial-gradient(900px 400px at -10% 110%, rgba(47,212,247,.08), transparent 60%),
+    linear-gradient(rgba(54,123,240,.035) 1px, transparent 1px) 0 0 / 100% 28px,
+    linear-gradient(90deg, rgba(54,123,240,.035) 1px, transparent 1px) 0 0 / 28px 100%,
+    var(--bg);
+  color: var(--text); font: 14px/1.5 var(--mono); min-height: 100vh;
+}
+a { color: var(--kali2); }
+.wrap { max-width: 1320px; margin: 0 auto; padding: 18px 16px 40px; }
+
+/* header */
+header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.brand { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.logo { font-size: 26px; font-weight: 700; letter-spacing: .5px; color: #e8eef8; }
+.logo b { color: var(--kali); text-shadow: 0 0 14px rgba(54,123,240,.7); }
+.logo .glyph { color: var(--cyan); margin-right: 6px; }
+.tag { color: var(--dim); font-size: 12px; }
+.badge { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); border-radius: 4px;
+  padding: 4px 10px; font-size: 12px; background: var(--panel); max-width: 100%; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dim); }
+.badge.live .dot { background: var(--ok); box-shadow: 0 0 8px var(--ok); animation: pulse 2s infinite; }
+.badge.demo .dot { background: var(--warn); box-shadow: 0 0 8px var(--warn); }
+@keyframes pulse { 50% { opacity: .35; } }
+
+/* prompt + identity */
+.prompt { margin: 18px 0 14px; padding: 14px 16px; background: var(--panel); border: 1px solid var(--line);
+  border-left: 3px solid var(--kali); border-radius: 6px; }
+.p-l { color: var(--kali); } .p-u { color: var(--kali2); font-weight: 700; } .p-u.admin { color: var(--root); }
+.p-path { color: #e8eef8; font-weight: 700; } .p-d { color: var(--kali); font-weight: 700; }
+.idrow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 4px; }
+select, input, textarea, button { font: inherit; color: inherit; }
+select, input[type=text], textarea {
+  background: var(--panel2); border: 1px solid var(--line2); border-radius: 4px; padding: 7px 9px; outline: none; }
+select:focus, input:focus, textarea:focus { border-color: var(--kali); box-shadow: 0 0 0 2px rgba(54,123,240,.25); }
+#identity { min-width: 260px; max-width: 100%; }
+.role { font-size: 12px; padding: 2px 8px; border-radius: 3px; border: 1px solid var(--line2); color: var(--dim); }
+.role.has { color: var(--cyan); border-color: rgba(47,212,247,.4); }
+.role.none { color: var(--bad); border-color: rgba(255,77,109,.4); }
+
+/* actions */
+nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.act { background: var(--panel); border: 1px solid var(--line2); border-radius: 4px; padding: 9px 14px; cursor: pointer;
+  transition: border-color .15s, background .15s; }
+.act:hover { border-color: var(--kali); }
+.act.on { background: rgba(54,123,240,.16); border-color: var(--kali); color: #fff; box-shadow: inset 0 -2px 0 var(--kali); }
+.act .k { color: var(--kali2); margin-right: 6px; }
+
+.grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 16px; }
+.card h2 { margin: 0 0 4px; font-size: 16px; color: #e8eef8; }
+.card h2::before { content: "▸ "; color: var(--kali); }
+.who { color: var(--dim); font-size: 12px; margin-bottom: 12px; }
+.who .warn { color: var(--warn); }
+.panel { display: none; } .panel.on { display: block; }
+label { display: block; color: var(--dim); font-size: 12px; margin: 10px 0 4px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; }
+.row > div { flex: 1 1 200px; min-width: 0; }
+input[type=text], textarea { width: 100%; }
+textarea { min-height: 170px; resize: vertical; font-size: 12.5px; white-space: pre; }
+.tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.btn { background: transparent; border: 1px solid var(--line2); border-radius: 4px; padding: 6px 10px; cursor: pointer; font-size: 12.5px; }
+.btn:hover { border-color: var(--kali2); color: #fff; }
+.btn.danger:hover { border-color: var(--bad); color: var(--bad); }
+.go { margin-top: 14px; background: var(--kali); border: 0; color: #fff; border-radius: 4px; padding: 9px 16px; cursor: pointer;
+  font-weight: 700; box-shadow: 0 0 18px rgba(54,123,240,.35); }
+.go:hover { background: #4a8bff; } .go:disabled { opacity: .5; cursor: wait; }
+.check { display: flex; align-items: center; gap: 8px; margin-top: 10px; color: var(--dim); font-size: 12.5px; }
+details summary { cursor: pointer; color: var(--dim); font-size: 12px; margin-top: 12px; }
+.hint { color: var(--dim); font-size: 12px; margin-top: 6px; }
+input[type=file] { display: none; }
+
+/* results */
+#out { margin-top: 14px; }
+#out:empty { display: none; }
+.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 16px; font-size: 13px; }
+.kv dt { color: var(--dim); } .kv dd { margin: 0; overflow-wrap: anywhere; }
+.st { font-weight: 700; } .st.ACTIVE { color: var(--ok); } .st.REVOKED { color: var(--bad); }
+.verdict { border-radius: 6px; padding: 14px 16px; margin-bottom: 12px; border: 1px solid; }
+.verdict .big { font-size: 22px; font-weight: 800; letter-spacing: 1px; }
+.verdict.MATCH { border-color: rgba(61,220,132,.5); background: rgba(61,220,132,.08); color: var(--ok); }
+.verdict.MISMATCH { border-color: rgba(255,77,109,.55); background: rgba(255,77,109,.09); color: var(--bad); }
+.verdict.MISSING { border-color: rgba(255,181,71,.5); background: rgba(255,181,71,.08); color: var(--warn); }
+.verdict p { margin: 4px 0 0; color: var(--text); font-size: 13px; }
+.err { border: 1px solid rgba(255,77,109,.5); background: rgba(255,77,109,.08); color: #ffb3c0; padding: 10px 12px; border-radius: 6px; overflow-wrap: anywhere; }
+.ok { color: var(--ok); } .bad { color: var(--bad); } .dim { color: var(--dim); }
+
+/* chain of blocks */
+.chain { display: flex; align-items: stretch; gap: 0; overflow-x: auto; padding: 6px 2px 12px; }
+.blk { flex: 0 0 210px; background: var(--panel2); border: 1px solid var(--line2); border-radius: 6px; padding: 10px 11px;
+  font-size: 12px; cursor: pointer; position: relative; transition: transform .12s, border-color .12s; }
+.blk:hover { transform: translateY(-2px); border-color: var(--kali); }
+.blk.sel { border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan), 0 0 16px rgba(47,212,247,.25); }
+.blk.gen { flex-basis: 150px; cursor: default; opacity: .75; }
+.blk .h { color: #e8eef8; font-weight: 700; margin-bottom: 4px; }
+.blk .h span { color: var(--kali2); }
+.blk .r { color: var(--dim); } .blk .r b { color: var(--text); font-weight: 400; }
+.link { flex: 0 0 34px; display: flex; align-items: center; justify-content: center; color: var(--kali); font-size: 18px; }
+.link.broken { color: var(--bad); }
+.store { color: var(--cyan); }
+
+/* terminal */
+.term { position: sticky; top: 12px; background: #05070b; border: 1px solid var(--line2); border-radius: 6px; overflow: hidden;
+  display: flex; flex-direction: column; max-height: calc(100vh - 24px); min-height: 420px; }
+.term .bar { display: flex; align-items: center; gap: 7px; padding: 8px 12px; background: #0c1119; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--dim); }
+.term .bar i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.term .bar .t { flex: 1; text-align: center; }
+.term .bar button { background: none; border: 0; color: var(--dim); cursor: pointer; font-size: 12px; }
+.term .bar button:hover { color: #fff; }
+#log { padding: 12px 14px; overflow: auto; font-size: 12.5px; flex: 1; }
+#log .e { margin-bottom: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+#log .c { color: #e8eef8; } #log .c .fn { color: var(--cyan); }
+#log .res { color: #9fb3c8; } #log .res.ok { color: var(--ok); } #log .res.bad { color: var(--bad); }
+#log .note { color: var(--dim); font-style: italic; white-space: pre-wrap; }
+.cursor { display: inline-block; width: 8px; height: 15px; background: var(--kali2); vertical-align: -2px; animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+footer { margin-top: 16px; color: var(--dim); font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brand">
+    <div class="logo"><span class="glyph">⛓</span>phantom<b>trace</b></div>
+    <div class="tag">// tamper-evident log anchoring on hyperledger fabric</div>
+  </div>
+  <div id="mode" class="badge"><span class="dot"></span><span id="modeText">connecting…</span></div>
+</header>
+
+<div class="prompt">
+  <div><span class="p-l">┌──(</span><span class="p-u" id="pUser">…</span><span class="p-l">㉿</span><span class="p-u" id="pMsp">…</span><span class="p-l">)-[</span><span class="p-path">~/phantomtrace</span><span class="p-l">]</span></div>
+  <div class="idrow">
+    <span><span class="p-l">└─</span><span class="p-d">$</span> <span class="dim">su</span></span>
+    <select id="identity" aria-label="Identity"></select>
+    <span id="roleBadge" class="role">role: ?</span>
+    <span class="dim" id="peer"></span>
+  </div>
+</div>
+
+<nav>
+  <button class="act" data-p="register"><span class="k">+</span>register source</button>
+  <button class="act" data-p="source"><span class="k">?</span>view source</button>
+  <button class="act" data-p="anchor"><span class="k">#</span>anchor batch</button>
+  <button class="act" data-p="anchors"><span class="k">⛓</span>view anchors</button>
+  <button class="act" data-p="verify"><span class="k">✓</span>verify batch</button>
+</nav>
+
+<div class="grid">
+  <section class="card">
+
+    <div class="panel" id="p-register">
+      <h2>register_source</h2>
+      <div class="who" data-roles="orgadmin" data-msps="Org1MSP"></div>
+      <div class="row">
+        <div><label for="r-src">source id</label><input type="text" id="r-src" class="src" value="web-01"></div>
+        <div><label for="r-host">hostname</label><input type="text" id="r-host" value="web-01.corp.local"></div>
+      </div>
+      <details><summary>use the collector's own public key (optional)</summary>
+        <label for="r-key">collector public key, ECDSA P-256 PEM</label>
+        <textarea id="r-key" placeholder="-----BEGIN PUBLIC KEY-----&#10;…&#10;-----END PUBLIC KEY-----" style="min-height:110px"></textarea>
+        <div class="hint">Leave empty and this console creates the collector key and keeps it, so you can anchor
+          from here. A source registered with a pasted key must be anchored by its own collector.</div>
+      </details>
+      <button class="go" data-run="register">register ▸</button>
+    </div>
+
+    <div class="panel" id="p-source">
+      <h2>view_source</h2>
+      <div class="who" data-roles="*" data-msps="*" data-read="1"></div>
+      <label for="s-src">source id</label><input type="text" id="s-src" class="src" value="web-01">
+      <button class="go" data-run="source">query ▸</button>
+    </div>
+
+    <div class="panel" id="p-anchor">
+      <h2>anchor_batch</h2>
+      <div class="who" data-roles="collector" data-msps="Org1MSP"></div>
+      <label for="a-src">source id</label><input type="text" id="a-src" class="src" value="web-01">
+      <label for="a-logs">log lines of this batch (one event per line, at most 1000)</label>
+      <textarea id="a-logs" spellcheck="false"></textarea>
+      <div class="tools">
+        <button class="btn" data-tool="sample">generate sample logs</button>
+        <button class="btn" data-tool="file" data-target="a-logs">load file…</button>
+        <span class="hint" id="a-count"></span>
+      </div>
+      <div class="hint">The console computes the Merkle root, signs it with the collector key and submits it.
+        The log lines stay off-chain, here in your browser's log store.</div>
+      <button class="go" data-run="anchor">seal block ▸</button>
+    </div>
+
+    <div class="panel" id="p-anchors">
+      <h2>view_anchors</h2>
+      <div class="who" data-roles="*" data-msps="*" data-read="1"></div>
+      <label for="c-src">source id</label><input type="text" id="c-src" class="src" value="web-01">
+      <button class="go" data-run="anchors">walk the chain ▸</button>
+    </div>
+
+    <div class="panel" id="p-verify">
+      <h2>verify_batch</h2>
+      <div class="who" data-roles="investigator" data-msps="Org2MSP,Org3MSP"></div>
+      <div class="row">
+        <div><label for="v-anchor">anchor id</label><input type="text" id="v-anchor" list="anchorIds" placeholder="web-01:0000000001"></div>
+        <div><label for="v-case">case id</label><input type="text" id="v-case" value="case-001"></div>
+      </div>
+      <datalist id="anchorIds"></datalist>
+      <label for="v-logs">stored log lines of this batch</label>
+      <textarea id="v-logs" spellcheck="false"></textarea>
+      <div class="tools">
+        <button class="btn" data-tool="load">load from log store</button>
+        <button class="btn" data-tool="file" data-target="v-logs">load file…</button>
+        <button class="btn danger" data-tool="tamper">tamper 1 line</button>
+        <button class="btn danger" data-tool="drop">delete 1 line</button>
+        <span class="hint" id="v-count"></span>
+      </div>
+      <label class="check"><input type="checkbox" id="v-missing"> the batch is missing from the log store</label>
+      <button class="go" data-run="verify">verify ▸</button>
+    </div>
+
+    <div id="out"></div>
+  </section>
+
+  <section class="term" aria-label="Terminal">
+    <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i>
+      <span class="t">phantomtrace — peer cli</span><button id="clear">clear</button></div>
+    <div id="log"><div class="note"># every action is a chaincode call; the same call from a shell is
+# source scripts/as.sh &lt;org&gt; &lt;user&gt;   then   pt_query / pt_invoke '…'</div><span class="cursor"></span></div>
+  </section>
+</div>
+
+<footer>PhantomTrace · IT 440 Blockchain Management · fingerprints on-chain, logs off-chain</footer>
+<input type="file" id="file" accept=".log,.txt,text/plain">
+</div>
+
+<script>
+"use strict";
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => [...document.querySelectorAll(s)];
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem("pt." + k); return v === null ? d : v; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem("pt." + k, v); } catch { /* storage unavailable */ } },
+};
+let ids = [], me = null, anchorsCache = [];
+
+// ---------- api + terminal ----------
+async function api(method, path, body) {
+  const res = await fetch(path, { method, headers: body ? { "Content-Type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined });
+  let j;
+  try { j = await res.json(); } catch { throw new Error("server returned " + res.status); }
+  (j.steps || []).forEach(printStep);
+  if (j.error) throw new Error(j.error);
+  return j.data;
+}
+function short(v) {
+  const s = String(v).replace(/\n/g, "\\n");
+  return s.length > 70 ? s.slice(0, 26) + "…" + s.slice(-10) : s;
+}
+function promptHTML(name, msp) {
+  const user = name.split("@")[0];
+  return `<span class="p-l">┌──(</span><span class="p-u">${esc(user)}</span><span class="p-l">㉿</span><span class="p-u">${esc(msp)}</span><span class="p-l">)-[</span><span class="p-path">~/phantomtrace</span><span class="p-l">]</span>\n<span class="p-l">└─</span><span class="p-d">$</span> `;
+}
+function printStep(s) {
+  const who = ids.find((i) => i.name === s.identity) || { msp: "?" };
+  const cmd = s.kind === "invoke" ? "pt_invoke" : "pt_query";
+  const json = JSON.stringify({ function: s.function, Args: s.args.map(short) });
+  let res;
+  if (s.error) res = `<div class="res bad">Error: ${esc(s.error)}</div>`;
+  else {
+    let txt = JSON.stringify(s.result, null, 2) || "";
+    if (txt.length > 1600) txt = txt.slice(0, 1600) + "\n…";
+    res = `<div class="res ${s.kind === "invoke" ? "ok" : ""}">${s.kind === "invoke" ? "✔ committed\n" : ""}${esc(txt)}</div>`;
+  }
+  log(`<div class="c">${promptHTML(s.identity, who.msp)}${cmd} '${esc(json).replace(esc(s.function), `<span class="fn">${esc(s.function)}</span>`)}'</div>${res}`);
+}
+function note(t) { log(`<div class="note"># ${esc(t)}</div>`); }
+function log(html) {
+  const el = $("#log"), cur = el.querySelector(".cursor");
+  const d = document.createElement("div");
+  d.className = "e"; d.innerHTML = html;
+  el.insertBefore(d, cur);
+  el.scrollTop = el.scrollHeight;
+}
+$("#clear").onclick = () => { $$("#log .e, #log .note").forEach((e) => e.remove()); };
+
+// ---------- identity ----------
+function renderIdentity() {
+  me = ids.find((i) => i.name === $("#identity").value) || ids[0];
+  if (!me) return;
+  store.set("identity", me.name);
+  const user = me.name.split("@")[0];
+  $("#pUser").textContent = user;
+  $("#pUser").classList.toggle("admin", me.role === "orgadmin");
+  $("#pMsp").textContent = me.msp;
+  const rb = $("#roleBadge");
+  rb.textContent = "role: " + (me.role || "none");
+  rb.className = "role " + (me.role ? "has" : "none");
+  $("#peer").textContent = "→ " + me.peer;
+  $$(".who").forEach(renderWho);
+}
+function renderWho(el) {
+  const roles = el.dataset.roles, msps = el.dataset.msps;
+  let txt, ok;
+  if (el.dataset.read) {
+    txt = "# allowed: any user · Org1MSP reads only its own sources; Org2MSP and Org3MSP read all";
+    ok = true;
+  } else {
+    txt = `# allowed: role=${roles} in ${msps.split(",").join(" or ")}`;
+    ok = roles.split(",").includes(me.role) && msps.split(",").includes(me.msp);
+  }
+  el.innerHTML = esc(txt) + (ok ? "" : ` <span class="warn">— ${esc(me.name)} will be refused (try it: the chaincode says why)</span>`);
+}
+
+// ---------- panels ----------
+function show(p) {
+  $$(".act").forEach((b) => b.classList.toggle("on", b.dataset.p === p));
+  $$(".panel").forEach((x) => x.classList.toggle("on", x.id === "p-" + p));
+  $("#out").innerHTML = "";
+  store.set("panel", p);
+}
+$$(".act").forEach((b) => (b.onclick = () => show(b.dataset.p)));
+$$(".src").forEach((i) => (i.oninput = () => { $$(".src").forEach((o) => { if (o !== i) o.value = i.value; }); store.set("source", i.value); }));
+
+function out(html) { $("#out").innerHTML = html; }
+function fail(e) { out(`<div class="err">✘ ${esc(e.message)}</div>`); }
+const fmtTime = (t) => (t && !t.startsWith("0001") ? t.replace("T", " ").replace(/\.\d+/, "").replace("Z", " UTC") : "—");
+const hexs = (h) => (h ? h.slice(0, 10) + "…" + h.slice(-6) : "—");
+
+const run = {
+  async register() {
+    const d = await api("POST", "/api/register", { identity: me.name, sourceId: $("#r-src").value.trim(), hostname: $("#r-host").value.trim(), publicKeyPem: $("#r-key").value.trim() });
+    out(`<div class="verdict MATCH"><div class="big">✔ SOURCE REGISTERED</div><p>${esc(d.source.sourceId)} is ACTIVE.
+      ${d.uiKey ? "This console holds its collector key: switch to <b>collector@org1</b> and anchor a batch." : "Anchor it from the collector that owns the pasted key."}</p></div>${sourceHTML(d.source)}`);
+  },
+  async source() {
+    const s = await api("GET", `/api/source?identity=${enc(me.name)}&id=${enc($("#s-src").value.trim())}`);
+    out(sourceHTML(s));
+  },
+  async anchor() {
+    const logs = $("#a-logs").value;
+    const a = await api("POST", "/api/anchor", { identity: me.name, sourceId: $("#a-src").value.trim(), logs });
+    store.set("logs." + a.anchorId, logs);
+    note(`log store: kept ${a.lastEvent - a.firstEvent + 1} lines of ${a.anchorId} off-chain`);
+    $("#v-anchor").value = a.anchorId;
+    out(`<div class="verdict MATCH"><div class="big">✔ BLOCK #${a.batchNumber} SEALED</div><p>events ${a.firstEvent}–${a.lastEvent} · root ${esc(hexs(a.merkleRoot))} · linked to ${esc(hexs(a.previousRoot))}</p></div>
+      <dl class="kv">${kv("anchor id", a.anchorId)}${kv("merkle root", a.merkleRoot)}${kv("previous root", a.previousRoot)}${kv("collected at", a.collectedAt)}${kv("committed at", fmtTime(a.timestamp))}${kv("transaction", a.txId)}${kv("signature", short(a.collectorSignature))}</dl>`);
+  },
+  async anchors() {
+    const src = $("#c-src").value.trim();
+    const d = await api("GET", `/api/anchors?identity=${enc(me.name)}&source=${enc(src)}`);
+    anchorsCache = d.anchors;
+    $("#anchorIds").innerHTML = d.anchors.map((a) => `<option value="${esc(a.anchorId)}">`).join("");
+    if (!d.anchors.length) { out(`<div class="hint">${esc(src)} has no anchored batches yet. Anchor one as collector@org1.</div>`); return; }
+    let html = `<div class="chain">`;
+    if (d.anchors[0].batchNumber === 1) html += `<div class="blk gen"><div class="h">GENESIS</div><div class="r">root <b>0000…0000</b></div></div>`;
+    d.anchors.forEach((a, i) => {
+      const prevRoot = i === 0 ? (a.batchNumber === 1 ? "0".repeat(64) : null) : d.anchors[i - 1].merkleRoot;
+      const linked = prevRoot === null || a.previousRoot === prevRoot;
+      if (i > 0 || a.batchNumber === 1) html += `<div class="link ${linked ? "" : "broken"}" title="${linked ? "previousRoot matches" : "chain broken"}">${linked ? "━▶" : "✘"}</div>`;
+      const inStore = store.get("logs." + a.anchorId, null) !== null;
+      html += `<div class="blk" data-i="${i}"><div class="h">BLOCK <span>#${a.batchNumber}</span></div>
+        <div class="r">events <b>${a.firstEvent}–${a.lastEvent}</b></div><div class="r">root <b>${esc(hexs(a.merkleRoot))}</b></div>
+        <div class="r">prev <b>${esc(hexs(a.previousRoot))}</b></div><div class="r">${esc(fmtTime(a.timestamp))}</div>
+        ${inStore ? `<div class="r store">▣ logs in log store</div>` : ""}</div>`;
+    });
+    html += `</div><div class="hint">${d.anchors.length} block(s) · head of chain: batch ${d.source.lastBatchNumber}, event ${d.source.lastEvent}. Click a block.</div><div id="detail"></div>`;
+    out(html);
+    $$(".blk[data-i]").forEach((b) => (b.onclick = () => selectBlock(+b.dataset.i)));
+    const chain = $(".chain");
+    chain.scrollLeft = chain.scrollWidth; // newest block in view
+    selectBlock(d.anchors.length - 1);
+  },
+  async verify() {
+    const missing = $("#v-missing").checked;
+    const d = await api("POST", "/api/verify", { identity: me.name, anchorId: $("#v-anchor").value.trim(), caseId: $("#v-case").value.trim(), logs: $("#v-logs").value, missing });
+    const r = d.record, a = d.anchor, expected = a.lastEvent - a.firstEvent + 1;
+    const msg = { MATCH: "The stored logs are exactly what was anchored.", MISMATCH: "The stored logs differ from what was anchored: they were altered.", MISSING: "The batch is gone from the log store." }[r.result];
+    out(`<div class="verdict ${r.result}"><div class="big">${r.result === "MATCH" ? "✔" : r.result === "MISMATCH" ? "✘" : "⚠"} ${r.result}</div><p>${msg} The chaincode compared the roots and recorded the result.</p></div>
+      <dl class="kv">${kv("anchor", r.anchorId)}${kv("anchored root", a.merkleRoot)}
+      ${missing ? "" : `<dt>recomputed root</dt><dd class="${r.result === "MATCH" ? "ok" : "bad"}">${esc(r.recomputedRoot)}</dd>`}
+      ${missing ? "" : `<dt>log lines</dt><dd class="${d.lines === expected ? "" : "bad"}">${d.lines} stored · ${expected} anchored</dd>`}
+      ${kv("verification", r.verificationId + " · case " + r.caseId)}${kv("verified by", r.verifiedBy)}${kv("recorded at", fmtTime(r.timestamp))}</dl>`);
+  },
+};
+const enc = encodeURIComponent;
+const kv = (k, v) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`;
+function sourceHTML(s) {
+  return `<dl class="kv">${kv("source id", s.sourceId)}<dt>status</dt><dd class="st ${esc(s.status)}">${esc(s.status)}</dd>
+    ${kv("owner", s.ownerOrg)}${kv("hostname", s.hostname)}${kv("registered", fmtTime(s.registeredAt))}
+    <dt>chain head</dt><dd>batch ${s.lastBatchNumber} · event ${s.lastEvent}</dd>${kv("last root", s.lastRoot)}${kv("last anchored", fmtTime(s.lastAnchoredAt))}
+    ${s.pendingKey ? `<dt>pending key</dt><dd class="dim">rotation proposed, waiting for approval</dd>` : ""}</dl>`;
+}
+async function selectBlock(i) {
+  const a = anchorsCache[i];
+  $$(".blk[data-i]").forEach((b) => b.classList.toggle("sel", +b.dataset.i === i));
+  $("#v-anchor").value = a.anchorId;
+  const det = $("#detail");
+  det.innerHTML = `<dl class="kv" style="margin-top:10px">${kv("anchor id", a.anchorId)}${kv("merkle root", a.merkleRoot)}${kv("submitted by", a.submittedBy)}${kv("transaction", a.txId)}</dl><div id="vlist" class="hint">loading verifications…</div>
+    <button class="btn" style="margin-top:10px" id="toVerify">verify this batch ▸</button>`;
+  $("#toVerify").onclick = () => { show("verify"); loadFromStore(); };
+  try {
+    const list = await api("GET", `/api/verifications?identity=${enc(me.name)}&anchor=${enc(a.anchorId)}`);
+    const v = $("#vlist");
+    if (!v) return;
+    v.innerHTML = list.length ? "verifications: " + list.map((r) => `<span class="${r.result === "MATCH" ? "ok" : r.result === "MISMATCH" ? "bad" : ""}">${esc(r.result)}</span> <span class="dim">(${esc(r.caseId)}, ${esc(fmtTime(r.timestamp))})</span>`).join(" · ") : "no verification recorded for this batch yet";
+  } catch (e) { const v = $("#vlist"); if (v) v.textContent = "verifications: " + e.message; }
+}
+$$("[data-run]").forEach((b) => (b.onclick = async () => {
+  b.disabled = true;
+  try { await run[b.dataset.run](); } catch (e) { fail(e); } finally { b.disabled = false; }
+}));
+
+// ---------- log tools ----------
+function count(id, target) { const n = lines($(target).value).length; $(id).textContent = n ? `${n} line${n > 1 ? "s" : ""}` : ""; }
+const lines = (t) => { t = t.replace(/\r?\n$/, ""); return t ? t.split("\n") : []; };
+$("#a-logs").oninput = () => count("#a-count", "#a-logs");
+$("#v-logs").oninput = () => count("#v-count", "#v-logs");
+function sampleLogs() {
+  const users = ["root", "admin", "deploy", "alice", "bob", "svc_backup", "www-data"];
+  const r = (a) => a[Math.floor(Math.random() * a.length)];
+  const n = (a, b) => a + Math.floor(Math.random() * (b - a));
+  const msgs = [
+    () => `sshd[811]: Accepted publickey for ${r(users)} from 10.0.${n(0, 255)}.${n(1, 254)} port ${n(1024, 65535)} ssh2`,
+    () => `sshd[811]: Failed password for root from 185.220.${n(0, 255)}.${n(1, 254)} port ${n(1024, 65535)} ssh2`,
+    () => `sudo: ${r(users)} : TTY=pts/0 ; PWD=/home/${r(users)} ; USER=root ; COMMAND=/usr/bin/systemctl restart nginx`,
+    () => `nginx[1290]: GET /api/v1/orders?id=${n(1000, 99999)} HTTP/1.1 200 ${n(200, 9000)}`,
+    () => `cron[402]: pam_unix(cron:session): session opened for user ${r(users)}`,
+    () => `kernel: audit: type=EXECVE argc=3 a0="curl" a1="-s" a2="http://10.0.${n(0, 255)}.${n(1, 254)}/x.sh"`,
+  ];
+  const t0 = Date.now(), out = [];
+  for (let i = 0; i < 12; i++) {
+    const d = new Date(t0 - (12 - i) * 7000);
+    const ts = d.toLocaleString("en-US", { month: "short", timeZone: "UTC" }) + " " + String(d.getUTCDate()).padStart(2, " ") + " " + d.toISOString().slice(11, 19);
+    out.push(`${ts} ${$("#a-src").value.trim() || "web-01"} ${r(msgs)()}`);
+  }
+  return out.join("\n");
+}
+function loadFromStore() {
+  const id = $("#v-anchor").value.trim();
+  const logs = store.get("logs." + id, null);
+  if (logs === null) { note(`log store: nothing kept for ${id || "(no anchor id)"} in this browser`); return; }
+  $("#v-logs").value = logs; $("#v-missing").checked = false; count("#v-count", "#v-logs");
+  note(`log store: loaded ${lines(logs).length} lines of ${id}`);
+}
+function tamper(drop) {
+  const ls = lines($("#v-logs").value);
+  if (!ls.length) { note("nothing to tamper with: load the logs first"); return; }
+  const i = Math.floor(Math.random() * ls.length);
+  if (drop) { ls.splice(i, 1); note(`attacker deleted line ${i + 1}`); }
+  else {
+    const before = ls[i];
+    ls[i] = before.includes("Failed password") ? before.replace("Failed password", "Accepted password")
+      : before.replace(/\d(?!.*\d)/, (d) => String((+d + 1) % 10));
+    if (ls[i] === before) ls[i] = before + " ";
+    note(`attacker edited line ${i + 1}`);
+  }
+  $("#v-logs").value = ls.join("\n"); count("#v-count", "#v-logs");
+}
+let fileTarget = null;
+$$("[data-tool]").forEach((b) => (b.onclick = () => {
+  const t = b.dataset.tool;
+  if (t === "sample") { $("#a-logs").value = sampleLogs(); count("#a-count", "#a-logs"); }
+  if (t === "load") loadFromStore();
+  if (t === "tamper") tamper(false);
+  if (t === "drop") tamper(true);
+  if (t === "file") { fileTarget = b.dataset.target; $("#file").click(); }
+}));
+$("#file").onchange = async (e) => {
+  const f = e.target.files[0];
+  if (!f || !fileTarget) return;
+  $("#" + fileTarget).value = await f.text();
+  $("#" + fileTarget).dispatchEvent(new Event("input"));
+  e.target.value = "";
+};
+
+// ---------- start ----------
+(async function init() {
+  const src = store.get("source", "web-01");
+  $$(".src").forEach((i) => (i.value = src));
+  show(store.get("panel", "register"));
+  try {
+    const d = await api("GET", "/api/info");
+    ids = d.identities || [];
+    $("#mode").className = "badge " + (d.demo ? "demo" : "live");
+    $("#modeText").textContent = (d.demo ? "DEMO · " : "LIVE · ") + d.backend;
+    const sel = $("#identity");
+    const groups = {};
+    ids.forEach((i) => (groups[i.msp] = groups[i.msp] || []).push(i));
+    sel.innerHTML = Object.keys(groups).map((m) => `<optgroup label="${esc(m)}">${groups[m].map((i) =>
+      `<option value="${esc(i.name)}">${esc(i.name)}  [${esc(i.role || "no role")}]</option>`).join("")}</optgroup>`).join("");
+    if (!ids.length) { note("no enrolled users found: run scripts/register_identities.sh"); return; }
+    const want = store.get("identity", "");
+    if (ids.some((i) => i.name === want)) sel.value = want;
+    sel.onchange = renderIdentity;
+    renderIdentity();
+    note(`${ids.length} identities loaded · ${d.backend}`);
+  } catch (e) {
+    $("#modeText").textContent = "OFFLINE";
+    fail(e);
+  }
+})();
+</script>
+</body>
+</html>

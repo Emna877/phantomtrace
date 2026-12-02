@@ -86,8 +86,18 @@ func TestPageAndInfo(t *testing.T) {
 	}
 	body, _ := io.ReadAll(res.Body)
 	res.Body.Close()
-	if res.StatusCode != 200 || !bytes.Contains(body, []byte("phantom<b>trace</b>")) {
+	if res.StatusCode != 200 || !bytes.Contains(body, []byte(`src="wordmark.png"`)) {
 		t.Fatalf("index page: %d", res.StatusCode)
+	}
+	for _, img := range []string{"mark.png", "wordmark.png", "favicon.png"} {
+		res, err := http.Get(c.srv.URL + "/" + img)
+		if err != nil {
+			t.Fatal(err)
+		}
+		res.Body.Close()
+		if res.StatusCode != 200 || res.Header.Get("Content-Type") != "image/png" {
+			t.Fatalf("%s: %d %s", img, res.StatusCode, res.Header.Get("Content-Type"))
+		}
 	}
 	info := c.ok("GET", "/api/info", nil)
 	if info["demo"] != true || len(info["identities"].([]any)) != 7 {

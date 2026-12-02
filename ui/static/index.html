@@ -4,171 +4,244 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PhantomTrace Console</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23090c12'/%3E%3Cpath d='M3 5h4v6H3zM9 5h4v6H9z' fill='none' stroke='%23367bf0' stroke-width='1.6'/%3E%3Cpath d='M7 8h2' stroke='%232fd4f7' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="favicon.png">
 <style>
 :root {
-  --bg: #090c12; --panel: #0e131b; --panel2: #121924; --line: #1d2836; --line2: #2a3a50;
-  --text: #c8d3e2; --dim: #6c7c93; --kali: #367bf0; --kali2: #6aa2ff; --cyan: #2fd4f7;
-  --ok: #3ddc84; --bad: #ff4d6d; --warn: #ffb547; --root: #ff5f5f;
-  --mono: ui-monospace, "JetBrains Mono", "Fira Code", "Cascadia Code", "Hack", Consolas, monospace;
+  --bg: #141820; --deep: #101018; --card: #1c2028; --card2: #282c38; --line: #262b36; --line2: #343a48;
+  --text: #e4e8ee; --body: #b4bcc8; --dim: #7d8595;
+  --teal: #24ded8; --mint: #36e4ae; --grad: linear-gradient(90deg, #24ded8, #36e4ae);
+  --blue: #3b82f0; --bad: #ff5c7a; --warn: #ffc15c;
+  --sans: "Inter", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "JetBrains Mono", "Fira Code", "Cascadia Code", Consolas, monospace;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
-body {
-  background:
-    radial-gradient(1200px 500px at 85% -10%, rgba(54,123,240,.16), transparent 60%),
-    radial-gradient(900px 400px at -10% 110%, rgba(47,212,247,.08), transparent 60%),
-    linear-gradient(rgba(54,123,240,.035) 1px, transparent 1px) 0 0 / 100% 28px,
-    linear-gradient(90deg, rgba(54,123,240,.035) 1px, transparent 1px) 0 0 / 28px 100%,
-    var(--bg);
-  color: var(--text); font: 14px/1.5 var(--mono); min-height: 100vh;
-}
-a { color: var(--kali2); }
-.wrap { max-width: 1320px; margin: 0 auto; padding: 18px 16px 40px; }
+body { background: var(--bg); color: var(--body); font: 14px/1.6 var(--sans); min-height: 100vh; overflow-x: hidden; }
+#phantom { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.page { position: relative; z-index: 1; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+.mono, code { font-family: var(--mono); }
 
-/* header */
-header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
-.brand { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.logo { font-size: 26px; font-weight: 700; letter-spacing: .5px; color: #e8eef8; }
-.logo b { color: var(--kali); text-shadow: 0 0 14px rgba(54,123,240,.7); }
-.logo .glyph { color: var(--cyan); margin-right: 6px; }
-.tag { color: var(--dim); font-size: 12px; }
-.badge { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line2); border-radius: 4px;
-  padding: 4px 10px; font-size: 12px; background: var(--panel); max-width: 100%; }
-.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dim); }
-.badge.live .dot { background: var(--ok); box-shadow: 0 0 8px var(--ok); animation: pulse 2s infinite; }
-.badge.demo .dot { background: var(--warn); box-shadow: 0 0 8px var(--warn); }
+/* nav */
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 0; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.brand .m { height: 34px; filter: drop-shadow(0 0 8px rgba(36,222,216,.35)); }
+.brand .w { height: 22px; }
+.pill { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--teal); border-radius: 999px; padding: 4px 12px;
+  font-size: 12px; color: var(--text); max-width: 100%; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dim); flex: none; }
+.pill.live .dot { background: var(--mint); box-shadow: 0 0 10px var(--mint); animation: pulse 2s infinite; }
+.pill.demo .dot { background: var(--warn); box-shadow: 0 0 10px var(--warn); }
 @keyframes pulse { 50% { opacity: .35; } }
 
-/* prompt + identity */
-.prompt { margin: 18px 0 14px; padding: 14px 16px; background: var(--panel); border: 1px solid var(--line);
-  border-left: 3px solid var(--kali); border-radius: 6px; }
-.p-l { color: var(--kali); } .p-u { color: var(--kali2); font-weight: 700; } .p-u.admin { color: var(--root); }
-.p-path { color: #e8eef8; font-weight: 700; } .p-d { color: var(--kali); font-weight: 700; }
-.idrow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 4px; }
+/* hero */
+.hero { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 26px 0 8px; flex-wrap: wrap; }
+.dash { display: block; width: 26px; height: 2px; background: var(--grad); margin-bottom: 16px; }
+.hero h1 { margin: 0 0 10px; font-size: 40px; font-weight: 400; color: #fff; letter-spacing: .3px; line-height: 1.15; }
+.hero h1 b { font-weight: 400; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero .sub { color: var(--text); font-size: 17px; margin: 0 0 6px; }
+.hero .tag { color: var(--dim); margin: 0; }
+.ghost { position: relative; width: 190px; height: 190px; flex: none; margin-right: 30px; }
+.ghost::before { content: ""; position: absolute; inset: 18% 8% 0; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(36,222,216,.28), rgba(54,228,174,.08) 60%, transparent); filter: blur(6px); }
+.ghost::after { content: ""; position: absolute; left: 18%; right: 18%; bottom: 6px; height: 14px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(36,222,216,.45), transparent); animation: shadow 6s ease-in-out infinite; }
+.ghost img { position: absolute; left: 50%; top: 6px; height: 150px; translate: -50% 0; animation: float 6s ease-in-out infinite;
+  filter: drop-shadow(0 0 14px rgba(36,222,216,.45)); }
+/* afterimages trailing the ghost: the phantom trace */
+.ghost img.echo { filter: blur(2px) drop-shadow(0 0 10px rgba(36,222,216,.6)) hue-rotate(0deg); opacity: .22; }
+.ghost img.e1 { animation-delay: -.35s; opacity: .26; }
+.ghost img.e2 { animation-delay: -.7s; opacity: .14; filter: blur(4px); }
+.ghost img.e3 { animation-delay: -1.05s; opacity: .07; filter: blur(6px); }
+@keyframes float { 0%, 100% { transform: translate(-6px, 0) rotate(-2deg); } 50% { transform: translate(8px, -14px) rotate(2deg); } }
+@keyframes shadow { 0%, 100% { transform: scaleX(1); opacity: .9; } 50% { transform: scaleX(.7); opacity: .45; } }
+
+/* section heads */
+.sec { text-align: center; margin: 26px 0 16px; }
+.sec .dash { margin: 0 auto 12px; }
+.sec h2 { margin: 0; font-weight: 400; font-size: 22px; color: var(--teal); }
+
+/* identity */
+.who-card { background: var(--card); border-radius: 4px; padding: 16px 18px; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+.prompt { font-family: var(--mono); font-size: 13.5px; }
+.p-l { color: var(--teal); } .p-u { color: var(--mint); font-weight: 700; } .p-u.admin { color: var(--bad); }
+.p-path { color: #fff; font-weight: 700; } .p-d { color: var(--teal); font-weight: 700; }
+.idrow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 6px; }
 select, input, textarea, button { font: inherit; color: inherit; }
-select, input[type=text], textarea {
-  background: var(--panel2); border: 1px solid var(--line2); border-radius: 4px; padding: 7px 9px; outline: none; }
-select:focus, input:focus, textarea:focus { border-color: var(--kali); box-shadow: 0 0 0 2px rgba(54,123,240,.25); }
-#identity { min-width: 260px; max-width: 100%; }
-.role { font-size: 12px; padding: 2px 8px; border-radius: 3px; border: 1px solid var(--line2); color: var(--dim); }
-.role.has { color: var(--cyan); border-color: rgba(47,212,247,.4); }
-.role.none { color: var(--bad); border-color: rgba(255,77,109,.4); }
+select, input[type=text], textarea { background: var(--deep); border: 1px solid var(--line2); border-radius: 4px; padding: 8px 10px; outline: none; color: var(--text); }
+select:focus, input:focus, textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(36,222,216,.15); }
+#identity { min-width: 250px; max-width: 100%; font-family: var(--mono); font-size: 13px; }
+.role { font-size: 12px; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line2); color: var(--dim); font-family: var(--mono); }
+.role.has { color: var(--mint); border-color: rgba(54,228,174,.45); }
+.role.none { color: var(--bad); border-color: rgba(255,92,122,.45); }
+.peer { color: var(--dim); font-family: var(--mono); font-size: 12px; }
 
 /* actions */
-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
-.act { background: var(--panel); border: 1px solid var(--line2); border-radius: 4px; padding: 9px 14px; cursor: pointer;
-  transition: border-color .15s, background .15s; }
-.act:hover { border-color: var(--kali); }
-.act.on { background: rgba(54,123,240,.16); border-color: var(--kali); color: #fff; box-shadow: inset 0 -2px 0 var(--kali); }
-.act .k { color: var(--kali2); margin-right: 6px; }
+nav.acts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 14px 0; }
+@media (max-width: 760px) { nav.acts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.act { background: var(--card); border: 1px solid transparent; border-radius: 4px; padding: 12px 10px; cursor: pointer; color: var(--text);
+  display: flex; flex-direction: column; align-items: center; gap: 6px; transition: border-color .2s, transform .2s, box-shadow .2s; }
+.act svg { width: 26px; height: 26px; stroke: var(--teal); fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.act span { font-size: 13px; }
+.act:hover { border-color: var(--line2); transform: translateY(-2px); }
+.act.on { border-color: var(--teal); box-shadow: 0 0 0 1px rgba(36,222,216,.25), 0 8px 26px rgba(36,222,216,.12); }
+.act.on span { color: var(--teal); }
 
-.grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 14px; align-items: start; }
-@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
-.card { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 16px; }
-.card h2 { margin: 0 0 4px; font-size: 16px; color: #e8eef8; }
-.card h2::before { content: "▸ "; color: var(--kali); }
-.who { color: var(--dim); font-size: 12px; margin-bottom: 12px; }
+/* work area */
+.grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 920px) { .grid { grid-template-columns: 1fr; } }
+.card { background: var(--card); border-radius: 4px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+.card h3 { margin: 0 0 4px; font-size: 18px; font-weight: 400; color: var(--teal); }
+.card h3::before { content: ""; display: block; width: 26px; height: 2px; background: var(--grad); margin-bottom: 12px; }
+.who { color: var(--dim); font-size: 12px; margin-bottom: 14px; font-family: var(--mono); }
 .who .warn { color: var(--warn); }
-.panel { display: none; } .panel.on { display: block; }
-label { display: block; color: var(--dim); font-size: 12px; margin: 10px 0 4px; }
-.row { display: flex; flex-wrap: wrap; gap: 10px; }
+.panel { display: none; } .panel.on { display: block; animation: materialize .35s ease-out; }
+@keyframes materialize { from { opacity: 0; filter: blur(4px); transform: translateY(4px); } to { opacity: 1; filter: none; transform: none; } }
+label { display: block; color: var(--dim); font-size: 12px; margin: 12px 0 5px; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; }
 .row > div { flex: 1 1 200px; min-width: 0; }
 input[type=text], textarea { width: 100%; }
-textarea { min-height: 170px; resize: vertical; font-size: 12.5px; white-space: pre; }
-.tools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.btn { background: transparent; border: 1px solid var(--line2); border-radius: 4px; padding: 6px 10px; cursor: pointer; font-size: 12.5px; }
-.btn:hover { border-color: var(--kali2); color: #fff; }
+input[type=text] { font-family: var(--mono); font-size: 13px; }
+textarea { min-height: 170px; resize: vertical; font: 12.5px/1.55 var(--mono); white-space: pre; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
+.btn { background: transparent; border: 1px solid var(--line2); border-radius: 4px; padding: 6px 11px; cursor: pointer; font-size: 12.5px; color: var(--body); }
+.btn:hover { border-color: var(--teal); color: var(--teal); }
 .btn.danger:hover { border-color: var(--bad); color: var(--bad); }
-.go { margin-top: 14px; background: var(--kali); border: 0; color: #fff; border-radius: 4px; padding: 9px 16px; cursor: pointer;
-  font-weight: 700; box-shadow: 0 0 18px rgba(54,123,240,.35); }
-.go:hover { background: #4a8bff; } .go:disabled { opacity: .5; cursor: wait; }
-.check { display: flex; align-items: center; gap: 8px; margin-top: 10px; color: var(--dim); font-size: 12.5px; }
-details summary { cursor: pointer; color: var(--dim); font-size: 12px; margin-top: 12px; }
-.hint { color: var(--dim); font-size: 12px; margin-top: 6px; }
+.go { margin-top: 18px; min-width: 170px; background: transparent; border: 1px solid var(--teal); color: var(--teal); border-radius: 4px;
+  padding: 9px 20px; cursor: pointer; transition: background .2s, color .2s, box-shadow .2s; }
+.go:hover { background: var(--grad); color: #0c1a1a; box-shadow: 0 0 24px rgba(36,222,216,.35); border-color: transparent; }
+.go:disabled { opacity: .5; cursor: wait; }
+.check { display: flex; align-items: center; gap: 8px; margin-top: 12px; color: var(--dim); font-size: 12.5px; }
+.check input { accent-color: var(--teal); }
+details summary { cursor: pointer; color: var(--dim); font-size: 12.5px; margin-top: 14px; }
+details summary:hover { color: var(--teal); }
+.hint { color: var(--dim); font-size: 12px; margin-top: 8px; }
 input[type=file] { display: none; }
 
 /* results */
-#out { margin-top: 14px; }
+#out { margin-top: 18px; }
 #out:empty { display: none; }
-.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 16px; font-size: 13px; }
-.kv dt { color: var(--dim); } .kv dd { margin: 0; overflow-wrap: anywhere; }
-.st { font-weight: 700; } .st.ACTIVE { color: var(--ok); } .st.REVOKED { color: var(--bad); }
-.verdict { border-radius: 6px; padding: 14px 16px; margin-bottom: 12px; border: 1px solid; }
-.verdict .big { font-size: 22px; font-weight: 800; letter-spacing: 1px; }
-.verdict.MATCH { border-color: rgba(61,220,132,.5); background: rgba(61,220,132,.08); color: var(--ok); }
-.verdict.MISMATCH { border-color: rgba(255,77,109,.55); background: rgba(255,77,109,.09); color: var(--bad); }
-.verdict.MISSING { border-color: rgba(255,181,71,.5); background: rgba(255,181,71,.08); color: var(--warn); }
-.verdict p { margin: 4px 0 0; color: var(--text); font-size: 13px; }
-.err { border: 1px solid rgba(255,77,109,.5); background: rgba(255,77,109,.08); color: #ffb3c0; padding: 10px 12px; border-radius: 6px; overflow-wrap: anywhere; }
-.ok { color: var(--ok); } .bad { color: var(--bad); } .dim { color: var(--dim); }
+#out > * { animation: materialize .4s ease-out; }
+.kv { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 5px 16px; font-size: 13px; }
+.kv dt { color: var(--dim); } .kv dd { margin: 0; overflow-wrap: anywhere; font-family: var(--mono); font-size: 12.5px; color: var(--text); }
+.st { font-weight: 700; } .st.ACTIVE { color: var(--mint); } .st.REVOKED { color: var(--bad); }
+.verdict { border-radius: 4px; padding: 14px 16px; margin-bottom: 14px; border: 1px solid; }
+.verdict .big { font-size: 22px; letter-spacing: 1px; font-weight: 600; }
+.verdict.MATCH { border-color: rgba(54,228,174,.45); background: rgba(54,228,174,.07); color: var(--mint); }
+.verdict.MISMATCH { border-color: rgba(255,92,122,.5); background: rgba(255,92,122,.08); color: var(--bad); }
+.verdict.MISMATCH .big { animation: haunt 1.6s steps(1) 2; }
+@keyframes haunt {
+  0%, 100% { text-shadow: none; transform: none; }
+  10% { text-shadow: 3px 0 rgba(36,222,216,.7), -3px 0 rgba(59,130,240,.7); transform: translateX(-1px); }
+  20% { text-shadow: -4px 1px rgba(36,222,216,.6), 4px -1px rgba(255,92,122,.6); transform: translateX(2px); }
+  30% { text-shadow: none; transform: none; }
+  55% { text-shadow: 2px 0 rgba(59,130,240,.6), -2px 0 rgba(36,222,216,.6); }
+  60% { text-shadow: none; }
+}
+.verdict.MISSING { border-color: rgba(255,193,92,.45); background: rgba(255,193,92,.07); color: var(--warn); }
+.verdict p { margin: 4px 0 0; color: var(--body); font-size: 13px; }
+.err { border: 1px solid rgba(255,92,122,.45); background: rgba(255,92,122,.07); color: #ffb3c0; padding: 10px 12px; border-radius: 4px; overflow-wrap: anywhere; font-family: var(--mono); font-size: 13px; }
+.ok { color: var(--mint); } .bad { color: var(--bad); } .dim { color: var(--dim); }
 
-/* chain of blocks */
-.chain { display: flex; align-items: stretch; gap: 0; overflow-x: auto; padding: 6px 2px 12px; }
-.blk { flex: 0 0 210px; background: var(--panel2); border: 1px solid var(--line2); border-radius: 6px; padding: 10px 11px;
-  font-size: 12px; cursor: pointer; position: relative; transition: transform .12s, border-color .12s; }
-.blk:hover { transform: translateY(-2px); border-color: var(--kali); }
-.blk.sel { border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan), 0 0 16px rgba(47,212,247,.25); }
-.blk.gen { flex-basis: 150px; cursor: default; opacity: .75; }
-.blk .h { color: #e8eef8; font-weight: 700; margin-bottom: 4px; }
-.blk .h span { color: var(--kali2); }
-.blk .r { color: var(--dim); } .blk .r b { color: var(--text); font-weight: 400; }
-.link { flex: 0 0 34px; display: flex; align-items: center; justify-content: center; color: var(--kali); font-size: 18px; }
-.link.broken { color: var(--bad); }
-.store { color: var(--cyan); }
+/* chain of blocks, connected by a travelling trace */
+.chain { display: flex; align-items: stretch; overflow-x: auto; padding: 8px 2px 14px; scrollbar-color: var(--line2) transparent; }
+.blk { flex: 0 0 200px; background: var(--card2); border: 1px solid transparent; border-radius: 4px; padding: 11px 12px;
+  font: 12px/1.55 var(--mono); cursor: pointer; transition: transform .15s, border-color .15s, box-shadow .15s; animation: materialize .5s ease-out both; }
+.blk:hover { transform: translateY(-3px); border-color: var(--line2); }
+.blk.sel { border-color: var(--teal); box-shadow: 0 0 0 1px rgba(36,222,216,.3), 0 0 22px rgba(36,222,216,.18); }
+.blk.gen { flex-basis: 140px; cursor: default; opacity: .6; background: var(--card); }
+.blk .h { color: #fff; margin-bottom: 4px; font-family: var(--sans); font-size: 13px; }
+.blk .h span { color: var(--teal); }
+.blk .r { color: var(--dim); } .blk .r b { color: var(--body); font-weight: 400; }
+.store { color: var(--mint) !important; }
+.link { flex: 0 0 40px; position: relative; align-self: center; height: 2px; background: rgba(36,222,216,.22); }
+.link::after { content: ""; position: absolute; top: -2px; left: 0; width: 14px; height: 6px; border-radius: 3px;
+  background: var(--mint); box-shadow: 0 0 10px var(--mint), -8px 0 12px rgba(36,222,216,.5); animation: trace 1.8s linear infinite; }
+.link.broken { background: rgba(255,92,122,.5); } .link.broken::after { background: var(--bad); box-shadow: 0 0 10px var(--bad); animation: none; left: 13px; }
+@keyframes trace { from { left: -4px; opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } to { left: 32px; opacity: 0; } }
 
 /* terminal */
-.term { position: sticky; top: 12px; background: #05070b; border: 1px solid var(--line2); border-radius: 6px; overflow: hidden;
-  display: flex; flex-direction: column; max-height: calc(100vh - 24px); min-height: 420px; }
-.term .bar { display: flex; align-items: center; gap: 7px; padding: 8px 12px; background: #0c1119; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--dim); }
+.term { position: sticky; top: 12px; background: var(--deep); border: 1px solid var(--line); border-radius: 4px; overflow: hidden;
+  display: flex; flex-direction: column; max-height: calc(100vh - 24px); min-height: 440px; box-shadow: 0 10px 30px rgba(0,0,0,.3); }
+.term .bar { display: flex; align-items: center; gap: 7px; padding: 9px 12px; background: var(--card); font-size: 12px; color: var(--dim); font-family: var(--mono); }
 .term .bar i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
 .term .bar .t { flex: 1; text-align: center; }
 .term .bar button { background: none; border: 0; color: var(--dim); cursor: pointer; font-size: 12px; }
-.term .bar button:hover { color: #fff; }
-#log { padding: 12px 14px; overflow: auto; font-size: 12.5px; flex: 1; }
-#log .e { margin-bottom: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
-#log .c { color: #e8eef8; } #log .c .fn { color: var(--cyan); }
-#log .res { color: #9fb3c8; } #log .res.ok { color: var(--ok); } #log .res.bad { color: var(--bad); }
+.term .bar button:hover { color: var(--teal); }
+#log { padding: 12px 14px; overflow: auto; font: 12.5px/1.55 var(--mono); flex: 1; }
+#log .e { margin-bottom: 12px; white-space: pre-wrap; overflow-wrap: anywhere; animation: appear .3s ease-out; }
+@keyframes appear { from { opacity: 0; } }
+#log .c { color: #fff; } #log .c .fn { color: var(--teal); }
+#log .res { color: #93a0b2; } #log .res.ok { color: var(--mint); } #log .res.bad { color: var(--bad); }
 #log .note { color: var(--dim); font-style: italic; white-space: pre-wrap; }
-.cursor { display: inline-block; width: 8px; height: 15px; background: var(--kali2); vertical-align: -2px; animation: blink 1.1s steps(1) infinite; }
+.cursor { display: inline-block; width: 8px; height: 15px; background: var(--teal); vertical-align: -2px; animation: blink 1.1s steps(1) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
-footer { margin-top: 16px; color: var(--dim); font-size: 12px; }
+
+/* footer */
+footer { margin-top: 48px; background: var(--deep); position: relative; z-index: 1; }
+footer .wrap { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; padding: 22px 16px; }
+footer .brand { opacity: .55; } footer .brand .m { height: 26px; } footer .brand .w { height: 17px; }
+footer small { color: var(--dim); }
+
+@media (max-width: 600px) {
+  .hero h1 { font-size: 30px; }
+  .ghost { width: 130px; height: 140px; margin: 0 auto; }
+  .ghost img { height: 110px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .ghost img.echo { display: none; }
+}
 </style>
 </head>
 <body>
+<canvas id="phantom" aria-hidden="true"></canvas>
+<div class="page">
 <div class="wrap">
 
-<header>
-  <div class="brand">
-    <div class="logo"><span class="glyph">⛓</span>phantom<b>trace</b></div>
-    <div class="tag">// tamper-evident log anchoring on hyperledger fabric</div>
-  </div>
-  <div id="mode" class="badge"><span class="dot"></span><span id="modeText">connecting…</span></div>
+<header class="nav">
+  <a class="brand" href="/" aria-label="PhantomTrace">
+    <img class="m" src="mark.png" alt=""><img class="w" src="wordmark.png" alt="PhantomTrace">
+  </a>
+  <div id="mode" class="pill"><span class="dot"></span><span id="modeText">connecting…</span></div>
 </header>
 
-<div class="prompt">
-  <div><span class="p-l">┌──(</span><span class="p-u" id="pUser">…</span><span class="p-l">㉿</span><span class="p-u" id="pMsp">…</span><span class="p-l">)-[</span><span class="p-path">~/phantomtrace</span><span class="p-l">]</span></div>
+<section class="hero">
+  <div>
+    <span class="dash"></span>
+    <h1>PhantomTrace <b>Console</b></h1>
+    <p class="sub">Hyperledger Fabric · tamper-evident log anchoring</p>
+    <p class="tag">Every log batch leaves a trace on the ledger. Every edit leaves a ghost.</p>
+  </div>
+  <div class="ghost" aria-hidden="true">
+    <img class="echo e3" src="mark.png" alt=""><img class="echo e2" src="mark.png" alt=""><img class="echo e1" src="mark.png" alt="">
+    <img src="mark.png" alt="">
+  </div>
+</section>
+
+<div class="who-card">
+  <div class="prompt"><span class="p-l">┌──(</span><span class="p-u" id="pUser">…</span><span class="p-l">㉿</span><span class="p-u" id="pMsp">…</span><span class="p-l">)-[</span><span class="p-path">~/phantomtrace</span><span class="p-l">]</span></div>
   <div class="idrow">
-    <span><span class="p-l">└─</span><span class="p-d">$</span> <span class="dim">su</span></span>
+    <span class="prompt"><span class="p-l">└─</span><span class="p-d">$</span> <span class="dim">su</span></span>
     <select id="identity" aria-label="Identity"></select>
     <span id="roleBadge" class="role">role: ?</span>
-    <span class="dim" id="peer"></span>
+    <span class="peer" id="peer"></span>
   </div>
 </div>
 
-<nav>
-  <button class="act" data-p="register"><span class="k">+</span>register source</button>
-  <button class="act" data-p="source"><span class="k">?</span>view source</button>
-  <button class="act" data-p="anchor"><span class="k">#</span>anchor batch</button>
-  <button class="act" data-p="anchors"><span class="k">⛓</span>view anchors</button>
-  <button class="act" data-p="verify"><span class="k">✓</span>verify batch</button>
+<nav class="acts" aria-label="Actions">
+  <button class="act" data-p="register"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg><span>register source</span></button>
+  <button class="act" data-p="source"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><span>view source</span></button>
+  <button class="act" data-p="anchor"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg><span>anchor batch</span></button>
+  <button class="act" data-p="anchors"><svg viewBox="0 0 24 24"><rect x="2.5" y="8" width="7" height="8" rx="1.5"/><rect x="14.5" y="8" width="7" height="8" rx="1.5"/><path d="M9.5 12h5"/></svg><span>view anchors</span></button>
+  <button class="act" data-p="verify"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>verify batch</span></button>
 </nav>
 
 <div class="grid">
   <section class="card">
 
     <div class="panel" id="p-register">
-      <h2>register_source</h2>
+      <h3>Register a log source</h3>
       <div class="who" data-roles="orgadmin" data-msps="Org1MSP"></div>
       <div class="row">
         <div><label for="r-src">source id</label><input type="text" id="r-src" class="src" value="web-01"></div>
@@ -180,18 +253,18 @@ footer { margin-top: 16px; color: var(--dim); font-size: 12px; }
         <div class="hint">Leave empty and this console creates the collector key and keeps it, so you can anchor
           from here. A source registered with a pasted key must be anchored by its own collector.</div>
       </details>
-      <button class="go" data-run="register">register ▸</button>
+      <button class="go" data-run="register">Register</button>
     </div>
 
     <div class="panel" id="p-source">
-      <h2>view_source</h2>
+      <h3>View a log source</h3>
       <div class="who" data-roles="*" data-msps="*" data-read="1"></div>
       <label for="s-src">source id</label><input type="text" id="s-src" class="src" value="web-01">
-      <button class="go" data-run="source">query ▸</button>
+      <button class="go" data-run="source">Query</button>
     </div>
 
     <div class="panel" id="p-anchor">
-      <h2>anchor_batch</h2>
+      <h3>Anchor a batch</h3>
       <div class="who" data-roles="collector" data-msps="Org1MSP"></div>
       <label for="a-src">source id</label><input type="text" id="a-src" class="src" value="web-01">
       <label for="a-logs">log lines of this batch (one event per line, at most 1000)</label>
@@ -203,18 +276,18 @@ footer { margin-top: 16px; color: var(--dim); font-size: 12px; }
       </div>
       <div class="hint">The console computes the Merkle root, signs it with the collector key and submits it.
         The log lines stay off-chain, here in your browser's log store.</div>
-      <button class="go" data-run="anchor">seal block ▸</button>
+      <button class="go" data-run="anchor">Seal block</button>
     </div>
 
     <div class="panel" id="p-anchors">
-      <h2>view_anchors</h2>
+      <h3>Walk the chain of anchors</h3>
       <div class="who" data-roles="*" data-msps="*" data-read="1"></div>
       <label for="c-src">source id</label><input type="text" id="c-src" class="src" value="web-01">
-      <button class="go" data-run="anchors">walk the chain ▸</button>
+      <button class="go" data-run="anchors">Walk the chain</button>
     </div>
 
     <div class="panel" id="p-verify">
-      <h2>verify_batch</h2>
+      <h3>Verify a batch</h3>
       <div class="who" data-roles="investigator" data-msps="Org2MSP,Org3MSP"></div>
       <div class="row">
         <div><label for="v-anchor">anchor id</label><input type="text" id="v-anchor" list="anchorIds" placeholder="web-01:0000000001"></div>
@@ -231,7 +304,7 @@ footer { margin-top: 16px; color: var(--dim); font-size: 12px; }
         <span class="hint" id="v-count"></span>
       </div>
       <label class="check"><input type="checkbox" id="v-missing"> the batch is missing from the log store</label>
-      <button class="go" data-run="verify">verify ▸</button>
+      <button class="go" data-run="verify">Verify</button>
     </div>
 
     <div id="out"></div>
@@ -244,10 +317,16 @@ footer { margin-top: 16px; color: var(--dim); font-size: 12px; }
 # source scripts/as.sh &lt;org&gt; &lt;user&gt;   then   pt_query / pt_invoke '…'</div><span class="cursor"></span></div>
   </section>
 </div>
-
-<footer>PhantomTrace · IT 440 Blockchain Management · fingerprints on-chain, logs off-chain</footer>
-<input type="file" id="file" accept=".log,.txt,text/plain">
 </div>
+
+<footer>
+  <div class="wrap">
+    <span class="brand"><img class="m" src="mark.png" alt=""><img class="w" src="wordmark.png" alt="PhantomTrace"></span>
+    <small>IT 440 Blockchain Management · fingerprints on-chain, logs off-chain</small>
+  </div>
+</footer>
+</div>
+<input type="file" id="file" accept=".log,.txt,text/plain">
 
 <script>
 "use strict";
@@ -259,6 +338,63 @@ const store = {
   set(k, v) { try { localStorage.setItem("pt." + k, v); } catch { /* storage unavailable */ } },
 };
 let ids = [], me = null, anchorsCache = [];
+
+// ---------- phantom traces: wisps that drift and leave fading trails ----------
+(function phantom() {
+  const cv = $("#phantom"), ctx = cv.getContext("2d");
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let w = 0, h = 0, dpr = 1;
+  const wisps = [];
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = cv.width = Math.floor(innerWidth * dpr);
+    h = cv.height = Math.floor(innerHeight * dpr);
+  }
+  function spawn(x, y, burst) {
+    const blue = Math.random() < 0.18;
+    return {
+      x: x ?? Math.random() * w, y: y ?? h * (0.3 + Math.random() * 0.8),
+      vx: (Math.random() - 0.5) * (burst ? 0.9 : 0.3) * dpr, vy: -(0.12 + Math.random() * (burst ? 0.6 : 0.32)) * dpr,
+      r: (0.8 + Math.random() * (burst ? 1.4 : 2.2)) * dpr, age: 0, life: burst ? 70 + Math.random() * 60 : 380 + Math.random() * 520,
+      c: blue ? "59,130,240" : Math.random() < 0.5 ? "36,222,216" : "54,228,174", sway: Math.random() * 6.28,
+    };
+  }
+  size();
+  addEventListener("resize", size);
+  for (let i = 0; i < 26; i++) { const p = spawn(); p.age = Math.random() * p.life; wisps.push(p); }
+  if (still) { // one quiet frame, no motion
+    wisps.forEach((p) => { ctx.fillStyle = `rgba(${p.c},.25)`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.28); ctx.fill(); });
+    return;
+  }
+  let last = 0;
+  addEventListener("pointermove", (e) => {
+    const now = performance.now();
+    if (now - last < 45 || wisps.length > 90) return;
+    last = now;
+    wisps.push(spawn(e.clientX * dpr, e.clientY * dpr, true));
+  });
+  function frame() {
+    if (!document.hidden) {
+      // fade what was drawn before instead of clearing: moving wisps leave traces
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.fillStyle = "rgba(0,0,0,0.075)";
+      ctx.fillRect(0, 0, w, h);
+      ctx.globalCompositeOperation = "lighter";
+      for (let i = wisps.length - 1; i >= 0; i--) {
+        const p = wisps[i];
+        p.age++; p.sway += 0.02;
+        p.x += p.vx + Math.sin(p.sway) * 0.25 * dpr; p.y += p.vy;
+        const t = p.age / p.life, a = Math.sin(Math.PI * Math.min(t, 1)) * 0.4;
+        const g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 5);
+        g.addColorStop(0, `rgba(${p.c},${a})`); g.addColorStop(1, `rgba(${p.c},0)`);
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 5, 0, 6.28); ctx.fill();
+        if (t >= 1 || p.y < -20) { wisps.splice(i, 1); if (wisps.length < 26) wisps.push(spawn(null, h + 10)); }
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
 
 // ---------- api + terminal ----------
 async function api(method, path, body) {
@@ -369,13 +505,13 @@ const run = {
     $("#anchorIds").innerHTML = d.anchors.map((a) => `<option value="${esc(a.anchorId)}">`).join("");
     if (!d.anchors.length) { out(`<div class="hint">${esc(src)} has no anchored batches yet. Anchor one as collector@org1.</div>`); return; }
     let html = `<div class="chain">`;
-    if (d.anchors[0].batchNumber === 1) html += `<div class="blk gen"><div class="h">GENESIS</div><div class="r">root <b>0000…0000</b></div></div>`;
+    if (d.anchors[0].batchNumber === 1) html += `<div class="blk gen"><div class="h">Genesis</div><div class="r">root <b>0000…0000</b></div></div>`;
     d.anchors.forEach((a, i) => {
       const prevRoot = i === 0 ? (a.batchNumber === 1 ? "0".repeat(64) : null) : d.anchors[i - 1].merkleRoot;
       const linked = prevRoot === null || a.previousRoot === prevRoot;
-      if (i > 0 || a.batchNumber === 1) html += `<div class="link ${linked ? "" : "broken"}" title="${linked ? "previousRoot matches" : "chain broken"}">${linked ? "━▶" : "✘"}</div>`;
+      if (i > 0 || a.batchNumber === 1) html += `<div class="link ${linked ? "" : "broken"}" title="${linked ? "previousRoot matches" : "chain broken"}"></div>`;
       const inStore = store.get("logs." + a.anchorId, null) !== null;
-      html += `<div class="blk" data-i="${i}"><div class="h">BLOCK <span>#${a.batchNumber}</span></div>
+      html += `<div class="blk" data-i="${i}" style="animation-delay:${Math.min(i, 8) * 70}ms"><div class="h">Block <span>#${a.batchNumber}</span></div>
         <div class="r">events <b>${a.firstEvent}–${a.lastEvent}</b></div><div class="r">root <b>${esc(hexs(a.merkleRoot))}</b></div>
         <div class="r">prev <b>${esc(hexs(a.previousRoot))}</b></div><div class="r">${esc(fmtTime(a.timestamp))}</div>
         ${inStore ? `<div class="r store">▣ logs in log store</div>` : ""}</div>`;
@@ -413,7 +549,7 @@ async function selectBlock(i) {
   $("#v-anchor").value = a.anchorId;
   const det = $("#detail");
   det.innerHTML = `<dl class="kv" style="margin-top:10px">${kv("anchor id", a.anchorId)}${kv("merkle root", a.merkleRoot)}${kv("submitted by", a.submittedBy)}${kv("transaction", a.txId)}</dl><div id="vlist" class="hint">loading verifications…</div>
-    <button class="btn" style="margin-top:10px" id="toVerify">verify this batch ▸</button>`;
+    <button class="btn" style="margin-top:12px" id="toVerify">verify this batch ▸</button>`;
   $("#toVerify").onclick = () => { show("verify"); loadFromStore(); };
   try {
     const list = await api("GET", `/api/verifications?identity=${enc(me.name)}&anchor=${enc(a.anchorId)}`);
@@ -498,7 +634,7 @@ $("#file").onchange = async (e) => {
   try {
     const d = await api("GET", "/api/info");
     ids = d.identities || [];
-    $("#mode").className = "badge " + (d.demo ? "demo" : "live");
+    $("#mode").className = "pill " + (d.demo ? "demo" : "live");
     $("#modeText").textContent = (d.demo ? "DEMO · " : "LIVE · ") + d.backend;
     const sel = $("#identity");
     const groups = {};

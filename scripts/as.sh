@@ -1,40 +1,27 @@
-#!/usr/bin/env bash
-# Creates the PhantomTrace users, each with a "role" attribute in its certificate.
-# Run after ./scripts/deploy.sh. Safe to run again: existing users are re-enrolled.
-set -euo pipefail
-TN=~/fabric/fabric-samples/test-network
-export PATH=$TN/../bin:$PATH
-cd "$TN"
+# Act as one PhantomTrace identity in the current terminal (works in bash and zsh).
+# Usage:  source ~/phantomtrace/scripts/as.sh <org1|org2|org3> <Admin|orgadmin|collector|investigator|auditor>
+# Then:   pt_query '{"function":"SourceRegistry:GetLogSource","Args":["web-01"]}'
+#         pt_invoke '{"function":"SourceRegistry:RegisterLogSource","Args":[...]}'
+TN=${FABRIC_TN:-$HOME/fabric/fabric-samples/test-network}
+case "$1" in
+  org1) export CORE_PEER_LOCALMSPID=Org1MSP CORE_PEER_ADDRESS=localhost:7051 ;;
+  org2) export CORE_PEER_LOCALMSPID=Org2MSP CORE_PEER_ADDRESS=localhost:9051 ;;
+  org3) export CORE_PEER_LOCALMSPID=Org3MSP CORE_PEER_ADDRESS=localhost:11051 ;;
+  *) echo "first argument must be org1, org2 or org3"; return 1 ;;
+esac
+export PATH=$TN/../bin:$PATH FABRIC_CFG_PATH=$TN/../config CORE_PEER_TLS_ENABLED=true
+export CORE_PEER_TLS_ROOTCERT_FILE=$TN/organizations/peerOrganizations/$1.example.com/peers/peer0.$1.example.com/tls/ca.crt
+export CORE_PEER_MSPCONFIGPATH=$TN/organizations/peerOrganizations/$1.example.com/users/$2@$1.example.com/msp
+export ORDERER_CA=$TN/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/msp/tlscacerts/tlsca.example.com-cert.pem
+export ORG1_TLS=$TN/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/tls/ca.crt
+export ORG2_TLS=$TN/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/tls/ca.crt
+export ORG3_TLS=$TN/organizations/peerOrganizations/org3.example.com/peers/peer0.org3.example.com/tls/ca.crt
+[ -d "$CORE_PEER_MSPCONFIGPATH" ] || echo "warning: no identity at $CORE_PEER_MSPCONFIGPATH (run register_identities.sh?)"
 
-# org  CA-port  user          role
-USERS="
-org1 7054  orgadmin      orgadmin
-org1 7054  collector     collector
-org2 8054  investigator  investigator
-org3 11054 investigator  investigator
-org3 11054 orgadmin      orgadmin
-org3 11054 auditor       auditor
-"
-
-echo "$USERS" | while read -r ORG PORT NAME ROLE; do
-  [ -z "$ORG" ] && continue
-  ORGDIR=$TN/organizations/peerOrganizations/$ORG.example.com
-  TLSCERT=$TN/organizations/fabric-ca/$ORG/ca-cert.pem
-  [ -f "$TLSCERT" ] || TLSCERT=$TN/addOrg3/fabric-ca/$ORG/ca-cert.pem
-  [ -f "$TLSCERT" ] || { echo "CA certificate for $ORG not found"; exit 1; }
-  ID=$NAME-$ORG; SECRET=${ID}pw
-  export FABRIC_CA_CLIENT_HOME=$ORGDIR      # the CA admin enrolled by test-network
-
-  echo "==> $ID  (role=$ROLE)"
-  fabric-ca-client register --caname ca-$ORG --id.name "$ID" --id.secret "$SECRET" \
-    --id.type client --id.attrs "role=$ROLE:ecert" --tls.certfiles "$TLSCERT" 2>/dev/null \
-    || echo "    already registered, re-enrolling"
-  MSP=$ORGDIR/users/$NAME@$ORG.example.com/msp
-  fabric-ca-client enroll -u "https://$ID:$SECRET@localhost:$PORT" --caname ca-$ORG \
-    -M "$MSP" --tls.certfiles "$TLSCERT" 2>/dev/null
-  cp "$ORGDIR/msp/config.yaml" "$MSP/config.yaml"
-  # show the role attribute inside the issued certificate
-  openssl x509 -in "$MSP/signcerts/cert.pem" -noout -text | grep -o '"role":"[a-z]*"' \
-    || echo "    WARNING: no role attribute in this certificate"
-done
-echo "Done. Switch identity with:  source ~/phantomtrace/scripts/as.sh org1 collector"
+pt_query()  { peer chaincode query -C phantomtrace -n phantomtrace -c "$1"; }
+# endorsed by Org1 + Org2 (2 of 3); waits until the transaction is committed
+pt_invoke() { peer chaincode invoke -o localhost:7050 --ordererTLSHostnameOverride orderer.example.com \
+  --tls --cafile "$ORDERER_CA" -C phantomtrace -n phantomtrace \
+  --peerAddresses localhost:7051 --tlsRootCertFiles "$ORG1_TLS" \
+  --peerAddresses localhost:9051 --tlsRootCertFiles "$ORG2_TLS" --waitForEvent -c "$1"; }
+echo "Now acting as $2 of $CORE_PEER_LOCALMSPID"

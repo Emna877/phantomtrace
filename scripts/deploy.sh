@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Usage: ./scripts/deploy.sh            -> fresh network + chaincode v1.0, sequence 1
 #        ./scripts/deploy.sh 2.0 2      -> upgrade the running network to v2.0, sequence 2
+#        FABRIC_TN=/path/to/test-network ./scripts/deploy.sh   -> other fabric-samples location
 set -euo pipefail
-TN=~/fabric/fabric-samples/test-network
+TN=${FABRIC_TN:-$HOME/fabric/fabric-samples/test-network}
 CC=$(cd "$(dirname "$0")/../chaincode" && pwd)
 POLICY="OutOf(2,'Org1MSP.peer','Org2MSP.peer','Org3MSP.peer')"
 VER=${1:-1.0}; SEQ=${2:-1}
@@ -34,4 +35,9 @@ peer lifecycle chaincode approveformyorg -o localhost:7050 --ordererTLSHostnameO
 
 peer lifecycle chaincode querycommitted -C phantomtrace -n phantomtrace
 
-docker update --restart unless-stopped $(docker ps -aq) >/dev/null
+# restart the Fabric containers (and only those) after a reboot; network.sh
+# gives orderer, peers and CAs this label
+FABRIC_IDS=$(docker ps -aq --filter label=service=hyperledger-fabric)
+if [ -n "$FABRIC_IDS" ]; then
+  docker update --restart unless-stopped $FABRIC_IDS >/dev/null
+fi

@@ -26,6 +26,10 @@ clients/
 results/
   offchain_results.json    output of evaluate.py
   chaincode_tests.txt      output of go test
+scripts/                   run inside WSL/Linux, next to fabric-samples
+  deploy.sh                test network + channel + Org3, chaincode on all three orgs
+  register_identities.sh   CA users with a "role" attribute in their certificate
+  as.sh                    switch the terminal to one identity; pt_query / pt_invoke
 ```
 
 ## Run the tests
@@ -55,40 +59,42 @@ Clients name the contract in the function: `Anchor:AnchorBatch`,
 
 ## Deploy on the Fabric test network
 
-The chaincode builds and passes its tests against fabric-contract-api-go v2.2.4,
-but has not been deployed yet. Its dependencies need Go 1.26.7 or later, so the
-peer's chaincode build image must provide that version. Steps:
+The chaincode uses fabric-contract-api-go v2.2.2, whose Go 1.26.4 requirement
+matches the Go version of the peer's chaincode build image (fabric-ccenv 2.5.16).
+
+The scripts run in WSL or Linux with Docker and the fabric-samples binaries.
+They expect the test network at `~/fabric/fabric-samples/test-network`; set
+`FABRIC_TN` to use another location.
 
 ```bash
-cd chaincode && go build ./...
-# fabric-samples/test-network
-./network.sh up createChannel -c phantomtrace -ca
-cd addOrg3 && ./addOrg3.sh up -c phantomtrace -ca && cd ..
-./network.sh deployCC -c phantomtrace -ccn phantomtrace -ccp <path-to-repo>/chaincode -ccl go \
-  -ccep "OutOf(2,'Org1MSP.peer','Org2MSP.peer','Org3MSP.peer')"
+./scripts/deploy.sh                  # fresh network, channel phantomtrace, Org3, chaincode v1.0
+./scripts/register_identities.sh     # users with a role attribute
+source scripts/as.sh org1 collector  # act as one user in this terminal
+pt_query '{"function":"SourceRegistry:GetLogSource","Args":["web-01"]}'
 ```
+
+`deploy.sh` brings the network down and up again, then installs and approves the
+chaincode on all three organizations with the endorsement policy
+`OutOf(2,'Org1MSP.peer','Org2MSP.peer','Org3MSP.peer')`. To upgrade the chaincode
+on the running network, pass a new version and sequence: `./scripts/deploy.sh 2.0 2`.
 
 The chaincode uses the test network's organization names
-(`chaincode/core/core.go`):
+(`chaincode/core/core.go`). `register_identities.sh` creates these users, named
+`<user>-<org>` (for example `collector-org1`):
 
-| MSP ID | PhantomTrace organization | Roles to register |
+| MSP ID | PhantomTrace organization | Users created |
 |---|---|---|
-| `Org1MSP` | Monitored organization | `orgadmin`, `collector` (one per log source) |
-| `Org2MSP` | Investigation team | `orgadmin`, `investigator` |
+| `Org1MSP` | Monitored organization | `orgadmin`, `collector` |
+| `Org2MSP` | Investigation team | `investigator` |
 | `Org3MSP` | Forensic laboratory, also issues the auditor identities | `orgadmin`, `investigator`, `auditor` |
 
-Register client identities with the `role` attribute in the certificate (`:ecert`),
-using the CA of the organization in the table, for example:
-
-```bash
-fabric-ca-client register --id.name collector-web-01 --id.secret pw --id.type client \
-  --id.attrs 'role=collector:ecert'          # Org1 CA
-fabric-ca-client register --id.name auditor1 --id.secret pw --id.type client \
-  --id.attrs 'role=auditor:ecert'            # Org3 CA
-```
-
-The test network's default users (User1, Admin) carry no `role` attribute, so the
+The role is stored in the certificate (`--id.attrs 'role=collector:ecert'`). The
+test network's default users (User1, Admin) carry no `role` attribute, so the
 chaincode refuses every call they make.
+
+`as.sh` sets the peer CLI to one user and defines `pt_query` and `pt_invoke`;
+`pt_invoke` collects endorsements from Org1 and Org2 (two of three, as the
+policy requires) and waits until the transaction is committed.
 
 The ledger KPIs (commit latency, throughput, behaviour with one orderer down) are
 measured with Hyperledger Caliper against this deployment.

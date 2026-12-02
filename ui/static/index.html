@@ -143,7 +143,7 @@ input[type=file] { display: none; }
 .err { border: 1px solid rgba(255,92,122,.45); background: rgba(255,92,122,.07); color: #ffb3c0; padding: 10px 12px; border-radius: 4px; overflow-wrap: anywhere; font-family: var(--mono); font-size: 13px; }
 .ok { color: var(--mint); } .bad { color: var(--bad); } .dim { color: var(--dim); }
 
-/* chain of blocks, connected by a travelling trace */
+/* chain of anchors, connected by a travelling trace */
 .chain { display: flex; align-items: stretch; overflow-x: auto; padding: 8px 2px 14px; scrollbar-color: var(--line2) transparent; }
 .blk { flex: 0 0 200px; background: var(--card2); border: 1px solid transparent; border-radius: 4px; padding: 11px 12px;
   font: 12px/1.55 var(--mono); cursor: pointer; transition: transform .15s, border-color .15s, box-shadow .15s; animation: materialize .5s ease-out both; }
@@ -276,7 +276,7 @@ footer small { color: var(--dim); }
       </div>
       <div class="hint">The console computes the Merkle root, signs it with the collector key and submits it.
         The log lines stay off-chain, here in your browser's log store.</div>
-      <button class="go" data-run="anchor">Seal block</button>
+      <button class="go" data-run="anchor">Anchor batch</button>
     </div>
 
     <div class="panel" id="p-anchors">
@@ -495,7 +495,7 @@ const run = {
     store.set("logs." + a.anchorId, logs);
     note(`log store: kept ${a.lastEvent - a.firstEvent + 1} lines of ${a.anchorId} off-chain`);
     $("#v-anchor").value = a.anchorId;
-    out(`<div class="verdict MATCH"><div class="big">✔ BLOCK #${a.batchNumber} SEALED</div><p>events ${a.firstEvent}–${a.lastEvent} · root ${esc(hexs(a.merkleRoot))} · linked to ${esc(hexs(a.previousRoot))}</p></div>
+    out(`<div class="verdict MATCH"><div class="big">✔ BATCH #${a.batchNumber} ANCHORED</div><p>events ${a.firstEvent}–${a.lastEvent} · root ${esc(hexs(a.merkleRoot))} · linked to ${esc(hexs(a.previousRoot))}</p></div>
       <dl class="kv">${kv("anchor id", a.anchorId)}${kv("merkle root", a.merkleRoot)}${kv("previous root", a.previousRoot)}${kv("collected at", a.collectedAt)}${kv("committed at", fmtTime(a.timestamp))}${kv("transaction", a.txId)}${kv("signature", short(a.collectorSignature))}</dl>`);
   },
   async anchors() {
@@ -511,16 +511,16 @@ const run = {
       const linked = prevRoot === null || a.previousRoot === prevRoot;
       if (i > 0 || a.batchNumber === 1) html += `<div class="link ${linked ? "" : "broken"}" title="${linked ? "previousRoot matches" : "chain broken"}"></div>`;
       const inStore = store.get("logs." + a.anchorId, null) !== null;
-      html += `<div class="blk" data-i="${i}" style="animation-delay:${Math.min(i, 8) * 70}ms"><div class="h">Block <span>#${a.batchNumber}</span></div>
+      html += `<div class="blk" data-i="${i}" style="animation-delay:${Math.min(i, 8) * 70}ms"><div class="h">Batch <span>#${a.batchNumber}</span></div>
         <div class="r">events <b>${a.firstEvent}–${a.lastEvent}</b></div><div class="r">root <b>${esc(hexs(a.merkleRoot))}</b></div>
         <div class="r">prev <b>${esc(hexs(a.previousRoot))}</b></div><div class="r">${esc(fmtTime(a.timestamp))}</div>
         ${inStore ? `<div class="r store">▣ logs in log store</div>` : ""}</div>`;
     });
-    html += `</div><div class="hint">${d.anchors.length} block(s) · head of chain: batch ${d.source.lastBatchNumber}, event ${d.source.lastEvent}. Click a block.</div><div id="detail"></div>`;
+    html += `</div><div class="hint">${d.anchors.length} anchor(s) · head of chain: batch ${d.source.lastBatchNumber}, event ${d.source.lastEvent}. Click a batch.</div><div id="detail"></div>`;
     out(html);
     $$(".blk[data-i]").forEach((b) => (b.onclick = () => selectBlock(+b.dataset.i)));
     const chain = $(".chain");
-    chain.scrollLeft = chain.scrollWidth; // newest block in view
+    chain.scrollLeft = chain.scrollWidth; // newest anchor in view
     selectBlock(d.anchors.length - 1);
   },
   async verify() {

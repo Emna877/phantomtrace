@@ -119,9 +119,9 @@ reason, which is part of the demonstration.
 | Step | Identity | Panel | What happens |
 |---|---|---|---|
 | 1 | `orgadmin@org1` | register source | `web-01` becomes ACTIVE; the console creates its collector key in `ui/keys/` |
-| 2 | `collector@org1` | anchor batch | *generate sample logs*, then *seal block*: root signed and committed as block #1 |
+| 2 | `collector@org1` | anchor batch | *generate sample logs*, then *anchor batch*: root signed and committed as batch #1 |
 | 3 | `collector@org1` | anchor batch | repeat once or twice; each block links to the previous root |
-| 4 | `auditor@org3` | view anchors | the chain of blocks, every link checked; click a block for details |
+| 4 | `auditor@org3` | view anchors | the chain of anchors, every link checked; click a batch for details |
 | 5 | `investigator@org2` | verify batch | *load from log store*, *verify*: **MATCH** |
 | 6 | `investigator@org2` | verify batch | *tamper 1 line* or *delete 1 line*, *verify*: **MISMATCH** |
 | 7 | `auditor@org3` | verify batch | refused: auditors read, they do not record verifications |

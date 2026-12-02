@@ -11,7 +11,7 @@ Event bytes: one log line, UTF-8, without the trailing newline.
 
 Signature: ECDSA P-256 over SHA-256 of
   "sourceId|batchNumber|firstEvent|lastEvent|merkleRoot|previousRoot|collectedAt"
-DER-encoded, hex. The chaincode (core.SigningMessage) checks the same string.
+DER-encoded, hex. The chaincode (anchor.SigningMessage) checks the same string.
 """
 from __future__ import annotations
 
@@ -106,7 +106,7 @@ class AnchorRequest:
     collectorSignature: str
 
     def args(self) -> list[str]:
-        """Arguments in the order of the AnchorBatch chaincode function."""
+        """Arguments in the order of the Anchor:AnchorBatch chaincode function."""
         return [self.sourceId, str(self.batchNumber), str(self.firstEvent), str(self.lastEvent),
                 self.merkleRoot, self.previousRoot, self.collectedAt, self.collectorSignature]
 

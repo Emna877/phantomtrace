@@ -37,6 +37,7 @@ echo "$USERS" | while read -r ORG PORT NAME ROLE; do
     fi
   fi
   MSP=$ORGDIR/users/$NAME@$ORG.example.com/msp
+  rm -rf "$MSP"
   OUT=$(fabric-ca-client enroll -u "https://$ID:$SECRET@localhost:$PORT" --caname ca-$ORG \
       -M "$MSP" --tls.certfiles "$TLSCERT" 2>&1) \
     || { echo "$OUT" >&2; echo "enroll $ID failed" >&2; exit 1; }

@@ -1,10 +1,10 @@
 module github.com/phantomtrace/chaincode
 
-go 1.26.7
+go 1.26.4
 
 require (
-	github.com/hyperledger/fabric-chaincode-go/v2 v2.3.1-0.20260831054443-83a556592560
-	github.com/hyperledger/fabric-contract-api-go/v2 v2.2.4
+	github.com/hyperledger/fabric-chaincode-go/v2 v2.3.1-0.20260319210430-56968fdc7833
+	github.com/hyperledger/fabric-contract-api-go/v2 v2.2.2
 	github.com/hyperledger/fabric-protos-go-apiv2 v0.3.7
 	github.com/phantomtrace/chaincode/core v0.0.0
 	google.golang.org/protobuf v1.36.12

@@ -12,6 +12,11 @@ chaincode/phantomtrace
 *.exe
 *.test
 *.out
+ui/ui
+ui/phantomtrace-ui
+
+# collector private keys created by the web console
+ui/keys/
 
 # Fabric / Caliper artifacts
 *.tar.gz

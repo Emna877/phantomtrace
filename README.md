@@ -30,6 +30,12 @@ scripts/                   run inside WSL/Linux, next to fabric-samples
   deploy.sh                test network + channel + Org3, chaincode on all three orgs
   register_identities.sh   CA users with a "role" attribute in their certificate
   as.sh                    switch the terminal to one identity; pt_query / pt_invoke
+ui/                        web console (Go, Fabric Gateway), one page
+  static/index.html        the page: identity dropdown, actions, chain view, terminal
+  server.go                JSON API the page calls; computes roots and signs batches
+  fabric.go                live backend: enrolled users, Gateway connections
+  demo.go                  -demo backend: in-memory ledger running chaincode/core
+SETUP.md                   what to do after scripts/deploy.sh, step by step
 ```
 
 ## Run the tests
@@ -39,6 +45,7 @@ pip install -r requirements.txt
 cd clients && python3 gen_vectors.py ../chaincode/core/testdata/vectors.json
 cd ../chaincode/core && go test -v ./...
 cd .. && go test -v .
+cd ../ui && go test -v .
 cd ../clients && python3 evaluate.py ../results/offchain_results.json
 ```
 
@@ -90,11 +97,39 @@ The chaincode uses the test network's organization names
 
 The role is stored in the certificate (`--id.attrs 'role=collector:ecert'`). The
 test network's default users (User1, Admin) carry no `role` attribute, so the
-chaincode refuses every call they make.
+chaincode refuses every write they attempt. Reads check only the organization:
+any Org1 user reads Org1's sources, any Org2 or Org3 user reads all of them.
 
 `as.sh` sets the peer CLI to one user and defines `pt_query` and `pt_invoke`;
 `pt_invoke` collects endorsements from Org1 and Org2 (two of three, as the
 policy requires) and waits until the transaction is committed.
+
+[SETUP.md](SETUP.md) walks through everything after `deploy.sh`: identities, a
+first query, the web console, and troubleshooting.
+
+## Web console
+
+`ui/` serves one page from which you act as any enrolled user: pick an identity,
+then register a source, view it, anchor a batch of log lines, walk the chain of
+anchors, or verify a batch (with buttons that tamper with the stored lines to show
+a MISMATCH). A terminal pane prints the `pt_query` / `pt_invoke` command matching
+every call.
+
+```bash
+cd ui
+go run . -demo       # no Fabric needed: in-memory ledger running the chaincode rules
+go run .             # the test network deployed by scripts/deploy.sh
+```
+
+Then open http://127.0.0.1:8080. Flags: `-addr`, `-tn` (or `FABRIC_TN`),
+`-channel`, `-chaincode`, `-keys`.
+
+The console computes Merkle roots exactly like `clients/phantomtrace_client.py`.
+When a source is registered without a pasted public key, the console creates the
+collector's key pair and keeps the private key in `ui/keys/` so it can sign that
+source's batches; in production that key stays on the collector host. The server
+listens on 127.0.0.1 only, since anyone who can open the page can act as every
+enrolled user.
 
 The ledger KPIs (commit latency, throughput, behaviour with one orderer down) are
 measured with Hyperledger Caliper against this deployment.

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="266" viewBox="0 0 1000 266">
+<rect width="100%" height="100%" fill="white"/>
+<text x="28" y="43" font-family="Arial" font-size="24" font-weight="bold" fill="#172b45">Log payload versus anchor metadata</text>
+<text x="28" y="73" font-family="Arial" font-size="14" fill="#556578">Bytes for the same 50 batches</text>
+<text x="28" y="125" font-family="Arial" font-size="14" fill="#233247">Raw simulated logs</text>
+<rect x="335" y="100" width="500" height="36" rx="4" fill="#edf2f7"/>
+<rect x="335" y="100" width="500.00" height="36" rx="4" fill="#21658b"/>
+<text x="844.00" y="124" font-family="Arial" font-size="14" fill="#172b45">4,917,313 bytes</text>
+<text x="28" y="183" font-family="Arial" font-size="14" fill="#233247">Serialized anchor metadata</text>
+<rect x="335" y="158" width="500" height="36" rx="4" fill="#edf2f7"/>
+<rect x="335" y="158" width="3.41" height="36" rx="4" fill="#21658b"/>
+<text x="347.41" y="182" font-family="Arial" font-size="14" fill="#172b45">33,550 bytes</text>
+<text x="28" y="242" font-family="Arial" font-size="12" fill="#64748b">Payload-size reduction: 99.32%. Excludes Fabric ledger overhead.</text>
+</svg>

@@ -1,0 +1,24 @@
+{
+  "test": {
+    "name": "PhantomTrace committed verification benchmark",
+    "description": "Five synthetic verification writes at target 1 TPS",
+    "workers": {
+      "number": 1
+    },
+    "rounds": [
+      {
+        "label": "Record verification",
+        "txNumber": 5,
+        "rateControl": {
+          "type": "fixed-rate",
+          "opts": {
+            "tps": 1
+          }
+        },
+        "workload": {
+          "module": "workloads/write-verification.js"
+        }
+      }
+    ]
+  }
+}

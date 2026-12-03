@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="380" viewBox="0 0 760 380">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="30" y="46" font-family="Arial" font-size="23" font-weight="bold" fill="#172b45">Verification-write throughput</text>
+<text x="30" y="75" font-family="Arial" font-size="14" fill="#556578">PhantomTrace | Hyperledger Caliper | 3 experiments</text>
+<text x="30" y="138" font-family="Arial" font-size="15" fill="#233247">Target 1 TPS (5 writes)</text>
+<rect x="225" y="112" width="405" height="40" rx="5" fill="#edf2f7"/>
+<rect x="225" y="112" width="67.5" height="40" rx="5" fill="#21658b"/>
+<text x="302.5" y="138" font-family="Arial" font-size="16" font-weight="bold" fill="#172b45">1 TPS</text>
+<text x="30" y="213" font-family="Arial" font-size="15" fill="#233247">Target 2 TPS (20 writes)</text>
+<rect x="225" y="187" width="405" height="40" rx="5" fill="#edf2f7"/>
+<rect x="225" y="187" width="121.5" height="40" rx="5" fill="#21658b"/>
+<text x="356.5" y="213" font-family="Arial" font-size="16" font-weight="bold" fill="#172b45">1.8 TPS</text>
+<text x="30" y="288" font-family="Arial" font-size="15" fill="#233247">Target 5 TPS (30 writes)</text>
+<rect x="225" y="262" width="405" height="40" rx="5" fill="#edf2f7"/>
+<rect x="225" y="262" width="344.2" height="40" rx="5" fill="#21658b"/>
+<text x="579.2" y="288" font-family="Arial" font-size="16" font-weight="bold" fill="#172b45">5.1 TPS</text>
+<text x="30" y="355" font-family="Arial" font-size="12" fill="#64748b">One Caliper worker; local Fabric test network; small experimental runs.</text>
+</svg>

@@ -1,0 +1,14 @@
+{
+    "anchorId": "caliper-anchor-20261203163132:0000000001",
+    "sourceId": "caliper-anchor-20261203163132",
+    "batchNumber": 1,
+    "firstEvent": 1,
+    "lastEvent": 1,
+    "merkleRoot": "780707a9c1b52fd1406100b84a1b2eaf9afa5b2803886d8aa841542497ed1047",
+    "previousRoot": "0000000000000000000000000000000000000000000000000000000000000000",
+    "collectedAt": "2026-12-03T16:35:54Z",
+    "collectorSignature": "3044022078fa1457832f01e0df8d397105efe79baee1316d85de5557832541c2d333fae50220315c7a826ab05e1f1896ea925d74d14dea895aa9d81ea05da864717f65820dcb",
+    "submittedBy": "Org1MSP/eDUwOTo6Q049Y29sbGVjdG9yLW9yZzEsT1U9Y2xpZW50LE89SHlwZXJsZWRnZXIsU1Q9Tm9ydGggQ2Fyb2xpbmEsQz1VUzo6Q049Y2Eub3JnMS5leGFtcGxlLmNvbSxPPW9yZzEuZXhhbXBsZS5jb20sTD1EdXJoYW0sU1Q9Tm9ydGggQ2Fyb2xpbmEsQz1VUw==",
+    "timestamp": "2026-12-03T16:35:54.583Z",
+    "txId": "d1c78ba1e6be7fadd7cdb31df9cf0979b140eca2deddce18aa336cd3a5612109"
+}

@@ -1,0 +1,24 @@
+{
+  "test": {
+    "name": "PhantomTrace 20-write benchmark",
+    "description": "20 verification writes at target 2 TPS",
+    "workers": {
+      "number": 1
+    },
+    "rounds": [
+      {
+        "label": "Record verification - 2 TPS",
+        "txNumber": 20,
+        "rateControl": {
+          "type": "fixed-rate",
+          "opts": {
+            "tps": 2
+          }
+        },
+        "workload": {
+          "module": "workloads/write-verification.js"
+        }
+      }
+    ]
+  }
+}

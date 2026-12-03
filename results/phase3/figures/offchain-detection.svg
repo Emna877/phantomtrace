@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="614" viewBox="0 0 1000 614">
+<rect width="100%" height="100%" fill="white"/>
+<text x="28" y="43" font-family="Arial" font-size="24" font-weight="bold" fill="#172b45">Detection outcomes by scenario</text>
+<text x="28" y="73" font-family="Arial" font-size="14" fill="#556578">Flagged cases as a percentage of each scenario's trials</text>
+<text x="28" y="125" font-family="Arial" font-size="14" fill="#233247">Modify one byte in one event</text>
+<rect x="335" y="100" width="500" height="36" rx="4" fill="#edf2f7"/>
+<rect x="335" y="100" width="500.00" height="36" rx="4" fill="#21658b"/>
+<text x="844.00" y="124" font-family="Arial" font-size="14" fill="#172b45">100/100 attacks detected</text>
+<text x="28" y="183" font-family="Arial" font-size="14" fill="#233247">Delete 15 consecutive events</text>
+<rect x="335" y="158" width="500" height="36" rx="4" fill="#edf2f7"/>
+<rect x="335" y="158" width="500.00" height="36" rx="4" fill="#21658b"/>
+<text x="844.00" y="182" font-family="Arial" font-size="14" fill="#172b45">100/100 attacks detected</text>
+<text x="28" y="241" font-family="Arial" font-size="14" fill="#233247">Insert one forged event</text>
+<rect x="335" y="216" width="500" height="36" rx="4" fill="#edf2f7"/>
+<rect x="335" y="216" width="500.00" height="36" rx="4" fill="#21658b"/>
+<text x="844.00" y="240" font-family="Arial" font-size="14" fill="#172b45">100/100 attacks detected</text>
+<text x="28" y="299" font-family="Arial" font-size="14" fill="#233247">Swap the order of two events</text>
+<rect x="335" y="274" width="500" height="36" rx="4" fill="#edf2f7"/>
+<rect x="335" y="274" width="500.00" height="36" rx="4" fill="#21658b"/>
+<text x="844.00" y="298" font-family="Arial" font-size="14" fill="#172b45">100/100 attacks detected</text>
+<text x="28" y="357" font-family="Arial" font-size="14" fill="#233247">Rewrite a whole batch</text>
+<rect x="335" y="332" width="500" height="36" rx="4" fill="#edf2f7"/>
+<rect x="335" y="332" width="500.00" height="36" rx="4" fill="#21658b"/>
+<text x="844.00" y="356" font-family="Arial" font-size="14" fill="#172b45">100/100 attacks detected</text>
+<text x="28" y="415" font-family="Arial" font-size="14" fill="#233247">Delete a whole batch</text>
+<rect x="335" y="390" width="500" height="36" rx="4" fill="#edf2f7"/>
+<rect x="335" y="390" width="500.00" height="36" rx="4" fill="#21658b"/>
+<text x="844.00" y="414" font-family="Arial" font-size="14" fill="#172b45">100/100 attacks detected</text>
+<text x="28" y="473" font-family="Arial" font-size="14" fill="#233247">Delete the last 1-5 batches</text>
+<rect x="335" y="448" width="500" height="36" rx="4" fill="#edf2f7"/>
+<rect x="335" y="448" width="500.00" height="36" rx="4" fill="#21658b"/>
+<text x="844.00" y="472" font-family="Arial" font-size="14" fill="#172b45">100/100 attacks detected</text>
+<text x="28" y="531" font-family="Arial" font-size="14" fill="#233247">No tampering (control)</text>
+<rect x="335" y="506" width="500" height="36" rx="4" fill="#edf2f7"/>
+<rect x="335" y="506" width="0.00" height="36" rx="4" fill="#21658b"/>
+<text x="344.00" y="530" font-family="Arial" font-size="14" fill="#172b45">0/100 false positives</text>
+<text x="28" y="590" font-family="Arial" font-size="12" fill="#64748b">Clean controls should remain unflagged; use scenario labels to interpret results.</text>
+</svg>

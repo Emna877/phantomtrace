@@ -1,0 +1,76 @@
+2026.12.03-17:24:32.603[32m info [39m [caliper] [cli-launch-manager] 	Set workspace path: /Users/khadijagan/phantomtrace-caliper
+2026.12.03-17:24:32.604[32m info [39m [caliper] [cli-launch-manager] 	Set benchmark configuration path: /Users/khadijagan/phantomtrace-caliper/benchmarks/write-2tps.json
+2026.12.03-17:24:32.604[32m info [39m [caliper] [cli-launch-manager] 	Set network configuration path: /Users/khadijagan/phantomtrace-caliper/networks/phantomtrace.json
+2026.12.03-17:24:32.604[32m info [39m [caliper] [cli-launch-manager] 	Set SUT type: fabric
+2026.12.03-17:24:32.619[32m info [39m [caliper] [benchmark-validator] 	No observer specified, will default to `none`
+2026.12.03-17:24:32.619[32m info [39m [caliper] [caliper-engine] 	Starting benchmark flow
+2026.12.03-17:24:32.619[32m info [39m [caliper] [caliper-engine] 	Skipping start commands due to benchmark flow conditioning
+2026.12.03-17:24:32.619[32m info [39m [caliper] [caliper-engine] 	Skipping initialization phase due to benchmark flow conditioning
+2026.12.03-17:24:32.620[32m info [39m [caliper] [caliper-engine] 	Skipping install smart contract phase due to benchmark flow conditioning
+2026.12.03-17:24:32.759[32m info [39m [caliper] [FabricConnectorFactory] 	Initializing peer gateway connector compatible with installed fabric-gateway SDK: 1.7.1
+2026.12.03-17:24:32.774[32m info [39m [caliper] [IdentityManager] 	Adding investigator (admin=false) as investigator for organization Org2MSP
+2026.12.03-17:24:32.776[32m info [39m [caliper] [monitor.js] 	No resource monitors specified
+2026.12.03-17:24:32.777[32m info [39m [caliper] [default-observer] 	Observer interval set to 5000 milliseconds
+2026.12.03-17:24:32.778[32m info [39m [caliper] [round-orchestrator] 	Preparing worker connections
+2026.12.03-17:24:32.779[32m info [39m [caliper] [worker-orchestrator] 	Launching worker 1 of 1
+2026.12.03-17:24:32.782[32m info [39m [caliper] [worker-orchestrator] 	Messenger not configured, entering configure phase...
+2026.12.03-17:24:32.782[32m info [39m [caliper] [worker-orchestrator] 	No existing workers detected, entering worker launch phase...
+2026.12.03-17:24:32.782[32m info [39m [caliper] [worker-orchestrator] 	Waiting for 1 workers to be connected...
+2026.12.03-17:24:32.962[32m info [39m [caliper] [cli-launch-worker] 	Set workspace path: /Users/khadijagan/phantomtrace-caliper
+2026.12.03-17:24:32.962[32m info [39m [caliper] [cli-launch-worker] 	Set benchmark configuration path: /Users/khadijagan/phantomtrace-caliper/benchmarks/write-2tps.json
+2026.12.03-17:24:32.962[32m info [39m [caliper] [cli-launch-worker] 	Set network configuration path: /Users/khadijagan/phantomtrace-caliper/networks/phantomtrace.json
+2026.12.03-17:24:32.962[32m info [39m [caliper] [cli-launch-worker] 	Set SUT type: fabric
+2026.12.03-17:24:32.978[32m info [39m [caliper] [worker-orchestrator] 	1 workers connected, progressing to worker assignment phase.
+2026.12.03-17:24:32.978[32m info [39m [caliper] [worker-orchestrator] 	Workers currently unassigned, awaiting index assignment...
+2026.12.03-17:24:32.978[32m info [39m [caliper] [worker-orchestrator] 	Waiting for 1 workers to be assigned...
+2026.12.03-17:24:32.983[32m info [39m [caliper] [worker-orchestrator] 	1 workers assigned, progressing to worker initialization phase.
+2026.12.03-17:24:32.983[32m info [39m [caliper] [worker-orchestrator] 	Waiting for 1 workers to be ready...
+2026.12.03-17:24:32.984[32m info [39m [caliper] [worker-message-handler] 	Initializing Worker#0...
+2026.12.03-17:24:33.038[32m info [39m [caliper] [FabricConnectorFactory] 	Initializing peer gateway connector compatible with installed fabric-gateway SDK: 1.7.1
+2026.12.03-17:24:33.041[32m info [39m [caliper] [IdentityManager] 	Adding investigator (admin=false) as investigator for organization Org2MSP
+2026.12.03-17:24:33.042[32m info [39m [caliper] [worker-message-handler] 	Worker#0 initialized
+2026.12.03-17:24:33.042[32m info [39m [caliper] [worker-orchestrator] 	1 workers ready, progressing to test preparation phase.
+2026.12.03-17:24:33.042[32m info [39m [caliper] [round-orchestrator] 	Started round 1 (Record verification - 2 TPS)
+2026.12.03-17:24:33.042[32m info [39m [caliper] [worker-message-handler] 	Preparing Worker#0 for Round#0
+2026.12.03-17:24:33.060[32m info [39m [caliper] [connectors/peer-gateway/PeerGateway] 	Generating contract map for user investigator
+2026.12.03-17:24:33.060[32m info [39m [caliper] [caliper-worker] 	Info: worker 0 prepare test phase for round 0 is starting...
+2026.12.03-17:24:33.064[32m info [39m [caliper] [connectors/peer-gateway/PeerGateway] 	disconnecting gateway for user investigator
+2026.12.03-17:24:33.064[32m info [39m [caliper] [connectors/peer-gateway/PeerGateway] 	disconnecting gRpc client at peer peer0.org2.example.com
+2026.12.03-17:24:33.065[32m info [39m [caliper] [caliper-worker] 	Info: worker 0 prepare test phase for round 0 is completed
+2026.12.03-17:24:33.065[32m info [39m [caliper] [worker-message-handler] 	Worker#0 prepared for Round#0
+2026.12.03-17:24:33.065[32m info [39m [caliper] [worker-orchestrator] 	1 workers prepared, progressing to test phase.
+2026.12.03-17:24:33.065[32m info [39m [caliper] [round-orchestrator] 	Monitors successfully started
+2026.12.03-17:24:33.066[32m info [39m [caliper] [worker-message-handler] 	Worker#0 is starting Round#0
+2026.12.03-17:24:33.070[32m info [39m [caliper] [connectors/peer-gateway/PeerGateway] 	Generating contract map for user investigator
+2026.12.03-17:24:33.071[32m info [39m [caliper] [caliper-worker] 	Worker #0 starting workload loop
+2026.12.03-17:24:38.092[32m info [39m [caliper] [default-observer] 	[Record verification - 2 TPS Round 0 Transaction Info] - Submitted: 9 Succ: 5 Fail:0 Unfinished:4
+2026.12.03-17:24:43.064[32m info [39m [caliper] [default-observer] 	[Record verification - 2 TPS Round 0 Transaction Info] - Submitted: 19 Succ: 14 Fail:0 Unfinished:5
+2026.12.03-17:24:45.189[32m info [39m [caliper] [connectors/peer-gateway/PeerGateway] 	disconnecting gateway for user investigator
+2026.12.03-17:24:45.189[32m info [39m [caliper] [connectors/peer-gateway/PeerGateway] 	disconnecting gRpc client at peer peer0.org2.example.com
+2026.12.03-17:24:45.190[32m info [39m [caliper] [worker-message-handler] 	Worker#0 finished Round#0
+2026.12.03-17:24:50.198[32m info [39m [caliper] [default-observer] 	Resetting txCount indicator count
+2026.12.03-17:24:50.205[32m info [39m [caliper] [report-builder] 	### Test result ###
+2026.12.03-17:24:50.214[32m info [39m [caliper] [report-builder] 	
++-----------------------------+------+------+-----------------+-----------------+-----------------+-----------------+------------------+
+| Name                        | Succ | Fail | Send Rate (TPS) | Max Latency (s) | Min Latency (s) | Avg Latency (s) | Throughput (TPS) |
+|-----------------------------|------|------|-----------------|-----------------|-----------------|-----------------|------------------|
+| Record verification - 2 TPS | 20   | 0    | 2.1             | 2.15            | 0.05            | 1.25            | 1.8              |
++-----------------------------+------+------+-----------------+-----------------+-----------------+-----------------+------------------+
+
+2026.12.03-17:24:50.215[32m info [39m [caliper] [round-orchestrator] 	Finished round 1 (Record verification - 2 TPS) in 11.116 seconds
+2026.12.03-17:24:50.215[32m info [39m [caliper] [monitor.js] 	Stopping all monitors
+2026.12.03-17:24:50.215[32m info [39m [caliper] [report-builder] 	### All test results ###
+2026.12.03-17:24:50.218[32m info [39m [caliper] [report-builder] 	
++-----------------------------+------+------+-----------------+-----------------+-----------------+-----------------+------------------+
+| Name                        | Succ | Fail | Send Rate (TPS) | Max Latency (s) | Min Latency (s) | Avg Latency (s) | Throughput (TPS) |
+|-----------------------------|------|------|-----------------|-----------------|-----------------|-----------------|------------------|
+| Record verification - 2 TPS | 20   | 0    | 2.1             | 2.15            | 0.05            | 1.25            | 1.8              |
++-----------------------------+------+------+-----------------+-----------------+-----------------+-----------------+------------------+
+
+2026.12.03-17:24:50.235[32m info [39m [caliper] [report-builder] 	Generated report with path /Users/khadijagan/phantomtrace-caliper/report.html
+2026.12.03-17:24:50.235[32m info [39m [caliper] [monitor.js] 	Stopping all monitors
+2026.12.03-17:24:50.235[32m info [39m [caliper] [worker-orchestrator] 	Sending exit message to connected workers
+2026.12.03-17:24:50.235[32m info [39m [caliper] [round-orchestrator] 	Benchmark finished in 17.193 seconds. Total rounds: 1. Successful rounds: 1. Failed rounds: 0.
+2026.12.03-17:24:50.235[32m info [39m [caliper] [caliper-engine] 	Skipping end command due to benchmark flow conditioning
+2026.12.03-17:24:50.235[32m info [39m [caliper] [cli-launch-manager] 	Benchmark successfully finished!
+2026.12.03-17:24:50.236[32m info [39m [caliper] [worker-message-handler] 	Worker#0 is exiting

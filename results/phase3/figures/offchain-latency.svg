@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="382" viewBox="0 0 1000 382">
+<rect width="100%" height="100%" fill="white"/>
+<text x="28" y="43" font-family="Arial" font-size="24" font-weight="bold" fill="#172b45">Off-chain processing latency</text>
+<text x="28" y="73" font-family="Arial" font-size="14" fill="#556578">Milliseconds per 1,000-event batch</text>
+<text x="28" y="125" font-family="Arial" font-size="14" fill="#233247">Seal + sign: mean</text>
+<rect x="335" y="100" width="500" height="36" rx="4" fill="#edf2f7"/>
+<rect x="335" y="100" width="174.36" height="36" rx="4" fill="#21658b"/>
+<text x="518.36" y="124" font-family="Arial" font-size="14" fill="#172b45">1.514 ms</text>
+<text x="28" y="183" font-family="Arial" font-size="14" fill="#233247">Seal + sign: p95</text>
+<rect x="335" y="158" width="500" height="36" rx="4" fill="#edf2f7"/>
+<rect x="335" y="158" width="454.55" height="36" rx="4" fill="#21658b"/>
+<text x="798.55" y="182" font-family="Arial" font-size="14" fill="#172b45">3.947 ms</text>
+<text x="28" y="241" font-family="Arial" font-size="14" fill="#233247">Verify: mean</text>
+<rect x="335" y="216" width="500" height="36" rx="4" fill="#edf2f7"/>
+<rect x="335" y="216" width="113.09" height="36" rx="4" fill="#21658b"/>
+<text x="457.09" y="240" font-family="Arial" font-size="14" fill="#172b45">0.982 ms</text>
+<text x="28" y="299" font-family="Arial" font-size="14" fill="#233247">Verify: p95</text>
+<rect x="335" y="274" width="500" height="36" rx="4" fill="#edf2f7"/>
+<rect x="335" y="274" width="114.47" height="36" rx="4" fill="#21658b"/>
+<text x="458.47" y="298" font-family="Arial" font-size="14" fill="#172b45">0.994 ms</text>
+<text x="28" y="358" font-family="Arial" font-size="12" fill="#64748b">Measured locally; excludes Fabric transaction commitment time.</text>
+</svg>

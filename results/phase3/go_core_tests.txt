@@ -1,0 +1,30 @@
+?   	github.com/phantomtrace/chaincode/core	[no test files]
+=== RUN   TestAnchorChainSignedByPythonCollector
+--- PASS: TestAnchorChainSignedByPythonCollector (0.00s)
+=== RUN   TestAnchorRejections
+--- PASS: TestAnchorRejections (0.00s)
+=== RUN   TestKeyRotationNeedsSecondOrganization
+--- PASS: TestKeyRotationNeedsSecondOrganization (0.00s)
+=== RUN   TestReadScopeAndHistory
+--- PASS: TestReadScopeAndHistory (0.00s)
+=== RUN   TestRevokeStopsAnchoring
+--- PASS: TestRevokeStopsAnchoring (0.00s)
+PASS
+ok  	github.com/phantomtrace/chaincode/core/anchor	0.387s
+?   	github.com/phantomtrace/chaincode/core/coretest	[no test files]
+=== RUN   TestRegisterLogSource
+--- PASS: TestRegisterLogSource (0.00s)
+=== RUN   TestKeyRotationRules
+--- PASS: TestKeyRotationRules (0.00s)
+=== RUN   TestRevokeRules
+--- PASS: TestRevokeRules (0.00s)
+=== RUN   TestReadScope
+--- PASS: TestReadScope (0.00s)
+PASS
+ok  	github.com/phantomtrace/chaincode/core/registry	0.800s
+=== RUN   TestVerificationResultSetByChaincode
+--- PASS: TestVerificationResultSetByChaincode (0.00s)
+=== RUN   TestVerificationDependsOnAnchor
+--- PASS: TestVerificationDependsOnAnchor (0.00s)
+PASS
+ok  	github.com/phantomtrace/chaincode/core/verification	1.119s

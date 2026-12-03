@@ -1,0 +1,776 @@
+[0;34mUsing docker and docker-compose[0m
+[0;34mStopping network[0m
+time="2026-12-03T16:43:40+01:00" level=warning msg="jobs of project \"compose\" not removed: the engine's jobs extension is enabled but not ready: write unix ->/Users/khadijagan/.docker/run/docker.sock: write: broken pipe"
+ Container peer0.org2.example.com Stopping 
+ Container ca_orderer Stopping 
+ Container peer0.org1.example.com Stopping 
+ Container orderer.example.com Stopping 
+ Container ca_org1 Stopping 
+ Container ca_org2 Stopping 
+ Container ca_orderer Stopped 
+ Container ca_orderer Removing 
+ Container orderer.example.com Stopped 
+ Container orderer.example.com Removing 
+ Container ca_org2 Stopped 
+ Container ca_org2 Removing 
+ Container peer0.org2.example.com Stopped 
+ Container peer0.org2.example.com Removing 
+ Container peer0.org1.example.com Stopped 
+ Container peer0.org1.example.com Removing 
+ Container ca_org1 Stopped 
+ Container ca_org1 Removing 
+ Container ca_org2 Removed 
+ Container ca_org1 Removed 
+ Container ca_orderer Removed 
+ Container peer0.org2.example.com Removed 
+ Container orderer.example.com Removed 
+ Container peer0.org1.example.com Removed 
+ Volume compose_peer0.org2.example.com Removing 
+ Volume compose_orderer.example.com Removing 
+ Volume compose_peer0.org1.example.com Removing 
+ Network fabric_test Removing 
+ Volume compose_orderer.example.com Removed 
+ Volume compose_peer0.org1.example.com Removed 
+ Volume compose_peer0.org2.example.com Removed 
+ Network fabric_test Removed 
+Error response from daemon: get docker_orderer.example.com: no such volume
+Error response from daemon: get docker_peer0.org1.example.com: no such volume
+Error response from daemon: get docker_peer0.org2.example.com: no such volume
+[0;34mRemoving remaining containers[0m
+bde379c2d2de
+d7d76a6cdb62
+[0;34mRemoving generated chaincode docker images[0m
+Untagged: dev-peer0.org2.example.com-phantomtrace_1.0-9415dc184ce5fbd0247f78720cff8667bce2f30a324a8d1aeae6b62ee8f22f47-e07ad09bec71c88f759cf3082fedad4ac2f13ef3b86ce42dd545716448b4bb5b:latest
+Deleted: sha256:b3ea4598d7700279afd616b2dd93a69db2722d69cf049e8ddec52311d2b7d910
+Untagged: dev-peer0.org1.example.com-phantomtrace_1.0-9415dc184ce5fbd0247f78720cff8667bce2f30a324a8d1aeae6b62ee8f22f47-6d8ff925ecac040f2231fc03c5256ca09161da12c742f0d5439a311a1536a36c:latest
+Deleted: sha256:4d7b1cdfd7bf00e5b8fd79ece30b83e8331ff96cf8c9c258ab69b67e95a8bd6e
+[0;34mUsing docker and docker-compose[0m
+[0;34mCreating channel 'phantomtrace'.[0m
+[0;34mIf network is not up, starting nodes with CLI timeout of '5' tries and CLI delay of '3' seconds and using database 'leveldb with crypto from 'Certificate Authorities'[0m
+[0;34mBringing up network[0m
+[0;34mLOCAL_VERSION=v2.5.16[0m
+[0;34mDOCKER_IMAGE_VERSION=v2.5.16[0m
+[0;34mCA_LOCAL_VERSION=v1.5.17[0m
+[0;34mCA_DOCKER_IMAGE_VERSION=v1.5.17[0m
+[0;34mGenerating certificates using Fabric CA[0m
+ Network fabric_test Creating 
+ Network fabric_test Created 
+ Container ca_org2 Creating 
+ Container ca_org1 Creating 
+ Container ca_orderer Creating 
+ Container ca_orderer Created 
+ Container ca_org1 Created 
+ Container ca_org2 Created 
+ Container ca_org2 Starting 
+ Container ca_orderer Starting 
+ Container ca_org1 Starting 
+ Container ca_org2 Started 
+ Container ca_orderer Started 
+ Container ca_org1 Started 
++ fabric-ca-client getcainfo -u https://admin:adminpw@localhost:7054 --caname ca-org1 --tls.certfiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/fabric-ca/org1/ca-cert.pem
+2026/12/03 16:43:49 [INFO] Configuration file location: /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/fabric-ca-client-config.yaml
+2026/12/03 16:43:49 [INFO] TLS Enabled
+2026/12/03 16:43:49 [INFO] Stored root CA certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/msp/cacerts/localhost-7054-ca-org1.pem
+2026/12/03 16:43:49 [INFO] Stored Issuer public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/msp/IssuerPublicKey
+2026/12/03 16:43:49 [INFO] Stored Issuer revocation public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/msp/IssuerRevocationPublicKey
++ res=0
+[0;34mCreating Org1 Identities[0m
+[0;34mEnrolling the CA admin[0m
++ fabric-ca-client enroll -u https://admin:adminpw@localhost:7054 --caname ca-org1 --tls.certfiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/fabric-ca/org1/ca-cert.pem
+2026/12/03 16:43:49 [INFO] Created a default configuration file at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/fabric-ca-client-config.yaml
+2026/12/03 16:43:49 [INFO] TLS Enabled
+2026/12/03 16:43:49 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/03 16:43:49 [INFO] encoded CSR
+2026/12/03 16:43:49 [INFO] Stored client certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/msp/signcerts/cert.pem
+2026/12/03 16:43:49 [INFO] Stored root CA certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/msp/cacerts/localhost-7054-ca-org1.pem
+2026/12/03 16:43:49 [INFO] Stored Issuer public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/msp/IssuerPublicKey
+2026/12/03 16:43:49 [INFO] Stored Issuer revocation public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/msp/IssuerRevocationPublicKey
+[0;34mRegistering peer0[0m
++ fabric-ca-client register --caname ca-org1 --id.name peer0 --id.secret peer0pw --id.type peer --tls.certfiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/fabric-ca/org1/ca-cert.pem
+2026/12/03 16:43:49 [INFO] Configuration file location: /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/fabric-ca-client-config.yaml
+2026/12/03 16:43:49 [INFO] TLS Enabled
+2026/12/03 16:43:49 [INFO] TLS Enabled
+Password: peer0pw
+[0;34mRegistering user[0m
++ fabric-ca-client register --caname ca-org1 --id.name user1 --id.secret user1pw --id.type client --tls.certfiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/fabric-ca/org1/ca-cert.pem
+2026/12/03 16:43:49 [INFO] Configuration file location: /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/fabric-ca-client-config.yaml
+2026/12/03 16:43:49 [INFO] TLS Enabled
+2026/12/03 16:43:49 [INFO] TLS Enabled
+Password: user1pw
+[0;34mRegistering the org admin[0m
++ fabric-ca-client register --caname ca-org1 --id.name org1admin --id.secret org1adminpw --id.type admin --tls.certfiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/fabric-ca/org1/ca-cert.pem
+2026/12/03 16:43:49 [INFO] Configuration file location: /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/fabric-ca-client-config.yaml
+2026/12/03 16:43:49 [INFO] TLS Enabled
+2026/12/03 16:43:49 [INFO] TLS Enabled
+Password: org1adminpw
+[0;34mGenerating the peer0 msp[0m
++ fabric-ca-client enroll -u https://peer0:peer0pw@localhost:7054 --caname ca-org1 -M /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/msp --tls.certfiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/fabric-ca/org1/ca-cert.pem
+2026/12/03 16:43:50 [INFO] TLS Enabled
+2026/12/03 16:43:50 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/03 16:43:50 [INFO] encoded CSR
+2026/12/03 16:43:50 [INFO] Stored client certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/msp/signcerts/cert.pem
+2026/12/03 16:43:50 [INFO] Stored root CA certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/msp/cacerts/localhost-7054-ca-org1.pem
+2026/12/03 16:43:50 [INFO] Stored Issuer public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/msp/IssuerPublicKey
+2026/12/03 16:43:50 [INFO] Stored Issuer revocation public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/msp/IssuerRevocationPublicKey
+[0;34mGenerating the peer0-tls certificates, use --csr.hosts to specify Subject Alternative Names[0m
++ fabric-ca-client enroll -u https://peer0:peer0pw@localhost:7054 --caname ca-org1 -M /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/tls --enrollment.profile tls --csr.hosts peer0.org1.example.com --csr.hosts localhost --tls.certfiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/fabric-ca/org1/ca-cert.pem
+2026/12/03 16:43:50 [INFO] TLS Enabled
+2026/12/03 16:43:50 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/03 16:43:50 [INFO] encoded CSR
+2026/12/03 16:43:50 [INFO] Stored client certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/tls/signcerts/cert.pem
+2026/12/03 16:43:50 [INFO] Stored TLS root CA certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/tls/tlscacerts/tls-localhost-7054-ca-org1.pem
+2026/12/03 16:43:50 [INFO] Stored Issuer public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/tls/IssuerPublicKey
+2026/12/03 16:43:50 [INFO] Stored Issuer revocation public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/tls/IssuerRevocationPublicKey
+[0;34mGenerating the user msp[0m
++ fabric-ca-client enroll -u https://user1:user1pw@localhost:7054 --caname ca-org1 -M /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/User1@org1.example.com/msp --tls.certfiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/fabric-ca/org1/ca-cert.pem
+2026/12/03 16:43:50 [INFO] TLS Enabled
+2026/12/03 16:43:50 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/03 16:43:50 [INFO] encoded CSR
+2026/12/03 16:43:50 [INFO] Stored client certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/User1@org1.example.com/msp/signcerts/cert.pem
+2026/12/03 16:43:50 [INFO] Stored root CA certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/User1@org1.example.com/msp/cacerts/localhost-7054-ca-org1.pem
+2026/12/03 16:43:50 [INFO] Stored Issuer public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/User1@org1.example.com/msp/IssuerPublicKey
+2026/12/03 16:43:50 [INFO] Stored Issuer revocation public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/User1@org1.example.com/msp/IssuerRevocationPublicKey
+[0;34mGenerating the org admin msp[0m
++ fabric-ca-client enroll -u https://org1admin:org1adminpw@localhost:7054 --caname ca-org1 -M /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/Admin@org1.example.com/msp --tls.certfiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/fabric-ca/org1/ca-cert.pem
+2026/12/03 16:43:50 [INFO] TLS Enabled
+2026/12/03 16:43:50 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/03 16:43:50 [INFO] encoded CSR
+2026/12/03 16:43:50 [INFO] Stored client certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/Admin@org1.example.com/msp/signcerts/cert.pem
+2026/12/03 16:43:50 [INFO] Stored root CA certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/Admin@org1.example.com/msp/cacerts/localhost-7054-ca-org1.pem
+2026/12/03 16:43:50 [INFO] Stored Issuer public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/Admin@org1.example.com/msp/IssuerPublicKey
+2026/12/03 16:43:50 [INFO] Stored Issuer revocation public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/Admin@org1.example.com/msp/IssuerRevocationPublicKey
+[0;34mCreating Org2 Identities[0m
+[0;34mEnrolling the CA admin[0m
++ fabric-ca-client enroll -u https://admin:adminpw@localhost:8054 --caname ca-org2 --tls.certfiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/fabric-ca/org2/ca-cert.pem
+2026/12/03 16:43:50 [INFO] Created a default configuration file at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/fabric-ca-client-config.yaml
+2026/12/03 16:43:50 [INFO] TLS Enabled
+2026/12/03 16:43:50 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/03 16:43:50 [INFO] encoded CSR
+2026/12/03 16:43:50 [INFO] Stored client certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/msp/signcerts/cert.pem
+2026/12/03 16:43:50 [INFO] Stored root CA certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/msp/cacerts/localhost-8054-ca-org2.pem
+2026/12/03 16:43:50 [INFO] Stored Issuer public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/msp/IssuerPublicKey
+2026/12/03 16:43:50 [INFO] Stored Issuer revocation public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/msp/IssuerRevocationPublicKey
+[0;34mRegistering peer0[0m
++ fabric-ca-client register --caname ca-org2 --id.name peer0 --id.secret peer0pw --id.type peer --tls.certfiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/fabric-ca/org2/ca-cert.pem
+2026/12/03 16:43:50 [INFO] Configuration file location: /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/fabric-ca-client-config.yaml
+2026/12/03 16:43:50 [INFO] TLS Enabled
+2026/12/03 16:43:50 [INFO] TLS Enabled
+Password: peer0pw
+[0;34mRegistering user[0m
++ fabric-ca-client register --caname ca-org2 --id.name user1 --id.secret user1pw --id.type client --tls.certfiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/fabric-ca/org2/ca-cert.pem
+2026/12/03 16:43:51 [INFO] Configuration file location: /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/fabric-ca-client-config.yaml
+2026/12/03 16:43:51 [INFO] TLS Enabled
+2026/12/03 16:43:51 [INFO] TLS Enabled
+Password: user1pw
+[0;34mRegistering the org admin[0m
++ fabric-ca-client register --caname ca-org2 --id.name org2admin --id.secret org2adminpw --id.type admin --tls.certfiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/fabric-ca/org2/ca-cert.pem
+2026/12/03 16:43:51 [INFO] Configuration file location: /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/fabric-ca-client-config.yaml
+2026/12/03 16:43:51 [INFO] TLS Enabled
+2026/12/03 16:43:51 [INFO] TLS Enabled
+Password: org2adminpw
+[0;34mGenerating the peer0 msp[0m
++ fabric-ca-client enroll -u https://peer0:peer0pw@localhost:8054 --caname ca-org2 -M /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/msp --tls.certfiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/fabric-ca/org2/ca-cert.pem
+2026/12/03 16:43:51 [INFO] TLS Enabled
+2026/12/03 16:43:51 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/03 16:43:51 [INFO] encoded CSR
+2026/12/03 16:43:51 [INFO] Stored client certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/msp/signcerts/cert.pem
+2026/12/03 16:43:51 [INFO] Stored root CA certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/msp/cacerts/localhost-8054-ca-org2.pem
+2026/12/03 16:43:51 [INFO] Stored Issuer public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/msp/IssuerPublicKey
+2026/12/03 16:43:51 [INFO] Stored Issuer revocation public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/msp/IssuerRevocationPublicKey
+[0;34mGenerating the peer0-tls certificates, use --csr.hosts to specify Subject Alternative Names[0m
++ fabric-ca-client enroll -u https://peer0:peer0pw@localhost:8054 --caname ca-org2 -M /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/tls --enrollment.profile tls --csr.hosts peer0.org2.example.com --csr.hosts localhost --tls.certfiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/fabric-ca/org2/ca-cert.pem
+2026/12/03 16:43:51 [INFO] TLS Enabled
+2026/12/03 16:43:51 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/03 16:43:51 [INFO] encoded CSR
+2026/12/03 16:43:51 [INFO] Stored client certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/tls/signcerts/cert.pem
+2026/12/03 16:43:51 [INFO] Stored TLS root CA certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/tls/tlscacerts/tls-localhost-8054-ca-org2.pem
+2026/12/03 16:43:51 [INFO] Stored Issuer public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/tls/IssuerPublicKey
+2026/12/03 16:43:51 [INFO] Stored Issuer revocation public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/tls/IssuerRevocationPublicKey
+[0;34mGenerating the user msp[0m
++ fabric-ca-client enroll -u https://user1:user1pw@localhost:8054 --caname ca-org2 -M /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/users/User1@org2.example.com/msp --tls.certfiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/fabric-ca/org2/ca-cert.pem
+2026/12/03 16:43:51 [INFO] TLS Enabled
+2026/12/03 16:43:51 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/03 16:43:51 [INFO] encoded CSR
+2026/12/03 16:43:51 [INFO] Stored client certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/users/User1@org2.example.com/msp/signcerts/cert.pem
+2026/12/03 16:43:51 [INFO] Stored root CA certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/users/User1@org2.example.com/msp/cacerts/localhost-8054-ca-org2.pem
+2026/12/03 16:43:51 [INFO] Stored Issuer public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/users/User1@org2.example.com/msp/IssuerPublicKey
+2026/12/03 16:43:51 [INFO] Stored Issuer revocation public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/users/User1@org2.example.com/msp/IssuerRevocationPublicKey
+[0;34mGenerating the org admin msp[0m
++ fabric-ca-client enroll -u https://org2admin:org2adminpw@localhost:8054 --caname ca-org2 -M /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/users/Admin@org2.example.com/msp --tls.certfiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/fabric-ca/org2/ca-cert.pem
+2026/12/03 16:43:51 [INFO] TLS Enabled
+2026/12/03 16:43:51 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/03 16:43:51 [INFO] encoded CSR
+2026/12/03 16:43:51 [INFO] Stored client certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/users/Admin@org2.example.com/msp/signcerts/cert.pem
+2026/12/03 16:43:51 [INFO] Stored root CA certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/users/Admin@org2.example.com/msp/cacerts/localhost-8054-ca-org2.pem
+2026/12/03 16:43:51 [INFO] Stored Issuer public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/users/Admin@org2.example.com/msp/IssuerPublicKey
+2026/12/03 16:43:51 [INFO] Stored Issuer revocation public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/users/Admin@org2.example.com/msp/IssuerRevocationPublicKey
+[0;34mCreating Orderer Org Identities[0m
+[0;34mEnrolling the CA admin[0m
++ fabric-ca-client enroll -u https://admin:adminpw@localhost:9054 --caname ca-orderer --tls.certfiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/12/03 16:43:52 [INFO] Created a default configuration file at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/fabric-ca-client-config.yaml
+2026/12/03 16:43:52 [INFO] TLS Enabled
+2026/12/03 16:43:52 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/03 16:43:52 [INFO] encoded CSR
+2026/12/03 16:43:52 [INFO] Stored client certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/msp/signcerts/cert.pem
+2026/12/03 16:43:52 [INFO] Stored root CA certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/msp/cacerts/localhost-9054-ca-orderer.pem
+2026/12/03 16:43:52 [INFO] Stored Issuer public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/msp/IssuerPublicKey
+2026/12/03 16:43:52 [INFO] Stored Issuer revocation public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/msp/IssuerRevocationPublicKey
+[0;34mRegistering orderer[0m
++ fabric-ca-client register --caname ca-orderer --id.name orderer --id.secret ordererpw --id.type orderer --tls.certfiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/12/03 16:43:52 [INFO] Configuration file location: /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/fabric-ca-client-config.yaml
+2026/12/03 16:43:52 [INFO] TLS Enabled
+2026/12/03 16:43:52 [INFO] TLS Enabled
+Password: ordererpw
+[0;34mGenerating the orderer MSP[0m
++ fabric-ca-client enroll -u https://orderer:ordererpw@localhost:9054 --caname ca-orderer -M /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/msp --tls.certfiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/12/03 16:43:52 [INFO] TLS Enabled
+2026/12/03 16:43:52 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/03 16:43:52 [INFO] encoded CSR
+2026/12/03 16:43:52 [INFO] Stored client certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/msp/signcerts/cert.pem
+2026/12/03 16:43:52 [INFO] Stored root CA certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/msp/cacerts/localhost-9054-ca-orderer.pem
+2026/12/03 16:43:52 [INFO] Stored Issuer public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/msp/IssuerPublicKey
+2026/12/03 16:43:52 [INFO] Stored Issuer revocation public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/msp/IssuerRevocationPublicKey
+[0;34mGenerating the orderer TLS certificates, use --csr.hosts to specify Subject Alternative Names[0m
++ fabric-ca-client enroll -u https://orderer:ordererpw@localhost:9054 --caname ca-orderer -M /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/tls --enrollment.profile tls --csr.hosts orderer.example.com --csr.hosts localhost --tls.certfiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/12/03 16:43:52 [INFO] TLS Enabled
+2026/12/03 16:43:52 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/03 16:43:52 [INFO] encoded CSR
+2026/12/03 16:43:53 [INFO] Stored client certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/tls/signcerts/cert.pem
+2026/12/03 16:43:53 [INFO] Stored TLS root CA certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/tls/tlscacerts/tls-localhost-9054-ca-orderer.pem
+2026/12/03 16:43:53 [INFO] Stored Issuer public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/tls/IssuerPublicKey
+2026/12/03 16:43:53 [INFO] Stored Issuer revocation public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/tls/IssuerRevocationPublicKey
+[0;34mRegistering orderer2[0m
++ fabric-ca-client register --caname ca-orderer --id.name orderer2 --id.secret orderer2pw --id.type orderer --tls.certfiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/12/03 16:43:53 [INFO] Configuration file location: /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/fabric-ca-client-config.yaml
+2026/12/03 16:43:53 [INFO] TLS Enabled
+2026/12/03 16:43:53 [INFO] TLS Enabled
+Password: orderer2pw
+[0;34mGenerating the orderer2 MSP[0m
++ fabric-ca-client enroll -u https://orderer2:orderer2pw@localhost:9054 --caname ca-orderer -M /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer2.example.com/msp --tls.certfiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/12/03 16:43:53 [INFO] TLS Enabled
+2026/12/03 16:43:53 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/03 16:43:53 [INFO] encoded CSR
+2026/12/03 16:43:53 [INFO] Stored client certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer2.example.com/msp/signcerts/cert.pem
+2026/12/03 16:43:53 [INFO] Stored root CA certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer2.example.com/msp/cacerts/localhost-9054-ca-orderer.pem
+2026/12/03 16:43:53 [INFO] Stored Issuer public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer2.example.com/msp/IssuerPublicKey
+2026/12/03 16:43:53 [INFO] Stored Issuer revocation public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer2.example.com/msp/IssuerRevocationPublicKey
+[0;34mGenerating the orderer2 TLS certificates, use --csr.hosts to specify Subject Alternative Names[0m
++ fabric-ca-client enroll -u https://orderer2:orderer2pw@localhost:9054 --caname ca-orderer -M /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer2.example.com/tls --enrollment.profile tls --csr.hosts orderer2.example.com --csr.hosts localhost --tls.certfiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/12/03 16:43:53 [INFO] TLS Enabled
+2026/12/03 16:43:53 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/03 16:43:53 [INFO] encoded CSR
+2026/12/03 16:43:53 [INFO] Stored client certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer2.example.com/tls/signcerts/cert.pem
+2026/12/03 16:43:53 [INFO] Stored TLS root CA certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer2.example.com/tls/tlscacerts/tls-localhost-9054-ca-orderer.pem
+2026/12/03 16:43:53 [INFO] Stored Issuer public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer2.example.com/tls/IssuerPublicKey
+2026/12/03 16:43:53 [INFO] Stored Issuer revocation public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer2.example.com/tls/IssuerRevocationPublicKey
+[0;34mRegistering orderer3[0m
++ fabric-ca-client register --caname ca-orderer --id.name orderer3 --id.secret orderer3pw --id.type orderer --tls.certfiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/12/03 16:43:53 [INFO] Configuration file location: /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/fabric-ca-client-config.yaml
+2026/12/03 16:43:53 [INFO] TLS Enabled
+2026/12/03 16:43:53 [INFO] TLS Enabled
+Password: orderer3pw
+[0;34mGenerating the orderer3 MSP[0m
++ fabric-ca-client enroll -u https://orderer3:orderer3pw@localhost:9054 --caname ca-orderer -M /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer3.example.com/msp --tls.certfiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/12/03 16:43:53 [INFO] TLS Enabled
+2026/12/03 16:43:53 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/03 16:43:53 [INFO] encoded CSR
+2026/12/03 16:43:53 [INFO] Stored client certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer3.example.com/msp/signcerts/cert.pem
+2026/12/03 16:43:53 [INFO] Stored root CA certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer3.example.com/msp/cacerts/localhost-9054-ca-orderer.pem
+2026/12/03 16:43:53 [INFO] Stored Issuer public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer3.example.com/msp/IssuerPublicKey
+2026/12/03 16:43:53 [INFO] Stored Issuer revocation public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer3.example.com/msp/IssuerRevocationPublicKey
+[0;34mGenerating the orderer3 TLS certificates, use --csr.hosts to specify Subject Alternative Names[0m
++ fabric-ca-client enroll -u https://orderer3:orderer3pw@localhost:9054 --caname ca-orderer -M /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer3.example.com/tls --enrollment.profile tls --csr.hosts orderer3.example.com --csr.hosts localhost --tls.certfiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/12/03 16:43:53 [INFO] TLS Enabled
+2026/12/03 16:43:53 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/03 16:43:53 [INFO] encoded CSR
+2026/12/03 16:43:54 [INFO] Stored client certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer3.example.com/tls/signcerts/cert.pem
+2026/12/03 16:43:54 [INFO] Stored TLS root CA certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer3.example.com/tls/tlscacerts/tls-localhost-9054-ca-orderer.pem
+2026/12/03 16:43:54 [INFO] Stored Issuer public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer3.example.com/tls/IssuerPublicKey
+2026/12/03 16:43:54 [INFO] Stored Issuer revocation public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer3.example.com/tls/IssuerRevocationPublicKey
+[0;34mRegistering orderer4[0m
++ fabric-ca-client register --caname ca-orderer --id.name orderer4 --id.secret orderer4pw --id.type orderer --tls.certfiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/12/03 16:43:54 [INFO] Configuration file location: /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/fabric-ca-client-config.yaml
+2026/12/03 16:43:54 [INFO] TLS Enabled
+2026/12/03 16:43:54 [INFO] TLS Enabled
+Password: orderer4pw
+[0;34mGenerating the orderer4 MSP[0m
++ fabric-ca-client enroll -u https://orderer4:orderer4pw@localhost:9054 --caname ca-orderer -M /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer4.example.com/msp --tls.certfiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/12/03 16:43:54 [INFO] TLS Enabled
+2026/12/03 16:43:54 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/03 16:43:54 [INFO] encoded CSR
+2026/12/03 16:43:54 [INFO] Stored client certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer4.example.com/msp/signcerts/cert.pem
+2026/12/03 16:43:54 [INFO] Stored root CA certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer4.example.com/msp/cacerts/localhost-9054-ca-orderer.pem
+2026/12/03 16:43:54 [INFO] Stored Issuer public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer4.example.com/msp/IssuerPublicKey
+2026/12/03 16:43:54 [INFO] Stored Issuer revocation public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer4.example.com/msp/IssuerRevocationPublicKey
+[0;34mGenerating the orderer4 TLS certificates, use --csr.hosts to specify Subject Alternative Names[0m
++ fabric-ca-client enroll -u https://orderer4:orderer4pw@localhost:9054 --caname ca-orderer -M /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer4.example.com/tls --enrollment.profile tls --csr.hosts orderer4.example.com --csr.hosts localhost --tls.certfiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/12/03 16:43:54 [INFO] TLS Enabled
+2026/12/03 16:43:54 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/03 16:43:54 [INFO] encoded CSR
+2026/12/03 16:43:54 [INFO] Stored client certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer4.example.com/tls/signcerts/cert.pem
+2026/12/03 16:43:54 [INFO] Stored TLS root CA certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer4.example.com/tls/tlscacerts/tls-localhost-9054-ca-orderer.pem
+2026/12/03 16:43:54 [INFO] Stored Issuer public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer4.example.com/tls/IssuerPublicKey
+2026/12/03 16:43:54 [INFO] Stored Issuer revocation public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer4.example.com/tls/IssuerRevocationPublicKey
+[0;34mRegistering the orderer admin[0m
++ fabric-ca-client register --caname ca-orderer --id.name ordererAdmin --id.secret ordererAdminpw --id.type admin --tls.certfiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/12/03 16:43:54 [INFO] Configuration file location: /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/fabric-ca-client-config.yaml
+2026/12/03 16:43:54 [INFO] TLS Enabled
+2026/12/03 16:43:54 [INFO] TLS Enabled
+Password: ordererAdminpw
+[0;34mGenerating the admin msp[0m
++ fabric-ca-client enroll -u https://ordererAdmin:ordererAdminpw@localhost:9054 --caname ca-orderer -M /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/users/Admin@example.com/msp --tls.certfiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/12/03 16:43:54 [INFO] TLS Enabled
+2026/12/03 16:43:54 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/03 16:43:54 [INFO] encoded CSR
+2026/12/03 16:43:54 [INFO] Stored client certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/users/Admin@example.com/msp/signcerts/cert.pem
+2026/12/03 16:43:54 [INFO] Stored root CA certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/users/Admin@example.com/msp/cacerts/localhost-9054-ca-orderer.pem
+2026/12/03 16:43:54 [INFO] Stored Issuer public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/users/Admin@example.com/msp/IssuerPublicKey
+2026/12/03 16:43:54 [INFO] Stored Issuer revocation public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/users/Admin@example.com/msp/IssuerRevocationPublicKey
+[0;34mGenerating CCP files for Org1 and Org2[0m
+time="2026-12-03T16:43:55+01:00" level=warning msg="Found orphan containers (ca_org1, ca_org2, ca_orderer) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Volume compose_orderer.example.com Creating 
+ Volume compose_peer0.org1.example.com Creating 
+ Volume compose_peer0.org2.example.com Creating 
+ Volume compose_peer0.org1.example.com Created 
+ Container peer0.org1.example.com Creating 
+ Volume compose_peer0.org2.example.com Created 
+ Container peer0.org2.example.com Creating 
+ Volume compose_orderer.example.com Created 
+ Container orderer.example.com Creating 
+ Container peer0.org2.example.com Created 
+ Container peer0.org1.example.com Created 
+ Container orderer.example.com Created 
+ Container peer0.org2.example.com Starting 
+ Container orderer.example.com Starting 
+ Container peer0.org1.example.com Starting 
+ Container peer0.org2.example.com Started 
+ Container orderer.example.com Started 
+ Container peer0.org1.example.com Started 
+CONTAINER ID   IMAGE                                   COMMAND                  CREATED                  STATUS                            PORTS                                                                                                                                   NAMES
+aa63f87563bc   hyperledger/fabric-peer:latest          "peer node start"        Less than a second ago   Up Less than a second             0.0.0.0:9051->9051/tcp, [::]:9051->9051/tcp, 0.0.0.0:9445->9445/tcp, [::]:9445->9445/tcp                                                peer0.org2.example.com
+13eb29a630a3   hyperledger/fabric-peer:latest          "peer node start"        Less than a second ago   Up Less than a second             0.0.0.0:7051->7051/tcp, [::]:7051->7051/tcp, 0.0.0.0:9444->9444/tcp, [::]:9444->9444/tcp                                                peer0.org1.example.com
+23be9073974f   hyperledger/fabric-orderer:latest       "orderer"                Less than a second ago   Up Less than a second             0.0.0.0:7050->7050/tcp, [::]:7050->7050/tcp, 0.0.0.0:7053->7053/tcp, [::]:7053->7053/tcp, 0.0.0.0:9443->9443/tcp, [::]:9443->9443/tcp   orderer.example.com
+3c25727a45aa   hyperledger/fabric-ca:latest            "sh -c 'fabric-ca-se…"   9 seconds ago            Up 8 seconds                      0.0.0.0:7054->7054/tcp, [::]:7054->7054/tcp, 0.0.0.0:17054->17054/tcp, [::]:17054->17054/tcp                                            ca_org1
+1796bc744604   hyperledger/fabric-ca:latest            "sh -c 'fabric-ca-se…"   9 seconds ago            Up 8 seconds                      0.0.0.0:8054->8054/tcp, [::]:8054->8054/tcp, 0.0.0.0:18054->18054/tcp, [::]:18054->18054/tcp                                            ca_org2
+5a8ded316584   hyperledger/fabric-ca:latest            "sh -c 'fabric-ca-se…"   9 seconds ago            Up 8 seconds                      0.0.0.0:9054->9054/tcp, [::]:9054->9054/tcp, 0.0.0.0:19054->19054/tcp, [::]:19054->19054/tcp                                            ca_orderer
+a36b9bd3bfa4   3a419ede4dca                            "/bin/sh -c '#(nop) …"   29 hours ago             Created                                                                                                                                                                   relaxed_almeida
+b03e0fedc089   da975efda741                            "/bin/sh -c '#(nop) …"   29 hours ago             Created                                                                                                                                                                   sharp_newton
+8dd871857e2a   71215708e9c8                            "/bin/sh -c '#(nop) …"   29 hours ago             Created                                                                                                                                                                   sharp_brattain
+7a835b9858e0   52bd5e820489                            "/bin/sh -c '#(nop) …"   29 hours ago             Created                                                                                                                                                                   sharp_moser
+69df659c096d   oryd/hydra:v2.2.0                       "hydra serve -c /etc…"   7 months ago             Restarting (255) 14 seconds ago                                                                                                                                           hydra-hydra-1
+cf22780e793d   oryd/hydra:v2.2.0                       "hydra migrate -c /e…"   7 months ago             Exited (0) 7 months ago                                                                                                                                                   hydra-hydra-migrate-1
+52403b90ec05   busybox                                 "chmod -R 777 /mnt/s…"   7 months ago             Exited (0) 7 months ago                                                                                                                                                   hydra-sqlite-1
+0613ba084e93   oryd/hydra-login-consent-node:v26.2.0   "npm run serve"          7 months ago             Up 2 hours                        0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp                                                                                             hydra-consent-1
+[0;34mUsing docker and docker-compose[0m
+[0;34mGenerating channel genesis block 'phantomtrace.block'[0m
+[0;34mUsing organization 1[0m
+/Users/khadijagan/blockchain-projects/fabric-samples/test-network/../bin/configtxgen
++ '[' 0 -eq 1 ']'
++ configtxgen -profile ChannelUsingRaft -outputBlock ./channel-artifacts/phantomtrace.block -channelID phantomtrace
+[34m2026-12-03 16:43:55.909 CET 0001 INFO[0m [common.tools.configtxgen] [34;1mmain[0m -> Loading configuration
+[34m2026-12-03 16:43:55.914 CET 0002 INFO[0m [common.tools.configtxgen.localconfig] [34;1mcompleteInitialization[0m -> orderer type: etcdraft
+[34m2026-12-03 16:43:55.914 CET 0003 INFO[0m [common.tools.configtxgen.localconfig] [34;1mcompleteInitialization[0m -> Orderer.EtcdRaft.Options unset, setting to tick_interval:"500ms" election_tick:10 heartbeat_tick:1 max_inflight_blocks:5 snapshot_interval_size:16777216 
+[34m2026-12-03 16:43:55.914 CET 0004 INFO[0m [common.tools.configtxgen.localconfig] [34;1mLoad[0m -> Loaded configuration: /Users/khadijagan/blockchain-projects/fabric-samples/test-network/configtx/configtx.yaml
+[34m2026-12-03 16:43:55.917 CET 0005 INFO[0m [common.tools.configtxgen] [34;1mdoOutputBlock[0m -> Generating genesis block
+[34m2026-12-03 16:43:55.917 CET 0006 INFO[0m [common.tools.configtxgen] [34;1mdoOutputBlock[0m -> Creating application channel genesis block
+[34m2026-12-03 16:43:55.918 CET 0007 INFO[0m [common.tools.configtxgen] [34;1mdoOutputBlock[0m -> Writing genesis block
++ res=0
+[0;34mCreating channel phantomtrace[0m
+[0;34mAdding orderers[0m
++ . scripts/orderer.sh phantomtrace
++ '[' 0 -eq 1 ']'
++ res=0
+Status: 201
+{
+	"name": "phantomtrace",
+	"url": "/participation/v1/channels/phantomtrace",
+	"consensusRelation": "consenter",
+	"status": "active",
+	"height": 1
+}
+
+[0;32mChannel 'phantomtrace' created[0m
+[0;34mJoining org1 peer to the channel...[0m
+[0;34mUsing organization 1[0m
++ peer channel join -b ./channel-artifacts/phantomtrace.block
++ res=0
+[34m2026-12-03 16:44:02.392 CET 0001 INFO[0m [channelCmd] [34;1mInitCmdFactory[0m -> Endorser and orderer connections initialized
+[34m2026-12-03 16:44:02.421 CET 0002 INFO[0m [channelCmd] [34;1mexecuteJoin[0m -> Successfully submitted proposal to join channel
+[0;34mJoining org2 peer to the channel...[0m
+[0;34mUsing organization 2[0m
++ peer channel join -b ./channel-artifacts/phantomtrace.block
++ res=0
+[34m2026-12-03 16:44:05.543 CET 0001 INFO[0m [channelCmd] [34;1mInitCmdFactory[0m -> Endorser and orderer connections initialized
+[34m2026-12-03 16:44:05.571 CET 0002 INFO[0m [channelCmd] [34;1mexecuteJoin[0m -> Successfully submitted proposal to join channel
+[0;34mSetting anchor peer for org1...[0m
+[0;34mUsing organization 1[0m
+[0;34mFetching channel config for channel phantomtrace[0m
+[0;34mUsing organization 1[0m
+[0;34mFetching the most recent configuration block for the channel[0m
+++ peer channel fetch config /Users/khadijagan/blockchain-projects/fabric-samples/test-network/channel-artifacts/config_block.pb -o localhost:7050 --ordererTLSHostnameOverride orderer.example.com -c phantomtrace --tls --cafile /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/tlsca/tlsca.example.com-cert.pem
+[34m2026-12-03 16:44:05.643 CET 0001 INFO[0m [channelCmd] [34;1mInitCmdFactory[0m -> Endorser and orderer connections initialized
+[34m2026-12-03 16:44:05.646 CET 0002 INFO[0m [cli.common] [34;1mreadBlock[0m -> Received block: 0
+[34m2026-12-03 16:44:05.646 CET 0003 INFO[0m [channelCmd] [34;1mfetch[0m -> Retrieving last config block: 0
+[34m2026-12-03 16:44:05.647 CET 0004 INFO[0m [cli.common] [34;1mreadBlock[0m -> Received block: 0
+[0;34mDecoding config block to JSON and isolating config to /Users/khadijagan/blockchain-projects/fabric-samples/test-network/channel-artifacts/Org1MSPconfig.json[0m
+++ configtxlator proto_decode --input /Users/khadijagan/blockchain-projects/fabric-samples/test-network/channel-artifacts/config_block.pb --type common.Block --output /Users/khadijagan/blockchain-projects/fabric-samples/test-network/channel-artifacts/config_block.json
+++ jq '.data.data[0].payload.data.config' /Users/khadijagan/blockchain-projects/fabric-samples/test-network/channel-artifacts/config_block.json
+++ res=0
+[0;34mGenerating anchor peer update transaction for Org1 on channel phantomtrace[0m
+++ jq '.channel_group.groups.Application.groups.Org1MSP.values += {"AnchorPeers":{"mod_policy": "Admins","value":{"anchor_peers": [{"host": "peer0.org1.example.com","port": 7051}]},"version": "0"}}' /Users/khadijagan/blockchain-projects/fabric-samples/test-network/channel-artifacts/Org1MSPconfig.json
+++ res=0
+++ configtxlator proto_encode --input /Users/khadijagan/blockchain-projects/fabric-samples/test-network/channel-artifacts/Org1MSPconfig.json --type common.Config --output /Users/khadijagan/blockchain-projects/fabric-samples/test-network/channel-artifacts/original_config.pb
+++ configtxlator proto_encode --input /Users/khadijagan/blockchain-projects/fabric-samples/test-network/channel-artifacts/Org1MSPmodified_config.json --type common.Config --output /Users/khadijagan/blockchain-projects/fabric-samples/test-network/channel-artifacts/modified_config.pb
+++ configtxlator compute_update --channel_id phantomtrace --original /Users/khadijagan/blockchain-projects/fabric-samples/test-network/channel-artifacts/original_config.pb --updated /Users/khadijagan/blockchain-projects/fabric-samples/test-network/channel-artifacts/modified_config.pb --output /Users/khadijagan/blockchain-projects/fabric-samples/test-network/channel-artifacts/config_update.pb
+++ configtxlator proto_decode --input /Users/khadijagan/blockchain-projects/fabric-samples/test-network/channel-artifacts/config_update.pb --type common.ConfigUpdate --output /Users/khadijagan/blockchain-projects/fabric-samples/test-network/channel-artifacts/config_update.json
+++ jq .
++++ cat /Users/khadijagan/blockchain-projects/fabric-samples/test-network/channel-artifacts/config_update.json
+++ echo '{"payload":{"header":{"channel_header":{"channel_id":"phantomtrace", "type":2}},"data":{"config_update":{' '"channel_id":' '"phantomtrace",' '"isolated_data":' '{},' '"read_set":' '{' '"groups":' '{' '"Application":' '{' '"groups":' '{' '"Org1MSP":' '{' '"groups":' '{},' '"mod_policy":' '"",' '"policies":' '{' '"Admins":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '},' '"Endorsement":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '},' '"Readers":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '},' '"Writers":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '}' '},' '"values":' '{' '"MSP":' '{' '"mod_policy":' '"",' '"value":' null, '"version":' '"0"' '}' '},' '"version":' '"0"' '}' '},' '"mod_policy":' '"",' '"policies":' '{},' '"values":' '{},' '"version":' '"0"' '}' '},' '"mod_policy":' '"",' '"policies":' '{},' '"values":' '{},' '"version":' '"0"' '},' '"write_set":' '{' '"groups":' '{' '"Application":' '{' '"groups":' '{' '"Org1MSP":' '{' '"groups":' '{},' '"mod_policy":' '"Admins",' '"policies":' '{' '"Admins":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '},' '"Endorsement":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '},' '"Readers":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '},' '"Writers":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '}' '},' '"values":' '{' '"AnchorPeers":' '{' '"mod_policy":' '"Admins",' '"value":' '{' '"anchor_peers":' '[' '{' '"host":' '"peer0.org1.example.com",' '"port":' 7051 '}' ']' '},' '"version":' '"0"' '},' '"MSP":' '{' '"mod_policy":' '"",' '"value":' null, '"version":' '"0"' '}' '},' '"version":' '"1"' '}' '},' '"mod_policy":' '"",' '"policies":' '{},' '"values":' '{},' '"version":' '"0"' '}' '},' '"mod_policy":' '"",' '"policies":' '{},' '"values":' '{},' '"version":' '"0"' '}' '}}}}'
+++ configtxlator proto_encode --input /Users/khadijagan/blockchain-projects/fabric-samples/test-network/channel-artifacts/config_update_in_envelope.json --type common.Envelope --output /Users/khadijagan/blockchain-projects/fabric-samples/test-network/channel-artifacts/Org1MSPanchors.tx
+[34m2026-12-03 16:44:06.933 CET 0001 INFO[0m [channelCmd] [34;1mInitCmdFactory[0m -> Endorser and orderer connections initialized
+[34m2026-12-03 16:44:06.958 CET 0002 INFO[0m [channelCmd] [34;1mupdate[0m -> Successfully submitted channel update
+[0;32mAnchor peer set for org 'Org1MSP' on channel 'phantomtrace'[0m
+[0;34mSetting anchor peer for org2...[0m
+[0;34mUsing organization 2[0m
+[0;34mFetching channel config for channel phantomtrace[0m
+[0;34mUsing organization 2[0m
+[0;34mFetching the most recent configuration block for the channel[0m
+++ peer channel fetch config /Users/khadijagan/blockchain-projects/fabric-samples/test-network/channel-artifacts/config_block.pb -o localhost:7050 --ordererTLSHostnameOverride orderer.example.com -c phantomtrace --tls --cafile /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/tlsca/tlsca.example.com-cert.pem
+[34m2026-12-03 16:44:07.031 CET 0001 INFO[0m [channelCmd] [34;1mInitCmdFactory[0m -> Endorser and orderer connections initialized
+[34m2026-12-03 16:44:07.034 CET 0002 INFO[0m [cli.common] [34;1mreadBlock[0m -> Received block: 1
+[34m2026-12-03 16:44:07.034 CET 0003 INFO[0m [channelCmd] [34;1mfetch[0m -> Retrieving last config block: 1
+[34m2026-12-03 16:44:07.035 CET 0004 INFO[0m [cli.common] [34;1mreadBlock[0m -> Received block: 1
+[0;34mDecoding config block to JSON and isolating config to /Users/khadijagan/blockchain-projects/fabric-samples/test-network/channel-artifacts/Org2MSPconfig.json[0m
+++ configtxlator proto_decode --input /Users/khadijagan/blockchain-projects/fabric-samples/test-network/channel-artifacts/config_block.pb --type common.Block --output /Users/khadijagan/blockchain-projects/fabric-samples/test-network/channel-artifacts/config_block.json
+++ jq '.data.data[0].payload.data.config' /Users/khadijagan/blockchain-projects/fabric-samples/test-network/channel-artifacts/config_block.json
+++ res=0
+[0;34mGenerating anchor peer update transaction for Org2 on channel phantomtrace[0m
+++ jq '.channel_group.groups.Application.groups.Org2MSP.values += {"AnchorPeers":{"mod_policy": "Admins","value":{"anchor_peers": [{"host": "peer0.org2.example.com","port": 9051}]},"version": "0"}}' /Users/khadijagan/blockchain-projects/fabric-samples/test-network/channel-artifacts/Org2MSPconfig.json
+++ res=0
+++ configtxlator proto_encode --input /Users/khadijagan/blockchain-projects/fabric-samples/test-network/channel-artifacts/Org2MSPconfig.json --type common.Config --output /Users/khadijagan/blockchain-projects/fabric-samples/test-network/channel-artifacts/original_config.pb
+++ configtxlator proto_encode --input /Users/khadijagan/blockchain-projects/fabric-samples/test-network/channel-artifacts/Org2MSPmodified_config.json --type common.Config --output /Users/khadijagan/blockchain-projects/fabric-samples/test-network/channel-artifacts/modified_config.pb
+++ configtxlator compute_update --channel_id phantomtrace --original /Users/khadijagan/blockchain-projects/fabric-samples/test-network/channel-artifacts/original_config.pb --updated /Users/khadijagan/blockchain-projects/fabric-samples/test-network/channel-artifacts/modified_config.pb --output /Users/khadijagan/blockchain-projects/fabric-samples/test-network/channel-artifacts/config_update.pb
+++ configtxlator proto_decode --input /Users/khadijagan/blockchain-projects/fabric-samples/test-network/channel-artifacts/config_update.pb --type common.ConfigUpdate --output /Users/khadijagan/blockchain-projects/fabric-samples/test-network/channel-artifacts/config_update.json
+++ jq .
++++ cat /Users/khadijagan/blockchain-projects/fabric-samples/test-network/channel-artifacts/config_update.json
+++ echo '{"payload":{"header":{"channel_header":{"channel_id":"phantomtrace", "type":2}},"data":{"config_update":{' '"channel_id":' '"phantomtrace",' '"isolated_data":' '{},' '"read_set":' '{' '"groups":' '{' '"Application":' '{' '"groups":' '{' '"Org2MSP":' '{' '"groups":' '{},' '"mod_policy":' '"",' '"policies":' '{' '"Admins":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '},' '"Endorsement":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '},' '"Readers":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '},' '"Writers":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '}' '},' '"values":' '{' '"MSP":' '{' '"mod_policy":' '"",' '"value":' null, '"version":' '"0"' '}' '},' '"version":' '"0"' '}' '},' '"mod_policy":' '"",' '"policies":' '{},' '"values":' '{},' '"version":' '"0"' '}' '},' '"mod_policy":' '"",' '"policies":' '{},' '"values":' '{},' '"version":' '"0"' '},' '"write_set":' '{' '"groups":' '{' '"Application":' '{' '"groups":' '{' '"Org2MSP":' '{' '"groups":' '{},' '"mod_policy":' '"Admins",' '"policies":' '{' '"Admins":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '},' '"Endorsement":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '},' '"Readers":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '},' '"Writers":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '}' '},' '"values":' '{' '"AnchorPeers":' '{' '"mod_policy":' '"Admins",' '"value":' '{' '"anchor_peers":' '[' '{' '"host":' '"peer0.org2.example.com",' '"port":' 9051 '}' ']' '},' '"version":' '"0"' '},' '"MSP":' '{' '"mod_policy":' '"",' '"value":' null, '"version":' '"0"' '}' '},' '"version":' '"1"' '}' '},' '"mod_policy":' '"",' '"policies":' '{},' '"values":' '{},' '"version":' '"0"' '}' '},' '"mod_policy":' '"",' '"policies":' '{},' '"values":' '{},' '"version":' '"0"' '}' '}}}}'
+++ configtxlator proto_encode --input /Users/khadijagan/blockchain-projects/fabric-samples/test-network/channel-artifacts/config_update_in_envelope.json --type common.Envelope --output /Users/khadijagan/blockchain-projects/fabric-samples/test-network/channel-artifacts/Org2MSPanchors.tx
+[34m2026-12-03 16:44:07.195 CET 0001 INFO[0m [channelCmd] [34;1mInitCmdFactory[0m -> Endorser and orderer connections initialized
+[34m2026-12-03 16:44:07.216 CET 0002 INFO[0m [channelCmd] [34;1mupdate[0m -> Successfully submitted channel update
+[0;32mAnchor peer set for org 'Org2MSP' on channel 'phantomtrace'[0m
+[0;32mChannel 'phantomtrace' joined[0m
+[0;34mUsing docker and docker-compose[0m
+[0;34mAdding org3 to channel 'phantomtrace' with '10' seconds and CLI delay of '3' seconds and using database 'leveldb'[0m
+
+[0;34mGenerating certificates using Fabric CA[0m
+time="2026-12-03T16:44:08+01:00" level=warning msg="Found orphan containers (peer0.org2.example.com, peer0.org1.example.com, orderer.example.com, ca_org1, ca_org2, ca_orderer) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Network compose_default Creating 
+ Network compose_default Created 
+ Container ca_org3 Creating 
+ Container ca_org3 Created 
+ Container ca_org3 Starting 
+ Container ca_org3 Started 
+[0;34mCreating Org3 Identities[0m
+[0;34mEnrolling the CA admin[0m
++ fabric-ca-client enroll -u https://admin:adminpw@localhost:11054 --caname ca-org3 --tls.certfiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/fabric-ca/org3/tls-cert.pem
+2026/12/03 16:44:18 [INFO] Created a default configuration file at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org3.example.com/fabric-ca-client-config.yaml
+2026/12/03 16:44:18 [INFO] TLS Enabled
+2026/12/03 16:44:18 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/03 16:44:18 [INFO] encoded CSR
+2026/12/03 16:44:18 [INFO] Stored client certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org3.example.com/msp/signcerts/cert.pem
+2026/12/03 16:44:18 [INFO] Stored root CA certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org3.example.com/msp/cacerts/localhost-11054-ca-org3.pem
+2026/12/03 16:44:18 [INFO] Stored Issuer public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org3.example.com/msp/IssuerPublicKey
+2026/12/03 16:44:18 [INFO] Stored Issuer revocation public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org3.example.com/msp/IssuerRevocationPublicKey
+[0;34mRegistering peer0[0m
++ fabric-ca-client register --caname ca-org3 --id.name peer0 --id.secret peer0pw --id.type peer --tls.certfiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/fabric-ca/org3/tls-cert.pem
+2026/12/03 16:44:18 [INFO] Configuration file location: /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org3.example.com/fabric-ca-client-config.yaml
+2026/12/03 16:44:18 [INFO] TLS Enabled
+2026/12/03 16:44:18 [INFO] TLS Enabled
+Password: peer0pw
+[0;34mRegistering user[0m
++ fabric-ca-client register --caname ca-org3 --id.name user1 --id.secret user1pw --id.type client --tls.certfiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/fabric-ca/org3/tls-cert.pem
+2026/12/03 16:44:18 [INFO] Configuration file location: /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org3.example.com/fabric-ca-client-config.yaml
+2026/12/03 16:44:18 [INFO] TLS Enabled
+2026/12/03 16:44:18 [INFO] TLS Enabled
+Password: user1pw
+[0;34mRegistering the org admin[0m
++ fabric-ca-client register --caname ca-org3 --id.name org3admin --id.secret org3adminpw --id.type admin --tls.certfiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/fabric-ca/org3/tls-cert.pem
+2026/12/03 16:44:18 [INFO] Configuration file location: /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org3.example.com/fabric-ca-client-config.yaml
+2026/12/03 16:44:18 [INFO] TLS Enabled
+2026/12/03 16:44:18 [INFO] TLS Enabled
+Password: org3adminpw
+[0;34mGenerating the peer0 msp[0m
++ fabric-ca-client enroll -u https://peer0:peer0pw@localhost:11054 --caname ca-org3 -M /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../organizations/peerOrganizations/org3.example.com/peers/peer0.org3.example.com/msp --tls.certfiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/fabric-ca/org3/tls-cert.pem
+2026/12/03 16:44:18 [INFO] TLS Enabled
+2026/12/03 16:44:18 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/03 16:44:18 [INFO] encoded CSR
+2026/12/03 16:44:19 [INFO] Stored client certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org3.example.com/peers/peer0.org3.example.com/msp/signcerts/cert.pem
+2026/12/03 16:44:19 [INFO] Stored root CA certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org3.example.com/peers/peer0.org3.example.com/msp/cacerts/localhost-11054-ca-org3.pem
+2026/12/03 16:44:19 [INFO] Stored Issuer public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org3.example.com/peers/peer0.org3.example.com/msp/IssuerPublicKey
+2026/12/03 16:44:19 [INFO] Stored Issuer revocation public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org3.example.com/peers/peer0.org3.example.com/msp/IssuerRevocationPublicKey
+[0;34mGenerating the peer0-tls certificates, use --csr.hosts to specify Subject Alternative Names[0m
++ fabric-ca-client enroll -u https://peer0:peer0pw@localhost:11054 --caname ca-org3 -M /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../organizations/peerOrganizations/org3.example.com/peers/peer0.org3.example.com/tls --enrollment.profile tls --csr.hosts peer0.org3.example.com --csr.hosts localhost --tls.certfiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/fabric-ca/org3/tls-cert.pem
+2026/12/03 16:44:19 [INFO] TLS Enabled
+2026/12/03 16:44:19 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/03 16:44:19 [INFO] encoded CSR
+2026/12/03 16:44:19 [INFO] Stored client certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org3.example.com/peers/peer0.org3.example.com/tls/signcerts/cert.pem
+2026/12/03 16:44:19 [INFO] Stored TLS root CA certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org3.example.com/peers/peer0.org3.example.com/tls/tlscacerts/tls-localhost-11054-ca-org3.pem
+2026/12/03 16:44:19 [INFO] Stored Issuer public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org3.example.com/peers/peer0.org3.example.com/tls/IssuerPublicKey
+2026/12/03 16:44:19 [INFO] Stored Issuer revocation public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org3.example.com/peers/peer0.org3.example.com/tls/IssuerRevocationPublicKey
+[0;34mGenerating the user msp[0m
++ fabric-ca-client enroll -u https://user1:user1pw@localhost:11054 --caname ca-org3 -M /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../organizations/peerOrganizations/org3.example.com/users/User1@org3.example.com/msp --tls.certfiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/fabric-ca/org3/tls-cert.pem
+2026/12/03 16:44:19 [INFO] TLS Enabled
+2026/12/03 16:44:19 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/03 16:44:19 [INFO] encoded CSR
+2026/12/03 16:44:19 [INFO] Stored client certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org3.example.com/users/User1@org3.example.com/msp/signcerts/cert.pem
+2026/12/03 16:44:19 [INFO] Stored root CA certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org3.example.com/users/User1@org3.example.com/msp/cacerts/localhost-11054-ca-org3.pem
+2026/12/03 16:44:19 [INFO] Stored Issuer public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org3.example.com/users/User1@org3.example.com/msp/IssuerPublicKey
+2026/12/03 16:44:19 [INFO] Stored Issuer revocation public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org3.example.com/users/User1@org3.example.com/msp/IssuerRevocationPublicKey
+[0;34mGenerating the org admin msp[0m
++ fabric-ca-client enroll -u https://org3admin:org3adminpw@localhost:11054 --caname ca-org3 -M /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../organizations/peerOrganizations/org3.example.com/users/Admin@org3.example.com/msp --tls.certfiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/fabric-ca/org3/tls-cert.pem
+2026/12/03 16:44:19 [INFO] TLS Enabled
+2026/12/03 16:44:19 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/03 16:44:19 [INFO] encoded CSR
+2026/12/03 16:44:19 [INFO] Stored client certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org3.example.com/users/Admin@org3.example.com/msp/signcerts/cert.pem
+2026/12/03 16:44:19 [INFO] Stored root CA certificate at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org3.example.com/users/Admin@org3.example.com/msp/cacerts/localhost-11054-ca-org3.pem
+2026/12/03 16:44:19 [INFO] Stored Issuer public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org3.example.com/users/Admin@org3.example.com/msp/IssuerPublicKey
+2026/12/03 16:44:19 [INFO] Stored Issuer revocation public key at /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org3.example.com/users/Admin@org3.example.com/msp/IssuerRevocationPublicKey
+[0;34mGenerating CCP files for Org3[0m
+/Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../../bin/configtxgen
+[0;34mGenerating Org3 organization definition[0m
++ configtxgen -printOrg Org3MSP
+[34m2026-12-03 16:44:20.075 CET 0001 INFO[0m [common.tools.configtxgen] [34;1mmain[0m -> Loading configuration
+[34m2026-12-03 16:44:20.079 CET 0002 INFO[0m [common.tools.configtxgen.localconfig] [34;1mLoadTopLevel[0m -> Loaded configuration: /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/configtx.yaml
++ res=0
+[0;34mBringing up Org3 peer[0m
+time="2026-12-03T16:44:20+01:00" level=warning msg="Found orphan containers (ca_org3, peer0.org2.example.com, peer0.org1.example.com, orderer.example.com, ca_org1, ca_org2, ca_orderer) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Volume compose_peer0.org3.example.com Creating 
+ Volume compose_peer0.org3.example.com Created 
+ Container peer0.org3.example.com Creating 
+ Container peer0.org3.example.com Created 
+ Container peer0.org3.example.com Starting 
+ Container peer0.org3.example.com Started 
+[0;34mGenerating and submitting config tx to add Org3[0m
+[0;34mCreating config transaction to add org3 to network[0m
+[0;34mUsing organization 1[0m
+[0;34mFetching the most recent configuration block for the channel[0m
+++ peer channel fetch config /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../channel-artifacts/config_block.pb -o localhost:7050 --ordererTLSHostnameOverride orderer.example.com -c phantomtrace --tls --cafile /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../organizations/ordererOrganizations/example.com/tlsca/tlsca.example.com-cert.pem
+[34m2026-12-03 16:44:20.709 CET 0001 INFO[0m [channelCmd] [34;1mInitCmdFactory[0m -> Endorser and orderer connections initialized
+[34m2026-12-03 16:44:20.714 CET 0002 INFO[0m [cli.common] [34;1mreadBlock[0m -> Received block: 2
+[34m2026-12-03 16:44:20.714 CET 0003 INFO[0m [channelCmd] [34;1mfetch[0m -> Retrieving last config block: 2
+[34m2026-12-03 16:44:20.715 CET 0004 INFO[0m [cli.common] [34;1mreadBlock[0m -> Received block: 2
+[0;34mDecoding config block to JSON and isolating config to /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../channel-artifacts/config.json[0m
+++ configtxlator proto_decode --input /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../channel-artifacts/config_block.pb --type common.Block --output /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../channel-artifacts/config_block.json
+++ jq '.data.data[0].payload.data.config' /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../channel-artifacts/config_block.json
+++ res=0
+++ jq -s '.[0] * {"channel_group":{"groups":{"Application":{"groups": {"Org3MSP":.[1]}}}}}' /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../channel-artifacts/config.json /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../organizations/peerOrganizations/org3.example.com/org3.json
+++ configtxlator proto_encode --input /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../channel-artifacts/config.json --type common.Config --output /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../channel-artifacts/original_config.pb
+++ configtxlator proto_encode --input /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../channel-artifacts/modified_config.json --type common.Config --output /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../channel-artifacts/modified_config.pb
+++ configtxlator compute_update --channel_id phantomtrace --original /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../channel-artifacts/original_config.pb --updated /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../channel-artifacts/modified_config.pb --output /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../channel-artifacts/config_update.pb
+++ configtxlator proto_decode --input /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../channel-artifacts/config_update.pb --type common.ConfigUpdate --output /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../channel-artifacts/config_update.json
+++ jq .
++++ cat /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../channel-artifacts/config_update.json
+++ echo '{"payload":{"header":{"channel_header":{"channel_id":"phantomtrace", "type":2}},"data":{"config_update":{' '"channel_id":' '"phantomtrace",' '"isolated_data":' '{},' '"read_set":' '{' '"groups":' '{' '"Application":' '{' '"groups":' '{' '"Org1MSP":' '{' '"groups":' '{},' '"mod_policy":' '"",' '"policies":' '{},' '"values":' '{},' '"version":' '"1"' '},' '"Org2MSP":' '{' '"groups":' '{},' '"mod_policy":' '"",' '"policies":' '{},' '"values":' '{},' '"version":' '"1"' '}' '},' '"mod_policy":' '"",' '"policies":' '{' '"Admins":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '},' '"Endorsement":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '},' '"LifecycleEndorsement":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '},' '"Readers":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '},' '"Writers":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '}' '},' '"values":' '{' '"Capabilities":' '{' '"mod_policy":' '"",' '"value":' null, '"version":' '"0"' '}' '},' '"version":' '"0"' '}' '},' '"mod_policy":' '"",' '"policies":' '{},' '"values":' '{},' '"version":' '"0"' '},' '"write_set":' '{' '"groups":' '{' '"Application":' '{' '"groups":' '{' '"Org1MSP":' '{' '"groups":' '{},' '"mod_policy":' '"",' '"policies":' '{},' '"values":' '{},' '"version":' '"1"' '},' '"Org2MSP":' '{' '"groups":' '{},' '"mod_policy":' '"",' '"policies":' '{},' '"values":' '{},' '"version":' '"1"' '},' '"Org3MSP":' '{' '"groups":' '{},' '"mod_policy":' '"Admins",' '"policies":' '{' '"Admins":' '{' '"mod_policy":' '"Admins",' '"policy":' '{' '"type":' 1, '"value":' '{' '"identities":' '[' '{' '"principal":' '{' '"msp_identifier":' '"Org3MSP",' '"role":' '"ADMIN"' '},' '"principal_classification":' '"ROLE"' '}' '],' '"rule":' '{' '"n_out_of":' '{' '"n":' 1, '"rules":' '[' '{' '"signed_by":' 0 '}' ']' '}' '},' '"version":' 0 '}' '},' '"version":' '"0"' '},' '"Endorsement":' '{' '"mod_policy":' '"Admins",' '"policy":' '{' '"type":' 1, '"value":' '{' '"identities":' '[' '{' '"principal":' '{' '"msp_identifier":' '"Org3MSP",' '"role":' '"PEER"' '},' '"principal_classification":' '"ROLE"' '}' '],' '"rule":' '{' '"n_out_of":' '{' '"n":' 1, '"rules":' '[' '{' '"signed_by":' 0 '}' ']' '}' '},' '"version":' 0 '}' '},' '"version":' '"0"' '},' '"Readers":' '{' '"mod_policy":' '"Admins",' '"policy":' '{' '"type":' 1, '"value":' '{' '"identities":' '[' '{' '"principal":' '{' '"msp_identifier":' '"Org3MSP",' '"role":' '"ADMIN"' '},' '"principal_classification":' '"ROLE"' '},' '{' '"principal":' '{' '"msp_identifier":' '"Org3MSP",' '"role":' '"PEER"' '},' '"principal_classification":' '"ROLE"' '},' '{' '"principal":' '{' '"msp_identifier":' '"Org3MSP",' '"role":' '"CLIENT"' '},' '"principal_classification":' '"ROLE"' '}' '],' '"rule":' '{' '"n_out_of":' '{' '"n":' 1, '"rules":' '[' '{' '"signed_by":' 0 '},' '{' '"signed_by":' 1 '},' '{' '"signed_by":' 2 '}' ']' '}' '},' '"version":' 0 '}' '},' '"version":' '"0"' '},' '"Writers":' '{' '"mod_policy":' '"Admins",' '"policy":' '{' '"type":' 1, '"value":' '{' '"identities":' '[' '{' '"principal":' '{' '"msp_identifier":' '"Org3MSP",' '"role":' '"ADMIN"' '},' '"principal_classification":' '"ROLE"' '},' '{' '"principal":' '{' '"msp_identifier":' '"Org3MSP",' '"role":' '"CLIENT"' '},' '"principal_classification":' '"ROLE"' '}' '],' '"rule":' '{' '"n_out_of":' '{' '"n":' 1, '"rules":' '[' '{' '"signed_by":' 0 '},' '{' '"signed_by":' 1 '}' ']' '}' '},' '"version":' 0 '}' '},' '"version":' '"0"' '}' '},' '"values":' '{' '"MSP":' '{' '"mod_policy":' '"Admins",' '"value":' '{' '"config":' '{' '"admins":' '[],' '"crypto_config":' '{' '"identity_identifier_hash_function":' '"SHA256",' '"signature_hash_family":' '"SHA2"' '},' '"fabric_node_ous":' '{' '"admin_ou_identifier":' '{' '"certificate":' '"LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNLRENDQWMrZ0F3SUJBZ0lVR3JKbHFPUEM0ZHV3cFpwSFdYLzdTQ1hiK20wd0NnWUlLb1pJemowRUF3SXcKY1RFTE1Ba0dBMVVFQmhNQ1ZWTXhGekFWQmdOVkJBZ1REazV2Y25Sb0lFTmhjbTlzYVc1aE1SQXdEZ1lEVlFRSApFd2RTWVd4bGFXZG9NUmt3RndZRFZRUUtFeEJ2Y21jekxtVjRZVzF3YkdVdVkyOXRNUnd3R2dZRFZRUURFeE5qCllTNXZjbWN6TG1WNFlXMXdiR1V1WTI5dE1CNFhEVEkyTVRJd016RTFNemt3TUZvWERUUXhNVEV5T1RFMU16a3cKTUZvd2NURUxNQWtHQTFVRUJoTUNWVk14RnpBVkJnTlZCQWdURGs1dmNuUm9JRU5oY205c2FXNWhNUkF3RGdZRApWUVFIRXdkU1lXeGxhV2RvTVJrd0Z3WURWUVFLRXhCdmNtY3pMbVY0WVcxd2JHVXVZMjl0TVJ3d0dnWURWUVFECkV4TmpZUzV2Y21jekxtVjRZVzF3YkdVdVkyOXRNRmt3RXdZSEtvWkl6ajBDQVFZSUtvWkl6ajBEQVFjRFFnQUUKREFZZlNvVWxVZ0VsbDllRXNOTmdZc3B4UjlJTFlTencvUi9IVlJ3bGpaWXdWZ21tUEFkTmtFMkkwUWlESkhTRwpIcmdzZjd6cGljYjhUY1ZBNk5vQ25xTkZNRU13RGdZRFZSMFBBUUgvQkFRREFnRUdNQklHQTFVZEV3RUIvd1FJCk1BWUJBZjhDQVFFd0hRWURWUjBPQkJZRUZCYXRRak4xZ0FsWUt6YlltRHlsMXV0ZkJicmZNQW9HQ0NxR1NNNDkKQkFNQ0EwY0FNRVFDSUIvUGxQSGdwQlhyVFBUMk45V0NudGMwN2xhR0NRTkJwekREQnRTejkrRHVBaUJodkI0RApURGtiYTFnSEVhZ1FjTi9WdVByK2R6VDJqcWhlYkhmRGRHdkJKQT09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K",' '"organizational_unit_identifier":' '"admin"' '},' '"client_ou_identifier":' '{' '"certificate":' '"LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNLRENDQWMrZ0F3SUJBZ0lVR3JKbHFPUEM0ZHV3cFpwSFdYLzdTQ1hiK20wd0NnWUlLb1pJemowRUF3SXcKY1RFTE1Ba0dBMVVFQmhNQ1ZWTXhGekFWQmdOVkJBZ1REazV2Y25Sb0lFTmhjbTlzYVc1aE1SQXdEZ1lEVlFRSApFd2RTWVd4bGFXZG9NUmt3RndZRFZRUUtFeEJ2Y21jekxtVjRZVzF3YkdVdVkyOXRNUnd3R2dZRFZRUURFeE5qCllTNXZjbWN6TG1WNFlXMXdiR1V1WTI5dE1CNFhEVEkyTVRJd016RTFNemt3TUZvWERUUXhNVEV5T1RFMU16a3cKTUZvd2NURUxNQWtHQTFVRUJoTUNWVk14RnpBVkJnTlZCQWdURGs1dmNuUm9JRU5oY205c2FXNWhNUkF3RGdZRApWUVFIRXdkU1lXeGxhV2RvTVJrd0Z3WURWUVFLRXhCdmNtY3pMbVY0WVcxd2JHVXVZMjl0TVJ3d0dnWURWUVFECkV4TmpZUzV2Y21jekxtVjRZVzF3YkdVdVkyOXRNRmt3RXdZSEtvWkl6ajBDQVFZSUtvWkl6ajBEQVFjRFFnQUUKREFZZlNvVWxVZ0VsbDllRXNOTmdZc3B4UjlJTFlTencvUi9IVlJ3bGpaWXdWZ21tUEFkTmtFMkkwUWlESkhTRwpIcmdzZjd6cGljYjhUY1ZBNk5vQ25xTkZNRU13RGdZRFZSMFBBUUgvQkFRREFnRUdNQklHQTFVZEV3RUIvd1FJCk1BWUJBZjhDQVFFd0hRWURWUjBPQkJZRUZCYXRRak4xZ0FsWUt6YlltRHlsMXV0ZkJicmZNQW9HQ0NxR1NNNDkKQkFNQ0EwY0FNRVFDSUIvUGxQSGdwQlhyVFBUMk45V0NudGMwN2xhR0NRTkJwekREQnRTejkrRHVBaUJodkI0RApURGtiYTFnSEVhZ1FjTi9WdVByK2R6VDJqcWhlYkhmRGRHdkJKQT09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K",' '"organizational_unit_identifier":' '"client"' '},' '"enable":' true, '"orderer_ou_identifier":' '{' '"certificate":' '"LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNLRENDQWMrZ0F3SUJBZ0lVR3JKbHFPUEM0ZHV3cFpwSFdYLzdTQ1hiK20wd0NnWUlLb1pJemowRUF3SXcKY1RFTE1Ba0dBMVVFQmhNQ1ZWTXhGekFWQmdOVkJBZ1REazV2Y25Sb0lFTmhjbTlzYVc1aE1SQXdEZ1lEVlFRSApFd2RTWVd4bGFXZG9NUmt3RndZRFZRUUtFeEJ2Y21jekxtVjRZVzF3YkdVdVkyOXRNUnd3R2dZRFZRUURFeE5qCllTNXZjbWN6TG1WNFlXMXdiR1V1WTI5dE1CNFhEVEkyTVRJd016RTFNemt3TUZvWERUUXhNVEV5T1RFMU16a3cKTUZvd2NURUxNQWtHQTFVRUJoTUNWVk14RnpBVkJnTlZCQWdURGs1dmNuUm9JRU5oY205c2FXNWhNUkF3RGdZRApWUVFIRXdkU1lXeGxhV2RvTVJrd0Z3WURWUVFLRXhCdmNtY3pMbVY0WVcxd2JHVXVZMjl0TVJ3d0dnWURWUVFECkV4TmpZUzV2Y21jekxtVjRZVzF3YkdVdVkyOXRNRmt3RXdZSEtvWkl6ajBDQVFZSUtvWkl6ajBEQVFjRFFnQUUKREFZZlNvVWxVZ0VsbDllRXNOTmdZc3B4UjlJTFlTencvUi9IVlJ3bGpaWXdWZ21tUEFkTmtFMkkwUWlESkhTRwpIcmdzZjd6cGljYjhUY1ZBNk5vQ25xTkZNRU13RGdZRFZSMFBBUUgvQkFRREFnRUdNQklHQTFVZEV3RUIvd1FJCk1BWUJBZjhDQVFFd0hRWURWUjBPQkJZRUZCYXRRak4xZ0FsWUt6YlltRHlsMXV0ZkJicmZNQW9HQ0NxR1NNNDkKQkFNQ0EwY0FNRVFDSUIvUGxQSGdwQlhyVFBUMk45V0NudGMwN2xhR0NRTkJwekREQnRTejkrRHVBaUJodkI0RApURGtiYTFnSEVhZ1FjTi9WdVByK2R6VDJqcWhlYkhmRGRHdkJKQT09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K",' '"organizational_unit_identifier":' '"orderer"' '},' '"peer_ou_identifier":' '{' '"certificate":' '"LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNLRENDQWMrZ0F3SUJBZ0lVR3JKbHFPUEM0ZHV3cFpwSFdYLzdTQ1hiK20wd0NnWUlLb1pJemowRUF3SXcKY1RFTE1Ba0dBMVVFQmhNQ1ZWTXhGekFWQmdOVkJBZ1REazV2Y25Sb0lFTmhjbTlzYVc1aE1SQXdEZ1lEVlFRSApFd2RTWVd4bGFXZG9NUmt3RndZRFZRUUtFeEJ2Y21jekxtVjRZVzF3YkdVdVkyOXRNUnd3R2dZRFZRUURFeE5qCllTNXZjbWN6TG1WNFlXMXdiR1V1WTI5dE1CNFhEVEkyTVRJd016RTFNemt3TUZvWERUUXhNVEV5T1RFMU16a3cKTUZvd2NURUxNQWtHQTFVRUJoTUNWVk14RnpBVkJnTlZCQWdURGs1dmNuUm9JRU5oY205c2FXNWhNUkF3RGdZRApWUVFIRXdkU1lXeGxhV2RvTVJrd0Z3WURWUVFLRXhCdmNtY3pMbVY0WVcxd2JHVXVZMjl0TVJ3d0dnWURWUVFECkV4TmpZUzV2Y21jekxtVjRZVzF3YkdVdVkyOXRNRmt3RXdZSEtvWkl6ajBDQVFZSUtvWkl6ajBEQVFjRFFnQUUKREFZZlNvVWxVZ0VsbDllRXNOTmdZc3B4UjlJTFlTencvUi9IVlJ3bGpaWXdWZ21tUEFkTmtFMkkwUWlESkhTRwpIcmdzZjd6cGljYjhUY1ZBNk5vQ25xTkZNRU13RGdZRFZSMFBBUUgvQkFRREFnRUdNQklHQTFVZEV3RUIvd1FJCk1BWUJBZjhDQVFFd0hRWURWUjBPQkJZRUZCYXRRak4xZ0FsWUt6YlltRHlsMXV0ZkJicmZNQW9HQ0NxR1NNNDkKQkFNQ0EwY0FNRVFDSUIvUGxQSGdwQlhyVFBUMk45V0NudGMwN2xhR0NRTkJwekREQnRTejkrRHVBaUJodkI0RApURGtiYTFnSEVhZ1FjTi9WdVByK2R6VDJqcWhlYkhmRGRHdkJKQT09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K",' '"organizational_unit_identifier":' '"peer"' '}' '},' '"intermediate_certs":' '[],' '"name":' '"Org3MSP",' '"organizational_unit_identifiers":' '[],' '"revocation_list":' '[],' '"root_certs":' '[' '"LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNLRENDQWMrZ0F3SUJBZ0lVR3JKbHFPUEM0ZHV3cFpwSFdYLzdTQ1hiK20wd0NnWUlLb1pJemowRUF3SXcKY1RFTE1Ba0dBMVVFQmhNQ1ZWTXhGekFWQmdOVkJBZ1REazV2Y25Sb0lFTmhjbTlzYVc1aE1SQXdEZ1lEVlFRSApFd2RTWVd4bGFXZG9NUmt3RndZRFZRUUtFeEJ2Y21jekxtVjRZVzF3YkdVdVkyOXRNUnd3R2dZRFZRUURFeE5qCllTNXZjbWN6TG1WNFlXMXdiR1V1WTI5dE1CNFhEVEkyTVRJd016RTFNemt3TUZvWERUUXhNVEV5T1RFMU16a3cKTUZvd2NURUxNQWtHQTFVRUJoTUNWVk14RnpBVkJnTlZCQWdURGs1dmNuUm9JRU5oY205c2FXNWhNUkF3RGdZRApWUVFIRXdkU1lXeGxhV2RvTVJrd0Z3WURWUVFLRXhCdmNtY3pMbVY0WVcxd2JHVXVZMjl0TVJ3d0dnWURWUVFECkV4TmpZUzV2Y21jekxtVjRZVzF3YkdVdVkyOXRNRmt3RXdZSEtvWkl6ajBDQVFZSUtvWkl6ajBEQVFjRFFnQUUKREFZZlNvVWxVZ0VsbDllRXNOTmdZc3B4UjlJTFlTencvUi9IVlJ3bGpaWXdWZ21tUEFkTmtFMkkwUWlESkhTRwpIcmdzZjd6cGljYjhUY1ZBNk5vQ25xTkZNRU13RGdZRFZSMFBBUUgvQkFRREFnRUdNQklHQTFVZEV3RUIvd1FJCk1BWUJBZjhDQVFFd0hRWURWUjBPQkJZRUZCYXRRak4xZ0FsWUt6YlltRHlsMXV0ZkJicmZNQW9HQ0NxR1NNNDkKQkFNQ0EwY0FNRVFDSUIvUGxQSGdwQlhyVFBUMk45V0NudGMwN2xhR0NRTkJwekREQnRTejkrRHVBaUJodkI0RApURGtiYTFnSEVhZ1FjTi9WdVByK2R6VDJqcWhlYkhmRGRHdkJKQT09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K"' '],' '"signing_identity":' null, '"tls_intermediate_certs":' '[],' '"tls_root_certs":' '[' '"LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNLRENDQWMrZ0F3SUJBZ0lVR3JKbHFPUEM0ZHV3cFpwSFdYLzdTQ1hiK20wd0NnWUlLb1pJemowRUF3SXcKY1RFTE1Ba0dBMVVFQmhNQ1ZWTXhGekFWQmdOVkJBZ1REazV2Y25Sb0lFTmhjbTlzYVc1aE1SQXdEZ1lEVlFRSApFd2RTWVd4bGFXZG9NUmt3RndZRFZRUUtFeEJ2Y21jekxtVjRZVzF3YkdVdVkyOXRNUnd3R2dZRFZRUURFeE5qCllTNXZjbWN6TG1WNFlXMXdiR1V1WTI5dE1CNFhEVEkyTVRJd016RTFNemt3TUZvWERUUXhNVEV5T1RFMU16a3cKTUZvd2NURUxNQWtHQTFVRUJoTUNWVk14RnpBVkJnTlZCQWdURGs1dmNuUm9JRU5oY205c2FXNWhNUkF3RGdZRApWUVFIRXdkU1lXeGxhV2RvTVJrd0Z3WURWUVFLRXhCdmNtY3pMbVY0WVcxd2JHVXVZMjl0TVJ3d0dnWURWUVFECkV4TmpZUzV2Y21jekxtVjRZVzF3YkdVdVkyOXRNRmt3RXdZSEtvWkl6ajBDQVFZSUtvWkl6ajBEQVFjRFFnQUUKREFZZlNvVWxVZ0VsbDllRXNOTmdZc3B4UjlJTFlTencvUi9IVlJ3bGpaWXdWZ21tUEFkTmtFMkkwUWlESkhTRwpIcmdzZjd6cGljYjhUY1ZBNk5vQ25xTkZNRU13RGdZRFZSMFBBUUgvQkFRREFnRUdNQklHQTFVZEV3RUIvd1FJCk1BWUJBZjhDQVFFd0hRWURWUjBPQkJZRUZCYXRRak4xZ0FsWUt6YlltRHlsMXV0ZkJicmZNQW9HQ0NxR1NNNDkKQkFNQ0EwY0FNRVFDSUIvUGxQSGdwQlhyVFBUMk45V0NudGMwN2xhR0NRTkJwekREQnRTejkrRHVBaUJodkI0RApURGtiYTFnSEVhZ1FjTi9WdVByK2R6VDJqcWhlYkhmRGRHdkJKQT09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K"' ']' '},' '"type":' 0 '},' '"version":' '"0"' '}' '},' '"version":' '"0"' '}' '},' '"mod_policy":' '"Admins",' '"policies":' '{' '"Admins":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '},' '"Endorsement":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '},' '"LifecycleEndorsement":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '},' '"Readers":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '},' '"Writers":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '}' '},' '"values":' '{' '"Capabilities":' '{' '"mod_policy":' '"",' '"value":' null, '"version":' '"0"' '}' '},' '"version":' '"1"' '}' '},' '"mod_policy":' '"",' '"policies":' '{},' '"values":' '{},' '"version":' '"0"' '}' '}}}}'
+++ configtxlator proto_encode --input /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../channel-artifacts/config_update_in_envelope.json --type common.Envelope --output /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../channel-artifacts/org3_update_in_envelope.pb
+[0;34mSigning config transaction[0m
+[0;34mUsing organization 1[0m
+++ peer channel signconfigtx -f /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../channel-artifacts/org3_update_in_envelope.pb
+[34m2026-12-03 16:44:20.968 CET 0001 INFO[0m [channelCmd] [34;1mInitCmdFactory[0m -> Endorser and orderer connections initialized
+[0;34mSubmitting transaction from a different peer (peer0.org2) which also signs it[0m
+[0;34mUsing organization 2[0m
+++ peer channel update -f /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../channel-artifacts/org3_update_in_envelope.pb -c phantomtrace -o localhost:7050 --ordererTLSHostnameOverride orderer.example.com --tls --cafile /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../organizations/ordererOrganizations/example.com/tlsca/tlsca.example.com-cert.pem
+[34m2026-12-03 16:44:21.029 CET 0001 INFO[0m [channelCmd] [34;1mInitCmdFactory[0m -> Endorser and orderer connections initialized
+[34m2026-12-03 16:44:21.052 CET 0002 INFO[0m [channelCmd] [34;1mupdate[0m -> Successfully submitted channel update
+[0;32mConfig transaction to add org3 to network submitted[0m
+[0;34mJoining Org3 peers to network[0m
+[0;34mUsing organization 3[0m
+Fetching channel config block from orderer...
+++ peer channel fetch 0 /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../channel-artifacts/phantomtrace.block -o localhost:7050 --ordererTLSHostnameOverride orderer.example.com -c phantomtrace --tls --cafile /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../organizations/ordererOrganizations/example.com/tlsca/tlsca.example.com-cert.pem
+++ res=0
+[34m2026-12-03 16:44:21.110 CET 0001 INFO[0m [channelCmd] [34;1mInitCmdFactory[0m -> Endorser and orderer connections initialized
+[34m2026-12-03 16:44:21.112 CET 0002 INFO[0m [cli.common] [34;1mreadBlock[0m -> Received block: 0
+[0;34mJoining org3 peer to the channel...[0m
+[0;34mUsing organization 3[0m
+++ peer channel join -b /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../channel-artifacts/phantomtrace.block
+++ res=0
+[34m2026-12-03 16:44:24.217 CET 0001 INFO[0m [channelCmd] [34;1mInitCmdFactory[0m -> Endorser and orderer connections initialized
+[34m2026-12-03 16:44:24.237 CET 0002 INFO[0m [channelCmd] [34;1mexecuteJoin[0m -> Successfully submitted proposal to join channel
+[0;34mSetting anchor peer for org3...[0m
+[0;34mUsing organization 3[0m
+[0;34mFetching channel config for channel phantomtrace[0m
+[0;34mUsing organization 3[0m
+[0;34mFetching the most recent configuration block for the channel[0m
++ peer channel fetch config /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../channel-artifacts/config_block.pb -o localhost:7050 --ordererTLSHostnameOverride orderer.example.com -c phantomtrace --tls --cafile /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../organizations/ordererOrganizations/example.com/tlsca/tlsca.example.com-cert.pem
+[34m2026-12-03 16:44:24.671 CET 0001 INFO[0m [channelCmd] [34;1mInitCmdFactory[0m -> Endorser and orderer connections initialized
+[34m2026-12-03 16:44:24.677 CET 0002 INFO[0m [cli.common] [34;1mreadBlock[0m -> Received block: 3
+[34m2026-12-03 16:44:24.677 CET 0003 INFO[0m [channelCmd] [34;1mfetch[0m -> Retrieving last config block: 3
+[34m2026-12-03 16:44:24.679 CET 0004 INFO[0m [cli.common] [34;1mreadBlock[0m -> Received block: 3
+[0;34mDecoding config block to JSON and isolating config to /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../channel-artifacts/Org3MSPconfig.json[0m
++ configtxlator proto_decode --input /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../channel-artifacts/config_block.pb --type common.Block --output /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../channel-artifacts/config_block.json
++ jq '.data.data[0].payload.data.config' /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../channel-artifacts/config_block.json
++ res=0
+[0;34mGenerating anchor peer update transaction for Org3 on channel phantomtrace[0m
++ jq '.channel_group.groups.Application.groups.Org3MSP.values += {"AnchorPeers":{"mod_policy": "Admins","value":{"anchor_peers": [{"host": "peer0.org3.example.com","port": 11051}]},"version": "0"}}' /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../channel-artifacts/Org3MSPconfig.json
++ res=0
++ configtxlator proto_encode --input /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../channel-artifacts/Org3MSPconfig.json --type common.Config --output /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../channel-artifacts/original_config.pb
++ configtxlator proto_encode --input /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../channel-artifacts/Org3MSPmodified_config.json --type common.Config --output /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../channel-artifacts/modified_config.pb
++ configtxlator compute_update --channel_id phantomtrace --original /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../channel-artifacts/original_config.pb --updated /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../channel-artifacts/modified_config.pb --output /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../channel-artifacts/config_update.pb
++ configtxlator proto_decode --input /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../channel-artifacts/config_update.pb --type common.ConfigUpdate --output /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../channel-artifacts/config_update.json
++ jq .
+++ cat /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../channel-artifacts/config_update.json
++ echo '{"payload":{"header":{"channel_header":{"channel_id":"phantomtrace", "type":2}},"data":{"config_update":{' '"channel_id":' '"phantomtrace",' '"isolated_data":' '{},' '"read_set":' '{' '"groups":' '{' '"Application":' '{' '"groups":' '{' '"Org3MSP":' '{' '"groups":' '{},' '"mod_policy":' '"",' '"policies":' '{' '"Admins":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '},' '"Endorsement":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '},' '"Readers":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '},' '"Writers":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '}' '},' '"values":' '{' '"MSP":' '{' '"mod_policy":' '"",' '"value":' null, '"version":' '"0"' '}' '},' '"version":' '"0"' '}' '},' '"mod_policy":' '"",' '"policies":' '{},' '"values":' '{},' '"version":' '"1"' '}' '},' '"mod_policy":' '"",' '"policies":' '{},' '"values":' '{},' '"version":' '"0"' '},' '"write_set":' '{' '"groups":' '{' '"Application":' '{' '"groups":' '{' '"Org3MSP":' '{' '"groups":' '{},' '"mod_policy":' '"Admins",' '"policies":' '{' '"Admins":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '},' '"Endorsement":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '},' '"Readers":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '},' '"Writers":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '}' '},' '"values":' '{' '"AnchorPeers":' '{' '"mod_policy":' '"Admins",' '"value":' '{' '"anchor_peers":' '[' '{' '"host":' '"peer0.org3.example.com",' '"port":' 11051 '}' ']' '},' '"version":' '"0"' '},' '"MSP":' '{' '"mod_policy":' '"",' '"value":' null, '"version":' '"0"' '}' '},' '"version":' '"1"' '}' '},' '"mod_policy":' '"",' '"policies":' '{},' '"values":' '{},' '"version":' '"1"' '}' '},' '"mod_policy":' '"",' '"policies":' '{},' '"values":' '{},' '"version":' '"0"' '}' '}}}}'
++ configtxlator proto_encode --input /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../channel-artifacts/config_update_in_envelope.json --type common.Envelope --output /Users/khadijagan/blockchain-projects/fabric-samples/test-network/addOrg3/../channel-artifacts/Org3MSPanchors.tx
+[34m2026-12-03 16:44:24.867 CET 0001 INFO[0m [channelCmd] [34;1mInitCmdFactory[0m -> Endorser and orderer connections initialized
+[34m2026-12-03 16:44:24.888 CET 0002 INFO[0m [channelCmd] [34;1mupdate[0m -> Successfully submitted channel update
+[0;32mAnchor peer set for org 'Org3MSP' on channel 'phantomtrace'[0m
+[0;32mChannel 'phantomtrace' joined[0m
+[0;32mOrg3 peer successfully added to network[0m
+[0;34mUsing docker and docker-compose[0m
+[0;34mdeploying chaincode on channel 'phantomtrace'[0m
+executing with the following
+- CHANNEL_NAME: [0;32mphantomtrace[0m
+- CC_NAME: [0;32mphantomtrace[0m
+- CC_SRC_PATH: [0;32m/Users/khadijagan/phantomtrace/chaincode[0m
+- CC_SRC_LANGUAGE: [0;32mgo[0m
+- CC_VERSION: [0;32m1.0[0m
+- CC_SEQUENCE: [0;32m1[0m
+- CC_END_POLICY: [0;32mOutOf(2,'Org1MSP.peer','Org2MSP.peer','Org3MSP.peer')[0m
+- CC_COLL_CONFIG: [0;32mNA[0m
+- CC_INIT_FCN: [0;32mNA[0m
+- DELAY: [0;32m3[0m
+- MAX_RETRY: [0;32m5[0m
+- VERBOSE: [0;32mfalse[0m
+executing with the following
+- CC_NAME: [0;32mphantomtrace[0m
+- CC_SRC_PATH: [0;32m/Users/khadijagan/phantomtrace/chaincode[0m
+- CC_SRC_LANGUAGE: [0;32mgo[0m
+- CC_VERSION: [0;32m1.0[0m
+[0;34mVendoring Go dependencies at /Users/khadijagan/phantomtrace/chaincode[0m
+~/phantomtrace/chaincode ~/blockchain-projects/fabric-samples/test-network
+~/blockchain-projects/fabric-samples/test-network
+[0;32mFinished vendoring Go dependencies[0m
++ '[' false = true ']'
++ peer lifecycle chaincode package phantomtrace.tar.gz --path /Users/khadijagan/phantomtrace/chaincode --lang golang --label phantomtrace_1.0
++ res=0
+[0;32mChaincode is packaged[0m
+[0;34mInstalling chaincode on peer0.org1...[0m
+[0;34mUsing organization 1[0m
++ peer lifecycle chaincode queryinstalled --output json
++ jq -r 'try (.installed_chaincodes[].package_id)'
++ grep '^phantomtrace_1.0:ebe12826cd2091fd7fb18d5b6206300f9006b59e396122473820f26e91c75546$'
++ test 1 -ne 0
++ peer lifecycle chaincode install phantomtrace.tar.gz
++ res=0
+[34m2026-12-03 16:44:41.777 CET 0001 INFO[0m [cli.lifecycle.chaincode] [34;1msubmitInstallProposal[0m -> Installed remotely: response:<status:200 payload:"\nQphantomtrace_1.0:ebe12826cd2091fd7fb18d5b6206300f9006b59e396122473820f26e91c75546\022\020phantomtrace_1.0" > 
+[34m2026-12-03 16:44:41.781 CET 0002 INFO[0m [cli.lifecycle.chaincode] [34;1msubmitInstallProposal[0m -> Chaincode code package identifier: phantomtrace_1.0:ebe12826cd2091fd7fb18d5b6206300f9006b59e396122473820f26e91c75546
+[0;32mChaincode is installed on peer0.org1[0m
+[0;34mInstall chaincode on peer0.org2...[0m
+[0;34mUsing organization 2[0m
++ peer lifecycle chaincode queryinstalled --output json
++ jq -r 'try (.installed_chaincodes[].package_id)'
++ grep '^phantomtrace_1.0:ebe12826cd2091fd7fb18d5b6206300f9006b59e396122473820f26e91c75546$'
++ test 1 -ne 0
++ peer lifecycle chaincode install phantomtrace.tar.gz
++ res=0
+[34m2026-12-03 16:44:55.020 CET 0001 INFO[0m [cli.lifecycle.chaincode] [34;1msubmitInstallProposal[0m -> Installed remotely: response:<status:200 payload:"\nQphantomtrace_1.0:ebe12826cd2091fd7fb18d5b6206300f9006b59e396122473820f26e91c75546\022\020phantomtrace_1.0" > 
+[34m2026-12-03 16:44:55.021 CET 0002 INFO[0m [cli.lifecycle.chaincode] [34;1msubmitInstallProposal[0m -> Chaincode code package identifier: phantomtrace_1.0:ebe12826cd2091fd7fb18d5b6206300f9006b59e396122473820f26e91c75546
+[0;32mChaincode is installed on peer0.org2[0m
+[0;34mUsing organization 1[0m
++ peer lifecycle chaincode queryinstalled --output json
++ jq -r 'try (.installed_chaincodes[].package_id)'
++ grep '^phantomtrace_1.0:ebe12826cd2091fd7fb18d5b6206300f9006b59e396122473820f26e91c75546$'
++ res=0
+phantomtrace_1.0:ebe12826cd2091fd7fb18d5b6206300f9006b59e396122473820f26e91c75546
+[0;32mQuery installed successful on peer0.org1 on channel[0m
+[0;34mUsing organization 1[0m
++ peer lifecycle chaincode approveformyorg -o localhost:7050 --ordererTLSHostnameOverride orderer.example.com --tls --cafile /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/tlsca/tlsca.example.com-cert.pem --channelID phantomtrace --name phantomtrace --version 1.0 --package-id phantomtrace_1.0:ebe12826cd2091fd7fb18d5b6206300f9006b59e396122473820f26e91c75546 --sequence 1 --signature-policy 'OutOf(2,'\''Org1MSP.peer'\'','\''Org2MSP.peer'\'','\''Org3MSP.peer'\'')'
++ res=0
+[34m2026-12-03 16:44:57.250 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [a1a85b651b5e0dd674f501621cf5615a6b154f733c89e6ab239d0eea32c55b54] committed with status (VALID) at localhost:7051
+[0;32mChaincode definition approved on peer0.org1 on channel 'phantomtrace'[0m
+[0;34mUsing organization 1[0m
+[0;34mChecking the commit readiness of the chaincode definition on peer0.org1 on channel 'phantomtrace'...[0m
+[0;34mAttempting to check the commit readiness of the chaincode definition on peer0.org1, Retry after 3 seconds.[0m
++ peer lifecycle chaincode checkcommitreadiness --channelID phantomtrace --name phantomtrace --version 1.0 --sequence 1 --signature-policy 'OutOf(2,'\''Org1MSP.peer'\'','\''Org2MSP.peer'\'','\''Org3MSP.peer'\'')' --output json
++ res=0
+{
+	"approvals": {
+		"Org1MSP": true,
+		"Org2MSP": false,
+		"Org3MSP": false
+	}
+}
+[0;34mChecking the commit readiness of the chaincode definition successful on peer0.org1 on channel 'phantomtrace'[0m
+[0;34mUsing organization 2[0m
+[0;34mChecking the commit readiness of the chaincode definition on peer0.org2 on channel 'phantomtrace'...[0m
+[0;34mAttempting to check the commit readiness of the chaincode definition on peer0.org2, Retry after 3 seconds.[0m
++ peer lifecycle chaincode checkcommitreadiness --channelID phantomtrace --name phantomtrace --version 1.0 --sequence 1 --signature-policy 'OutOf(2,'\''Org1MSP.peer'\'','\''Org2MSP.peer'\'','\''Org3MSP.peer'\'')' --output json
++ res=0
+{
+	"approvals": {
+		"Org1MSP": true,
+		"Org2MSP": false,
+		"Org3MSP": false
+	}
+}
+[0;34mChecking the commit readiness of the chaincode definition successful on peer0.org2 on channel 'phantomtrace'[0m
+[0;34mUsing organization 2[0m
++ peer lifecycle chaincode approveformyorg -o localhost:7050 --ordererTLSHostnameOverride orderer.example.com --tls --cafile /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/tlsca/tlsca.example.com-cert.pem --channelID phantomtrace --name phantomtrace --version 1.0 --package-id phantomtrace_1.0:ebe12826cd2091fd7fb18d5b6206300f9006b59e396122473820f26e91c75546 --sequence 1 --signature-policy 'OutOf(2,'\''Org1MSP.peer'\'','\''Org2MSP.peer'\'','\''Org3MSP.peer'\'')'
++ res=0
+[34m2026-12-03 16:45:05.640 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [7a00bd9a1cb88697f19030e356e76a2bffbf9fa9bce4f1a1ece852d9326e2b06] committed with status (VALID) at localhost:9051
+[0;32mChaincode definition approved on peer0.org2 on channel 'phantomtrace'[0m
+[0;34mUsing organization 1[0m
+[0;34mChecking the commit readiness of the chaincode definition on peer0.org1 on channel 'phantomtrace'...[0m
+[0;34mAttempting to check the commit readiness of the chaincode definition on peer0.org1, Retry after 3 seconds.[0m
++ peer lifecycle chaincode checkcommitreadiness --channelID phantomtrace --name phantomtrace --version 1.0 --sequence 1 --signature-policy 'OutOf(2,'\''Org1MSP.peer'\'','\''Org2MSP.peer'\'','\''Org3MSP.peer'\'')' --output json
++ res=0
+{
+	"approvals": {
+		"Org1MSP": true,
+		"Org2MSP": true,
+		"Org3MSP": false
+	}
+}
+[0;34mChecking the commit readiness of the chaincode definition successful on peer0.org1 on channel 'phantomtrace'[0m
+[0;34mUsing organization 2[0m
+[0;34mChecking the commit readiness of the chaincode definition on peer0.org2 on channel 'phantomtrace'...[0m
+[0;34mAttempting to check the commit readiness of the chaincode definition on peer0.org2, Retry after 3 seconds.[0m
++ peer lifecycle chaincode checkcommitreadiness --channelID phantomtrace --name phantomtrace --version 1.0 --sequence 1 --signature-policy 'OutOf(2,'\''Org1MSP.peer'\'','\''Org2MSP.peer'\'','\''Org3MSP.peer'\'')' --output json
++ res=0
+{
+	"approvals": {
+		"Org1MSP": true,
+		"Org2MSP": true,
+		"Org3MSP": false
+	}
+}
+[0;34mChecking the commit readiness of the chaincode definition successful on peer0.org2 on channel 'phantomtrace'[0m
+[0;34mUsing organization 1[0m
+[0;34mUsing organization 2[0m
++ peer lifecycle chaincode commit -o localhost:7050 --ordererTLSHostnameOverride orderer.example.com --tls --cafile /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/tlsca/tlsca.example.com-cert.pem --channelID phantomtrace --name phantomtrace --peerAddresses localhost:7051 --tlsRootCertFiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/tlsca/tlsca.org1.example.com-cert.pem --peerAddresses localhost:9051 --tlsRootCertFiles /Users/khadijagan/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/tlsca/tlsca.org2.example.com-cert.pem --version 1.0 --sequence 1 --signature-policy 'OutOf(2,'\''Org1MSP.peer'\'','\''Org2MSP.peer'\'','\''Org3MSP.peer'\'')'
++ res=0
+[34m2026-12-03 16:45:14.153 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [77b1fb1db598147e707da7177c73a634319a56ea7287761d2a5f0272deda67af] committed with status (VALID) at localhost:9051
+[34m2026-12-03 16:45:14.161 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [77b1fb1db598147e707da7177c73a634319a56ea7287761d2a5f0272deda67af] committed with status (VALID) at localhost:7051
+[0;32mChaincode definition committed on channel 'phantomtrace'[0m
+[0;34mUsing organization 1[0m
+[0;34mQuerying chaincode definition on peer0.org1 on channel 'phantomtrace'...[0m
+[0;34mAttempting to Query committed status on peer0.org1, Retry after 3 seconds.[0m
++ peer lifecycle chaincode querycommitted --channelID phantomtrace --name phantomtrace
++ res=0
+Committed chaincode definition for chaincode 'phantomtrace' on channel 'phantomtrace':
+Version: 1.0, Sequence: 1, Endorsement Plugin: escc, Validation Plugin: vscc, Approvals: [Org1MSP: true, Org2MSP: true, Org3MSP: false]
+[0;32mQuery chaincode definition successful on peer0.org1 on channel 'phantomtrace'[0m
+[0;34mUsing organization 2[0m
+[0;34mQuerying chaincode definition on peer0.org2 on channel 'phantomtrace'...[0m
+[0;34mAttempting to Query committed status on peer0.org2, Retry after 3 seconds.[0m
++ peer lifecycle chaincode querycommitted --channelID phantomtrace --name phantomtrace
++ res=0
+Committed chaincode definition for chaincode 'phantomtrace' on channel 'phantomtrace':
+Version: 1.0, Sequence: 1, Endorsement Plugin: escc, Validation Plugin: vscc, Approvals: [Org1MSP: true, Org2MSP: true, Org3MSP: false]
+[0;32mQuery chaincode definition successful on peer0.org2 on channel 'phantomtrace'[0m
+[0;34mChaincode initialization is not required[0m
+[34m2026-12-03 16:45:33.359 CET 0001 INFO[0m [cli.lifecycle.chaincode] [34;1msubmitInstallProposal[0m -> Installed remotely: response:<status:200 payload:"\nQphantomtrace_1.0:ebe12826cd2091fd7fb18d5b6206300f9006b59e396122473820f26e91c75546\022\020phantomtrace_1.0" > 
+[34m2026-12-03 16:45:33.360 CET 0002 INFO[0m [cli.lifecycle.chaincode] [34;1msubmitInstallProposal[0m -> Chaincode code package identifier: phantomtrace_1.0:ebe12826cd2091fd7fb18d5b6206300f9006b59e396122473820f26e91c75546
+Org3 package ID: phantomtrace_1.0:ebe12826cd2091fd7fb18d5b6206300f9006b59e396122473820f26e91c75546
+[34m2026-12-03 16:45:35.687 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [53850176973e2b94fd6c56378a3cacb795a581c6415c7aa188ef17b76f8c55ac] committed with status (VALID) at localhost:11051
+Committed chaincode definition for chaincode 'phantomtrace' on channel 'phantomtrace':
+Version: 1.0, Sequence: 1, Endorsement Plugin: escc, Validation Plugin: vscc, Approvals: [Org1MSP: true, Org2MSP: true, Org3MSP: true]

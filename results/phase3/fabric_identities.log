@@ -1,0 +1,13 @@
+==> orgadmin-org1  (role=orgadmin)
+"role":"orgadmin"
+==> collector-org1  (role=collector)
+"role":"collector"
+==> investigator-org2  (role=investigator)
+"role":"investigator"
+==> investigator-org3  (role=investigator)
+"role":"investigator"
+==> orgadmin-org3  (role=orgadmin)
+"role":"orgadmin"
+==> auditor-org3  (role=auditor)
+"role":"auditor"
+Done. Switch identity with:  source /Users/khadijagan/phantomtrace/scripts/as.sh org1 collector

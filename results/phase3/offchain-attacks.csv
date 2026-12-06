@@ -1,0 +1,9 @@
+attack,trials,detected,localized,falsePositiveBatches
+Modify one byte in one event,100,100,100,0
+Delete 15 consecutive events,100,100,100,0
+Insert one forged event,100,100,100,0
+Swap the order of two events,100,100,100,0
+Rewrite a whole batch,100,100,100,0
+Delete a whole batch,100,100,100,0
+Delete the last 1-5 batches,100,100,100,0
+No tampering (control),100,,,0

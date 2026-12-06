@@ -1,0 +1,16 @@
+go: downloading github.com/hyperledger/fabric-gateway v1.13.0
+go: downloading google.golang.org/genproto/googleapis/rpc v0.0.0-20260706201446-f0a921348800
+=== RUN   TestMerkleRootMatchesPythonCollector
+--- PASS: TestMerkleRootMatchesPythonCollector (0.00s)
+=== RUN   TestSplitEvents
+--- PASS: TestSplitEvents (0.00s)
+=== RUN   TestPageAndInfo
+--- PASS: TestPageAndInfo (0.01s)
+=== RUN   TestFullFlowThroughTheAPI
+--- PASS: TestFullFlowThroughTheAPI (0.00s)
+=== RUN   TestPastedKeyCannotBeAnchoredFromTheUI
+--- PASS: TestPastedKeyCannotBeAnchoredFromTheUI (0.00s)
+=== RUN   TestKeysPersistOnDisk
+--- PASS: TestKeysPersistOnDisk (0.00s)
+PASS
+ok  	github.com/phantomtrace/ui	0.611s

@@ -1,0 +1,24 @@
+{
+  "test": {
+    "name": "PhantomTrace signed anchoring smoke test",
+    "description": "One signed log-batch anchor",
+    "workers": {
+      "number": 1
+    },
+    "rounds": [
+      {
+        "label": "Anchor signed batch",
+        "txNumber": 1,
+        "rateControl": {
+          "type": "fixed-rate",
+          "opts": {
+            "tps": 1
+          }
+        },
+        "workload": {
+          "module": "workloads/anchor-batch.js"
+        }
+      }
+    ]
+  }
+}

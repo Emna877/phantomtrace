@@ -1,0 +1,24 @@
+{
+  "test": {
+    "name": "PhantomTrace 5 TPS load test",
+    "description": "30 verification writes at target 5 TPS",
+    "workers": {
+      "number": 1
+    },
+    "rounds": [
+      {
+        "label": "Record verification - 5 TPS",
+        "txNumber": 30,
+        "rateControl": {
+          "type": "fixed-rate",
+          "opts": {
+            "tps": 5
+          }
+        },
+        "workload": {
+          "module": "workloads/write-verification.js"
+        }
+      }
+    ]
+  }
+}

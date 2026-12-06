@@ -1,0 +1,24 @@
+{
+  "test": {
+    "name": "PhantomTrace read-only connection test",
+    "description": "Five existing-anchor queries at target 1 TPS",
+    "workers": {
+      "number": 1
+    },
+    "rounds": [
+      {
+        "label": "Read existing anchor",
+        "txNumber": 5,
+        "rateControl": {
+          "type": "fixed-rate",
+          "opts": {
+            "tps": 1
+          }
+        },
+        "workload": {
+          "module": "workloads/read-anchor.js"
+        }
+      }
+    ]
+  }
+}

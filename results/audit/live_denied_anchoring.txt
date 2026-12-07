@@ -1,0 +1,2 @@
+Error: endorsement failure during invoke. response: status:500 message:"access denied: only the owner's collector can anchor"
+PASS: live_denied_anchoring

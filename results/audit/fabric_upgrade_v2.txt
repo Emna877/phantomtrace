@@ -1,0 +1,149 @@
+[0;34mUsing docker and docker-compose[0m
+[0;34mdeploying chaincode on channel 'phantomtrace'[0m
+executing with the following
+- CHANNEL_NAME: [0;32mphantomtrace[0m
+- CC_NAME: [0;32mphantomtrace[0m
+- CC_SRC_PATH: [0;32m[LOCAL_HOME]/phantomtrace/chaincode[0m
+- CC_SRC_LANGUAGE: [0;32mgo[0m
+- CC_VERSION: [0;32m2.0[0m
+- CC_SEQUENCE: [0;32m2[0m
+- CC_END_POLICY: [0;32mOutOf(2,'Org1MSP.peer','Org2MSP.peer','Org3MSP.peer')[0m
+- CC_COLL_CONFIG: [0;32mNA[0m
+- CC_INIT_FCN: [0;32mNA[0m
+- DELAY: [0;32m3[0m
+- MAX_RETRY: [0;32m5[0m
+- VERBOSE: [0;32mfalse[0m
+executing with the following
+- CC_NAME: [0;32mphantomtrace[0m
+- CC_SRC_PATH: [0;32m[LOCAL_HOME]/phantomtrace/chaincode[0m
+- CC_SRC_LANGUAGE: [0;32mgo[0m
+- CC_VERSION: [0;32m2.0[0m
+[0;34mVendoring Go dependencies at [LOCAL_HOME]/phantomtrace/chaincode[0m
+~/phantomtrace/chaincode ~/blockchain-projects/fabric-samples/test-network
+~/blockchain-projects/fabric-samples/test-network
+[0;32mFinished vendoring Go dependencies[0m
++ '[' false = true ']'
++ peer lifecycle chaincode package phantomtrace.tar.gz --path [LOCAL_HOME]/phantomtrace/chaincode --lang golang --label phantomtrace_2.0
++ res=0
+[0;32mChaincode is packaged[0m
+[0;34mInstalling chaincode on peer0.org1...[0m
+[0;34mUsing organization 1[0m
++ peer lifecycle chaincode queryinstalled --output json
++ jq -r 'try (.installed_chaincodes[].package_id)'
++ grep '^phantomtrace_2.0:74a089ea69ebc084e348232a6fb1bafcc16f86eeeedcc23859791f0053247f23$'
++ test 1 -ne 0
++ peer lifecycle chaincode install phantomtrace.tar.gz
++ res=0
+[34m2026-12-07 18:46:16.193 CET 0001 INFO[0m [cli.lifecycle.chaincode] [34;1msubmitInstallProposal[0m -> Installed remotely: response:<status:200 payload:"\nQphantomtrace_2.0:74a089ea69ebc084e348232a6fb1bafcc16f86eeeedcc23859791f0053247f23\022\020phantomtrace_2.0" >
+[34m2026-12-07 18:46:16.196 CET 0002 INFO[0m [cli.lifecycle.chaincode] [34;1msubmitInstallProposal[0m -> Chaincode code package identifier: phantomtrace_2.0:74a089ea69ebc084e348232a6fb1bafcc16f86eeeedcc23859791f0053247f23
+[0;32mChaincode is installed on peer0.org1[0m
+[0;34mInstall chaincode on peer0.org2...[0m
+[0;34mUsing organization 2[0m
++ peer lifecycle chaincode queryinstalled --output json
++ jq -r 'try (.installed_chaincodes[].package_id)'
++ grep '^phantomtrace_2.0:74a089ea69ebc084e348232a6fb1bafcc16f86eeeedcc23859791f0053247f23$'
++ test 1 -ne 0
++ peer lifecycle chaincode install phantomtrace.tar.gz
++ res=0
+[34m2026-12-07 18:46:46.624 CET 0001 INFO[0m [cli.lifecycle.chaincode] [34;1msubmitInstallProposal[0m -> Installed remotely: response:<status:200 payload:"\nQphantomtrace_2.0:74a089ea69ebc084e348232a6fb1bafcc16f86eeeedcc23859791f0053247f23\022\020phantomtrace_2.0" >
+[34m2026-12-07 18:46:46.625 CET 0002 INFO[0m [cli.lifecycle.chaincode] [34;1msubmitInstallProposal[0m -> Chaincode code package identifier: phantomtrace_2.0:74a089ea69ebc084e348232a6fb1bafcc16f86eeeedcc23859791f0053247f23
+[0;32mChaincode is installed on peer0.org2[0m
+[0;34mUsing organization 1[0m
++ peer lifecycle chaincode queryinstalled --output json
++ jq -r 'try (.installed_chaincodes[].package_id)'
++ grep '^phantomtrace_2.0:74a089ea69ebc084e348232a6fb1bafcc16f86eeeedcc23859791f0053247f23$'
++ res=0
+phantomtrace_2.0:74a089ea69ebc084e348232a6fb1bafcc16f86eeeedcc23859791f0053247f23
+[0;32mQuery installed successful on peer0.org1 on channel[0m
+[0;34mUsing organization 1[0m
++ peer lifecycle chaincode approveformyorg -o localhost:7050 --ordererTLSHostnameOverride orderer.example.com --tls --cafile [LOCAL_HOME]/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/tlsca/tlsca.example.com-cert.pem --channelID phantomtrace --name phantomtrace --version 2.0 --package-id phantomtrace_2.0:74a089ea69ebc084e348232a6fb1bafcc16f86eeeedcc23859791f0053247f23 --sequence 2 --signature-policy 'OutOf(2,'\''Org1MSP.peer'\'','\''Org2MSP.peer'\'','\''Org3MSP.peer'\'')'
++ res=0
+[34m2026-12-07 18:46:49.245 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [8fc3b4cd6fe5426df98234193c48b4a57a7a97a8bda10a42f7e43f5f58900111] committed with status (VALID) at localhost:7051
+[0;32mChaincode definition approved on peer0.org1 on channel 'phantomtrace'[0m
+[0;34mUsing organization 1[0m
+[0;34mChecking the commit readiness of the chaincode definition on peer0.org1 on channel 'phantomtrace'...[0m
+[0;34mAttempting to check the commit readiness of the chaincode definition on peer0.org1, Retry after 3 seconds.[0m
++ peer lifecycle chaincode checkcommitreadiness --channelID phantomtrace --name phantomtrace --version 2.0 --sequence 2 --signature-policy 'OutOf(2,'\''Org1MSP.peer'\'','\''Org2MSP.peer'\'','\''Org3MSP.peer'\'')' --output json
++ res=0
+{
+	"approvals": {
+		"Org1MSP": true,
+		"Org2MSP": false,
+		"Org3MSP": false
+	}
+}
+[0;34mChecking the commit readiness of the chaincode definition successful on peer0.org1 on channel 'phantomtrace'[0m
+[0;34mUsing organization 2[0m
+[0;34mChecking the commit readiness of the chaincode definition on peer0.org2 on channel 'phantomtrace'...[0m
+[0;34mAttempting to check the commit readiness of the chaincode definition on peer0.org2, Retry after 3 seconds.[0m
++ peer lifecycle chaincode checkcommitreadiness --channelID phantomtrace --name phantomtrace --version 2.0 --sequence 2 --signature-policy 'OutOf(2,'\''Org1MSP.peer'\'','\''Org2MSP.peer'\'','\''Org3MSP.peer'\'')' --output json
++ res=0
+{
+	"approvals": {
+		"Org1MSP": true,
+		"Org2MSP": false,
+		"Org3MSP": false
+	}
+}
+[0;34mChecking the commit readiness of the chaincode definition successful on peer0.org2 on channel 'phantomtrace'[0m
+[0;34mUsing organization 2[0m
++ peer lifecycle chaincode approveformyorg -o localhost:7050 --ordererTLSHostnameOverride orderer.example.com --tls --cafile [LOCAL_HOME]/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/tlsca/tlsca.example.com-cert.pem --channelID phantomtrace --name phantomtrace --version 2.0 --package-id phantomtrace_2.0:74a089ea69ebc084e348232a6fb1bafcc16f86eeeedcc23859791f0053247f23 --sequence 2 --signature-policy 'OutOf(2,'\''Org1MSP.peer'\'','\''Org2MSP.peer'\'','\''Org3MSP.peer'\'')'
++ res=0
+[34m2026-12-07 18:46:57.784 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [436e01c4922c3a780a1c200359e5b93d81e3762ae18489f1c8b973f514b77871] committed with status (VALID) at localhost:9051
+[0;32mChaincode definition approved on peer0.org2 on channel 'phantomtrace'[0m
+[0;34mUsing organization 1[0m
+[0;34mChecking the commit readiness of the chaincode definition on peer0.org1 on channel 'phantomtrace'...[0m
+[0;34mAttempting to check the commit readiness of the chaincode definition on peer0.org1, Retry after 3 seconds.[0m
++ peer lifecycle chaincode checkcommitreadiness --channelID phantomtrace --name phantomtrace --version 2.0 --sequence 2 --signature-policy 'OutOf(2,'\''Org1MSP.peer'\'','\''Org2MSP.peer'\'','\''Org3MSP.peer'\'')' --output json
++ res=0
+{
+	"approvals": {
+		"Org1MSP": true,
+		"Org2MSP": true,
+		"Org3MSP": false
+	}
+}
+[0;34mChecking the commit readiness of the chaincode definition successful on peer0.org1 on channel 'phantomtrace'[0m
+[0;34mUsing organization 2[0m
+[0;34mChecking the commit readiness of the chaincode definition on peer0.org2 on channel 'phantomtrace'...[0m
+[0;34mAttempting to check the commit readiness of the chaincode definition on peer0.org2, Retry after 3 seconds.[0m
++ peer lifecycle chaincode checkcommitreadiness --channelID phantomtrace --name phantomtrace --version 2.0 --sequence 2 --signature-policy 'OutOf(2,'\''Org1MSP.peer'\'','\''Org2MSP.peer'\'','\''Org3MSP.peer'\'')' --output json
++ res=0
+{
+	"approvals": {
+		"Org1MSP": true,
+		"Org2MSP": true,
+		"Org3MSP": false
+	}
+}
+[0;34mChecking the commit readiness of the chaincode definition successful on peer0.org2 on channel 'phantomtrace'[0m
+[0;34mUsing organization 1[0m
+[0;34mUsing organization 2[0m
++ peer lifecycle chaincode commit -o localhost:7050 --ordererTLSHostnameOverride orderer.example.com --tls --cafile [LOCAL_HOME]/blockchain-projects/fabric-samples/test-network/organizations/ordererOrganizations/example.com/tlsca/tlsca.example.com-cert.pem --channelID phantomtrace --name phantomtrace --peerAddresses localhost:7051 --tlsRootCertFiles [LOCAL_HOME]/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/tlsca/tlsca.org1.example.com-cert.pem --peerAddresses localhost:9051 --tlsRootCertFiles [LOCAL_HOME]/blockchain-projects/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/tlsca/tlsca.org2.example.com-cert.pem --version 2.0 --sequence 2 --signature-policy 'OutOf(2,'\''Org1MSP.peer'\'','\''Org2MSP.peer'\'','\''Org3MSP.peer'\'')'
++ res=0
+[34m2026-12-07 18:47:06.435 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [0ea59e280516e2f1e48b1c9441cd99299e6cdc2f8f968f1bc87692883d62ff95] committed with status (VALID) at localhost:7051
+[34m2026-12-07 18:47:06.441 CET 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [0ea59e280516e2f1e48b1c9441cd99299e6cdc2f8f968f1bc87692883d62ff95] committed with status (VALID) at localhost:9051
+[0;32mChaincode definition committed on channel 'phantomtrace'[0m
+[0;34mUsing organization 1[0m
+[0;34mQuerying chaincode definition on peer0.org1 on channel 'phantomtrace'...[0m
+[0;34mAttempting to Query committed status on peer0.org1, Retry after 3 seconds.[0m
++ peer lifecycle chaincode querycommitted --channelID phantomtrace --name phantomtrace
++ res=0
+Committed chaincode definition for chaincode 'phantomtrace' on channel 'phantomtrace':
+Version: 2.0, Sequence: 2, Endorsement Plugin: escc, Validation Plugin: vscc, Approvals: [Org1MSP: true, Org2MSP: true, Org3MSP: false]
+[0;32mQuery chaincode definition successful on peer0.org1 on channel 'phantomtrace'[0m
+[0;34mUsing organization 2[0m
+[0;34mQuerying chaincode definition on peer0.org2 on channel 'phantomtrace'...[0m
+[0;34mAttempting to Query committed status on peer0.org2, Retry after 3 seconds.[0m
++ peer lifecycle chaincode querycommitted --channelID phantomtrace --name phantomtrace
++ res=0
+Committed chaincode definition for chaincode 'phantomtrace' on channel 'phantomtrace':
+Version: 2.0, Sequence: 2, Endorsement Plugin: escc, Validation Plugin: vscc, Approvals: [Org1MSP: true, Org2MSP: true, Org3MSP: false]
+[0;32mQuery chaincode definition successful on peer0.org2 on channel 'phantomtrace'[0m
+[0;34mChaincode initialization is not required[0m
+[34m2026-12-07 18:47:45.841 CET 0001 INFO[0m [cli.lifecycle.chaincode] [34;1msubmitInstallProposal[0m -> Installed remotely: response:<status:200 payload:"\nQphantomtrace_2.0:74a089ea69ebc084e348232a6fb1bafcc16f86eeeedcc23859791f0053247f23\022\020phantomtrace_2.0" >
+[34m2026-12-07 18:47:45.846 CET 0002 INFO[0m [cli.lifecycle.chaincode] [34;1msubmitInstallProposal[0m -> Chaincode code package identifier: phantomtrace_2.0:74a089ea69ebc084e348232a6fb1bafcc16f86eeeedcc23859791f0053247f23
+Org3 package ID: phantomtrace_2.0:74a089ea69ebc084e348232a6fb1bafcc16f86eeeedcc23859791f0053247f23
+[34m2026-12-07 18:47:48.433 CET 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [aba222d4bdf1bdb6746b13bc9f2e98afadc416d0f43117a7f85b02287c9f2a0f] committed with status (VALID) at localhost:11051
+Committed chaincode definition for chaincode 'phantomtrace' on channel 'phantomtrace':
+Version: 2.0, Sequence: 2, Endorsement Plugin: escc, Validation Plugin: vscc, Approvals: [Org1MSP: true, Org2MSP: true, Org3MSP: true]

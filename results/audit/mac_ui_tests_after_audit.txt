@@ -1,0 +1,14 @@
+=== RUN   TestMerkleRootMatchesPythonCollector
+--- PASS: TestMerkleRootMatchesPythonCollector (0.00s)
+=== RUN   TestSplitEvents
+--- PASS: TestSplitEvents (0.00s)
+=== RUN   TestPageAndInfo
+--- PASS: TestPageAndInfo (0.01s)
+=== RUN   TestFullFlowThroughTheAPI
+--- PASS: TestFullFlowThroughTheAPI (0.01s)
+=== RUN   TestPastedKeyCannotBeAnchoredFromTheUI
+--- PASS: TestPastedKeyCannotBeAnchoredFromTheUI (0.00s)
+=== RUN   TestKeysPersistOnDisk
+--- PASS: TestKeysPersistOnDisk (0.00s)
+PASS
+ok  	github.com/phantomtrace/ui	0.524s

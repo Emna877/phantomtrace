@@ -1,0 +1,20 @@
+=== CURRENT AUDIT BRANCH ===
+audit/read-roles-verification-conflicts
+=== LOCAL CODE COMMIT ===
+98b58d5 Finished Phase 3
+=== FABRIC CONTAINERS ===
+NAMES                    STATUS
+peer0.org3.example.com   Up 4 days
+ca_org3                  Up 4 days
+peer0.org2.example.com   Up 4 days
+peer0.org1.example.com   Up 4 days
+orderer.example.com      Up 4 days
+ca_org1                  Up 4 days
+ca_org2                  Up 4 days
+ca_orderer               Up 4 days
+hydra-hydra-1            Restarting (255) 29 seconds ago
+hydra-consent-1          Up 4 days
+=== CURRENT CHAINCODE DEFINITION ===
+Now acting as Admin of Org1MSP
+Committed chaincode definition for chaincode 'phantomtrace' on channel 'phantomtrace':
+Version: 1.0, Sequence: 1, Endorsement Plugin: escc, Validation Plugin: vscc, Approvals: [Org1MSP: true, Org2MSP: true, Org3MSP: true]

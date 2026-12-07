@@ -1,0 +1,6 @@
+=== RUN   TestThreeContractsRegistered
+--- PASS: TestThreeContractsRegistered (0.01s)
+=== RUN   TestEndToEndThroughFabricRouter
+--- PASS: TestEndToEndThroughFabricRouter (0.01s)
+PASS
+ok  	github.com/phantomtrace/chaincode	0.726s

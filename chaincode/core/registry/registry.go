@@ -54,13 +54,23 @@ func Load(c core.Ctx, sourceID string) (*LogSource, error) {
 // the auditor identities) see all. Anchors and verifications inherit the
 // scope of their source.
 func CanRead(id core.Identity, s *LogSource) error {
+	// PT-AUD-02: MSP membership is necessary, but an unrecognized or absent
+	// certificate role must not grant access to application-level ledger data.
 	switch id.MSPID() {
-	case core.InvestigationMSP, core.LabMSP:
-		return nil
 	case s.OwnerOrg:
-		return nil
+		if id.Role() == core.RoleOrgAdmin || id.Role() == core.RoleCollector {
+			return nil
+		}
+	case core.InvestigationMSP:
+		if id.Role() == core.RoleInvestigator || id.Role() == core.RoleOrgAdmin {
+			return nil
+		}
+	case core.LabMSP:
+		if id.Role() == core.RoleInvestigator || id.Role() == core.RoleOrgAdmin || id.Role() == core.RoleAuditor {
+			return nil
+		}
 	}
-	return fmt.Errorf("%w: %s cannot read source %s", core.ErrDenied, id.MSPID(), s.SourceID)
+	return fmt.Errorf("%w: %s/%s cannot read source %s", core.ErrDenied, id.MSPID(), id.Role(), s.SourceID)
 }
 
 // AdvanceHead moves the chain head of s after the Anchor contract has

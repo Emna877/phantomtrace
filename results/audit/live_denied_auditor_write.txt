@@ -1,0 +1,2 @@
+Error: endorsement failure during invoke. response: status:500 message:"access denied: Org3MSP/auditor"
+PASS: live_denied_auditor_write

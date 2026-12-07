@@ -180,8 +180,11 @@ obbBjhUi9YzDV4H7MlYr4i0cCF1TXz5tFxHvxrmLbCyyGN2ANkTX+DNQFQ==
 		t.Fatalf("register %v", reg)
 	}
 	c.fails("no collector key", "POST", "/api/anchor", map[string]string{"identity": "collector@org1", "sourceId": "db-01", "logs": fiveEvents})
-	// reads check the organization only: a role-less Org1 user still reads Org1's sources
-	if src := c.ok("GET", "/api/source"+q("identity", "User1@org1", "id", "db-01"), nil); src["ownerOrg"] != "Org1MSP" {
+	// Post-audit: a role-less identity must be denied read access.
+	c.fails("access denied", "GET", "/api/source"+q("identity", "User1@org1", "id", "db-01"), nil)
+
+	// An authorized administrator must still be able to read the source.
+	if src := c.ok("GET", "/api/source"+q("identity", "orgadmin@org1", "id", "db-01"), nil); src["ownerOrg"] != "Org1MSP" {
 		t.Fatalf("source %v", src)
 	}
 	c.fails("required", "GET", "/api/source"+q("identity", "auditor@org3"), nil)

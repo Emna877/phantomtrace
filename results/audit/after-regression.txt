@@ -1,0 +1,31 @@
+=== RUN   TestAuditRolelessReadScope
+=== RUN   TestAuditRolelessReadScope/roleless_Org1_cannot_read_source
+=== RUN   TestAuditRolelessReadScope/roleless_Org2_cannot_read_source
+=== RUN   TestAuditRolelessReadScope/roleless_Org3_cannot_read_anchor
+=== RUN   TestAuditRolelessReadScope/roleless_Org2_cannot_list_anchors
+=== RUN   TestAuditRolelessReadScope/roleless_Org2_cannot_read_verification_records
+=== RUN   TestAuditRolelessReadScope/unrecognized_Org3_role_cannot_read
+=== RUN   TestAuditRolelessReadScope/approved_roles_retain_read_access
+--- PASS: TestAuditRolelessReadScope (0.00s)
+    --- PASS: TestAuditRolelessReadScope/roleless_Org1_cannot_read_source (0.00s)
+    --- PASS: TestAuditRolelessReadScope/roleless_Org2_cannot_read_source (0.00s)
+    --- PASS: TestAuditRolelessReadScope/roleless_Org3_cannot_read_anchor (0.00s)
+    --- PASS: TestAuditRolelessReadScope/roleless_Org2_cannot_list_anchors (0.00s)
+    --- PASS: TestAuditRolelessReadScope/roleless_Org2_cannot_read_verification_records (0.00s)
+    --- PASS: TestAuditRolelessReadScope/unrecognized_Org3_role_cannot_read (0.00s)
+    --- PASS: TestAuditRolelessReadScope/approved_roles_retain_read_access (0.00s)
+PASS
+ok  	github.com/phantomtrace/chaincode/core/registry	0.004s
+=== RUN   TestAuditConflictFlagging
+=== RUN   TestAuditConflictFlagging/same_case_contradictory_results_are_flagged
+    audit_conflict_test.go:42: second verification record: {"verificationId":"audit-02","caseId":"case-audit","anchorId":"web-01:0000000001","recomputedRoot":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","result":"MISMATCH","conflictDetected":true,"verifiedBy":"Org3MSP/lab-analyst","timestamp":"2026-11-30T08:00:02Z"}
+=== RUN   TestAuditConflictFlagging/MISSING_contradicts_a_previous_MATCH
+=== RUN   TestAuditConflictFlagging/same_result_is_not_flagged
+=== RUN   TestAuditConflictFlagging/different_cases_are_not_compared
+--- PASS: TestAuditConflictFlagging (0.00s)
+    --- PASS: TestAuditConflictFlagging/same_case_contradictory_results_are_flagged (0.00s)
+    --- PASS: TestAuditConflictFlagging/MISSING_contradicts_a_previous_MATCH (0.00s)
+    --- PASS: TestAuditConflictFlagging/same_result_is_not_flagged (0.00s)
+    --- PASS: TestAuditConflictFlagging/different_cases_are_not_compared (0.00s)
+PASS
+ok  	github.com/phantomtrace/chaincode/core/verification	0.006s

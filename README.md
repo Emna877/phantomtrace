@@ -96,9 +96,12 @@ The chaincode uses the test network's organization names
 | `Org3MSP` | Forensic laboratory, also issues the auditor identities | `orgadmin`, `investigator`, `auditor` |
 
 The role is stored in the certificate (`--id.attrs 'role=collector:ecert'`). The
-test network's default users (User1, Admin) carry no `role` attribute, so the
-chaincode refuses every write they attempt. Reads check only the organization:
-any Org1 user reads Org1's sources, any Org2 or Org3 user reads all of them.
+test network's default users (User1, Admin) carry no `role` attribute.
+After the targeted smart-contract audit (PT-AUD-02), the chaincode checks the
+application role **for reads as well as writes**: role-less and unrecognized-role
+identities are denied source, anchor and verification queries. Authorized roles
+still follow the source/organization read scope. The audit evidence is in
+`results/audit/`, and the patches are provided separately.
 
 `as.sh` sets the peer CLI to one user and defines `pt_query` and `pt_invoke`;
 `pt_invoke` collects endorsements from Org1 and Org2 (two of three, as the

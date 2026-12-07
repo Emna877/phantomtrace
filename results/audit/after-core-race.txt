@@ -1,0 +1,5 @@
+?   	github.com/phantomtrace/chaincode/core	[no test files]
+?   	github.com/phantomtrace/chaincode/core/coretest	[no test files]
+ok  	github.com/phantomtrace/chaincode/core/anchor	1.067s
+ok  	github.com/phantomtrace/chaincode/core/registry	1.056s
+ok  	github.com/phantomtrace/chaincode/core/verification	1.028s

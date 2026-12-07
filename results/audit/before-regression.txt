@@ -1,0 +1,41 @@
+=== RUN   TestAuditRolelessReadScope
+=== RUN   TestAuditRolelessReadScope/roleless_Org1_cannot_read_source
+    audit_role_read_test.go:34: roleless Org1 could read source: <nil>
+=== RUN   TestAuditRolelessReadScope/roleless_Org2_cannot_read_source
+    audit_role_read_test.go:40: roleless Org2 could read source: <nil>
+=== RUN   TestAuditRolelessReadScope/roleless_Org3_cannot_read_anchor
+    audit_role_read_test.go:46: roleless Org3 could read anchor: <nil>
+=== RUN   TestAuditRolelessReadScope/roleless_Org2_cannot_list_anchors
+    audit_role_read_test.go:52: roleless Org2 could list anchors: <nil>
+=== RUN   TestAuditRolelessReadScope/roleless_Org2_cannot_read_verification_records
+    audit_role_read_test.go:58: roleless Org2 could read verification records: <nil>
+=== RUN   TestAuditRolelessReadScope/unrecognized_Org3_role_cannot_read
+    audit_role_read_test.go:64: unknown role could read source: <nil>
+=== RUN   TestAuditRolelessReadScope/approved_roles_retain_read_access
+--- FAIL: TestAuditRolelessReadScope (0.00s)
+    --- FAIL: TestAuditRolelessReadScope/roleless_Org1_cannot_read_source (0.00s)
+    --- FAIL: TestAuditRolelessReadScope/roleless_Org2_cannot_read_source (0.00s)
+    --- FAIL: TestAuditRolelessReadScope/roleless_Org3_cannot_read_anchor (0.00s)
+    --- FAIL: TestAuditRolelessReadScope/roleless_Org2_cannot_list_anchors (0.00s)
+    --- FAIL: TestAuditRolelessReadScope/roleless_Org2_cannot_read_verification_records (0.00s)
+    --- FAIL: TestAuditRolelessReadScope/unrecognized_Org3_role_cannot_read (0.00s)
+    --- PASS: TestAuditRolelessReadScope/approved_roles_retain_read_access (0.00s)
+FAIL
+FAIL	github.com/phantomtrace/chaincode/core/registry	0.004s
+=== RUN   TestAuditConflictFlagging
+=== RUN   TestAuditConflictFlagging/same_case_contradictory_results_are_flagged
+    audit_conflict_test.go:40: expected conflictDetected=true for same-case contradictory results; got {"verificationId":"audit-02","caseId":"case-audit","anchorId":"web-01:0000000001","recomputedRoot":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","result":"MISMATCH","verifiedBy":"Org3MSP/lab-analyst","timestamp":"2026-11-30T08:00:02Z"}
+=== RUN   TestAuditConflictFlagging/MISSING_contradicts_a_previous_MATCH
+    audit_conflict_test.go:65: MISSING after a MATCH in the same case must be flagged; got {"verificationId":"audit-08","caseId":"case-audit","anchorId":"web-01:0000000001","recomputedRoot":"","result":"MISSING","verifiedBy":"Org3MSP/lab-analyst","timestamp":"2026-11-30T08:00:02Z"}
+=== RUN   TestAuditConflictFlagging/same_result_is_not_flagged
+    audit_conflict_test.go:86: matching reports should not be flagged; got {"verificationId":"audit-04","caseId":"case-audit","anchorId":"web-01:0000000001","recomputedRoot":"d3ed841c6fe37f4f95012f848db4b3e5e6688b1beb2edbbcad1181b5ee4f74d6","result":"MATCH","verifiedBy":"Org3MSP/lab-analyst","timestamp":"2026-11-30T08:00:02Z"}
+=== RUN   TestAuditConflictFlagging/different_cases_are_not_compared
+    audit_conflict_test.go:107: different investigation cases should not be flagged; got {"verificationId":"audit-06","caseId":"case-two","anchorId":"web-01:0000000001","recomputedRoot":"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff","result":"MISMATCH","verifiedBy":"Org3MSP/lab-analyst","timestamp":"2026-11-30T08:00:02Z"}
+--- FAIL: TestAuditConflictFlagging (0.00s)
+    --- FAIL: TestAuditConflictFlagging/same_case_contradictory_results_are_flagged (0.00s)
+    --- FAIL: TestAuditConflictFlagging/MISSING_contradicts_a_previous_MATCH (0.00s)
+    --- FAIL: TestAuditConflictFlagging/same_result_is_not_flagged (0.00s)
+    --- FAIL: TestAuditConflictFlagging/different_cases_are_not_compared (0.00s)
+FAIL
+FAIL	github.com/phantomtrace/chaincode/core/verification	0.003s
+FAIL

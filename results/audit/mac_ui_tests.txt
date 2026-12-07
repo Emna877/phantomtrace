@@ -1,0 +1,16 @@
+=== RUN   TestMerkleRootMatchesPythonCollector
+--- PASS: TestMerkleRootMatchesPythonCollector (0.00s)
+=== RUN   TestSplitEvents
+--- PASS: TestSplitEvents (0.00s)
+=== RUN   TestPageAndInfo
+--- PASS: TestPageAndInfo (0.01s)
+=== RUN   TestFullFlowThroughTheAPI
+--- PASS: TestFullFlowThroughTheAPI (0.01s)
+=== RUN   TestPastedKeyCannotBeAnchoredFromTheUI
+    server_test.go:184: GET /api/source?id=db-01&identity=User1%40org1: 400 access denied: Org1MSP/ cannot read source db-01
+--- FAIL: TestPastedKeyCannotBeAnchoredFromTheUI (0.00s)
+=== RUN   TestKeysPersistOnDisk
+--- PASS: TestKeysPersistOnDisk (0.00s)
+FAIL
+FAIL	github.com/phantomtrace/ui	0.789s
+FAIL

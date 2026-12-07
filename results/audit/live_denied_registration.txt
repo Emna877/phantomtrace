@@ -1,0 +1,2 @@
+Error: endorsement failure during invoke. response: status:500 message:"access denied: Org1MSP/collector"
+PASS: live_denied_registration

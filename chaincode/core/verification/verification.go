@@ -21,13 +21,16 @@ const (
 )
 
 type VerificationRecord struct {
-	VerificationID string    `json:"verificationId"`
-	CaseID         string    `json:"caseId"`
-	AnchorID       string    `json:"anchorId"`
-	RecomputedRoot string    `json:"recomputedRoot"`
-	Result         string    `json:"result"`
-	VerifiedBy     string    `json:"verifiedBy"`
-	Timestamp      time.Time `json:"timestamp"`
+	VerificationID string `json:"verificationId"`
+	CaseID         string `json:"caseId"`
+	AnchorID       string `json:"anchorId"`
+	RecomputedRoot string `json:"recomputedRoot"`
+	Result         string `json:"result"`
+	// ConflictDetected flags a disagreement with an existing result for the
+	// same anchor and investigation case. Both records remain append-only.
+	ConflictDetected bool      `json:"conflictDetected"`
+	VerifiedBy       string    `json:"verifiedBy"`
+	Timestamp        time.Time `json:"timestamp"`
 }
 
 func verifKey(anchorID, vid string) string { return "VER_" + anchorID + "|" + vid }
@@ -66,19 +69,38 @@ func RecordVerification(c core.Ctx, verificationID, caseID, anchorID, recomputed
 	} else {
 		recomputedRoot = ""
 	}
+	// Audit finding PT-AUD-01: the original code silently stored conflicting
+	// verification outcomes. Use a deterministic ledger range read to detect
+	// disagreement within this anchor and case; never overwrite or suppress
+	// independent forensic evidence.
+	previous, err := c.L.GetStateByRange(verifKey(anchorID, ""), "VER_"+anchorID+"}")
+	if err != nil {
+		return nil, err
+	}
+	conflict := false
+	for _, kv := range previous {
+		var earlier VerificationRecord
+		if err := json.Unmarshal(kv.Value, &earlier); err != nil {
+			return nil, fmt.Errorf("corrupt verification %s: %w", kv.Key, err)
+		}
+		if earlier.CaseID == caseID && earlier.Result != result {
+			conflict = true
+			break
+		}
+	}
 	ts, err := core.CheckTime(c)
 	if err != nil {
 		return nil, err
 	}
 	v := &VerificationRecord{
 		VerificationID: verificationID, CaseID: caseID, AnchorID: anchorID,
-		RecomputedRoot: recomputedRoot, Result: result,
+		RecomputedRoot: recomputedRoot, Result: result, ConflictDetected: conflict,
 		VerifiedBy: c.ID.MSPID() + "/" + c.ID.ID(), Timestamp: ts,
 	}
 	if err := core.PutJSON(c.L, verifKey(anchorID, verificationID), v); err != nil {
 		return nil, err
 	}
-	ev, _ := json.Marshal(map[string]string{"anchorId": anchorID, "result": result})
+	ev, _ := json.Marshal(map[string]any{"anchorId": anchorID, "result": result, "conflictDetected": conflict})
 	return v, c.L.SetEvent("VerificationRecorded", ev)
 }
 

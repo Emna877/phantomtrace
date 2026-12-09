@@ -5,8 +5,13 @@ Blockchain-based log integrity anchoring on Hyperledger Fabric (IT 440 Blockchai
 ![An investigator re-verifies an anchored batch after one log line was edited: the chaincode recomputes the Merkle root and records a MISMATCH](docs/images/console-tamper-detected.png)
 
 *The web console in demo mode: one log line of an anchored batch was edited, and
-the Merkle root no longer matches the one on the ledger. Try it without Fabric:
-`cd ui && go run . -demo`, then open http://127.0.0.1:8080.*
+the Merkle root no longer matches the one on the ledger.*
+
+**[▶ Try it in your browser](https://emna877.github.io/phantomtrace/)**: nothing to
+install. The console, the demo ledger and the chaincode rules are compiled to
+WebAssembly and run in the page. Register a source, anchor a few batches, tamper
+with a line and verify. The ledger resets when the page reloads. To run the same
+demo locally: `cd ui && go run . -demo`, then open http://127.0.0.1:8080.
 
 ## Layout
 
@@ -36,11 +41,15 @@ scripts/                   run inside WSL/Linux, next to fabric-samples
   deploy.sh                test network + channel + Org3, chaincode on all three orgs
   register_identities.sh   CA users with a "role" attribute in their certificate
   as.sh                    switch the terminal to one identity; pt_query / pt_invoke
+  build_web_demo.sh        builds the browser demo (WebAssembly) into site/
 ui/                        web console (Go, Fabric Gateway), one page
   static/index.html        the page: identity dropdown, actions, chain view, terminal
   server.go                JSON API the page calls; computes roots and signs batches
   fabric.go                live backend: enrolled users, Gateway connections
   demo.go                  -demo backend: in-memory ledger running chaincode/core
+  wasm.go                  browser build: the server and demo ledger run in the page
+  web/wasm-loader.js       starts the WebAssembly module and routes the page's API calls to it
+.github/workflows/         builds the browser demo and publishes it on GitHub Pages
 SETUP.md                   what to do after scripts/deploy.sh, step by step
 ```
 
@@ -131,6 +140,11 @@ cd ui
 go run . -demo       # no Fabric needed: in-memory ledger running the chaincode rules
 go run .             # the test network deployed by scripts/deploy.sh
 ```
+
+The demo also builds as a static site that runs entirely in the browser:
+`./scripts/build_web_demo.sh` compiles the console to WebAssembly into `site/`
+(serve it with `python3 -m http.server -d site 8000`). The `web demo` GitHub
+Actions workflow publishes it on GitHub Pages on every push to `main`.
 
 Then open http://127.0.0.1:8080. Flags: `-addr`, `-tn` (or `FABRIC_TN`),
 `-channel`, `-chaincode`, `-keys`.

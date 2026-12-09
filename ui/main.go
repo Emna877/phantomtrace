@@ -1,3 +1,5 @@
+//go:build !js
+
 // Command ui serves a one-page web interface for the PhantomTrace chaincode.
 //
 //	go run . -demo     in-memory ledger running the chaincode rules, no Fabric
@@ -6,25 +8,18 @@
 //
 // It listens on 127.0.0.1 only: anyone who can open the page can act as
 // every enrolled user, so it is a local tool, not a public service.
+//
+// Built for js/wasm (wasm.go), the demo runs inside the page instead.
 package main
 
 import (
 	"flag"
 	"fmt"
-	"io/fs"
 	"log"
 	"net/http"
 	"os"
 	"path/filepath"
 )
-
-func mustSub(f fs.FS, dir string) fs.FS {
-	sub, err := fs.Sub(f, dir)
-	if err != nil {
-		panic(err)
-	}
-	return sub
-}
 
 func main() {
 	home, _ := os.UserHomeDir()

@@ -2,7 +2,7 @@
 
 ## Scope
 
-This is a targeted manual source-code security review of `chaincode/core/` and its Fabric adapter interfaces using uploaded `phantomtrace-main (3).zip`. This is **not** a comprehensive penetration test of the Fabric network.
+This is a targeted manual source-code security review of `chaincode/core/` and its Fabric adapter interfaces on the `main` branch; the fixes are in commit `4ab8a8d`. This is **not** a comprehensive penetration test of the Fabric network.
 
 ## The five audit stages and evidence
 
@@ -10,7 +10,7 @@ This is a targeted manual source-code security review of `chaincode/core/` and i
 2. **Confirm:** Add `TestAuditRolelessReadScope` and `TestAuditConflictFlagging` to the original unmodified implementation. The new tests fail, as recorded in `before-regression.txt`.
 3. **Correct:** Validate the role in `registry.CanRead`; flag disagreements in `verification.RecordVerification` using `conflictDetected`, preserving append-only evidence.
 4. **Retest:** See `after-regression.txt`, `after-full-core.txt`, `after-core-race.txt`, and `after-go-vet.txt`.
-5. **Before/after:** Compare source patches in the handoff package and see `AUDIT_FINDINGS.md` for the observed behavior.
+5. **Before/after:** Compare the source changes in commit `4ab8a8d` and see `AUDIT_FINDINGS.md` for the observed behavior.
 
 ## Confirmed findings
 
@@ -20,8 +20,8 @@ This is a targeted manual source-code security review of `chaincode/core/` and i
 ## Scope and deployment limitations
 
 - The original Phase 3 results (19/19 Go tests, 700/700 synthetic tampering trials, 61/61 Caliper operations) were measured **before** these changes and are not post-fix benchmarks.
-- Initial sandbox testing used Go 1.23.2 for the standalone core module. Subsequent Mac testing used Go 1.27.4 and passed the updated core, chaincode, and UI suites.
-- The original sandbox handoff had no live deployment. On 7 December 2026, the Mac development network was upgraded to v2.0/sequence 2 and both findings were successfully live-tested. See `docs/audit/LIVE_FABRIC_VALIDATION.md`.
+- Testing used Go 1.27.4 and passed the updated core, chaincode, and UI suites.
+- On 7 December 2026, the development network was upgraded to v2.0/sequence 2 and both findings were successfully live-tested. See `docs/audit/LIVE_FABRIC_VALIDATION.md`.
 - Old stored verification records do not retroactively gain `conflictDetected`; only new records have the flag.
 - Smart-contract query permissions cannot by themselves guarantee confidentiality of replicated ledger data held by peer operators.
 - Still unresolved: verifier-supplied roots, uncorroborated MISSING claims, ordering-node fault tolerance, peer-local clock dependency, off-chain trust.

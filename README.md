@@ -2,6 +2,12 @@
 
 Blockchain-based log integrity anchoring on Hyperledger Fabric (IT 440 Blockchain Management).
 
+![An investigator re-verifies an anchored batch after one log line was edited: the chaincode recomputes the Merkle root and records a MISMATCH](docs/images/console-tamper-detected.png)
+
+*The web console in demo mode: one log line of an anchored batch was edited, and
+the Merkle root no longer matches the one on the ledger. Try it without Fabric:
+`cd ui && go run . -demo`, then open http://127.0.0.1:8080.*
+
 ## Layout
 
 ```
@@ -101,7 +107,7 @@ After the targeted smart-contract audit (PT-AUD-02), the chaincode checks the
 application role **for reads as well as writes**: role-less and unrecognized-role
 identities are denied source, anchor and verification queries. Authorized roles
 still follow the source/organization read scope. The audit evidence is in
-`results/audit/`, and the patches are provided separately.
+`results/audit/`.
 
 `as.sh` sets the peer CLI to one user and defines `pt_query` and `pt_invoke`;
 `pt_invoke` collects endorsements from Org1 and Org2 (two of three, as the
@@ -117,6 +123,8 @@ then register a source, view it, anchor a batch of log lines, walk the chain of
 anchors, or verify a batch (with buttons that tamper with the stored lines to show
 a MISMATCH). A terminal pane prints the `pt_query` / `pt_invoke` command matching
 every call.
+
+![The chain of anchors seen by an Org3 auditor: each batch stores its Merkle root and the previous one, with the verification results recorded for it](docs/images/console-chain.png)
 
 ```bash
 cd ui

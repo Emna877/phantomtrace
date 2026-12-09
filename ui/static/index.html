@@ -455,8 +455,10 @@ function renderWho(el) {
   const roles = el.dataset.roles, msps = el.dataset.msps;
   let txt, ok;
   if (el.dataset.read) {
-    txt = "# allowed: any user · Org1MSP reads only its own sources; Org2MSP and Org3MSP read all";
-    ok = true;
+    // mirrors registry.CanRead: Org2MSP and Org3MSP read all sources, any other MSP only its own
+    const readers = { Org2MSP: ["investigator", "orgadmin"], Org3MSP: ["investigator", "orgadmin", "auditor"] };
+    txt = "# allowed: collector or orgadmin of the owning org · investigator or orgadmin in Org2MSP · investigator, orgadmin or auditor in Org3MSP";
+    ok = (readers[me.msp] || ["collector", "orgadmin"]).includes(me.role);
   } else {
     txt = `# allowed: role=${roles} in ${msps.split(",").join(" or ")}`;
     ok = roles.split(",").includes(me.role) && msps.split(",").includes(me.msp);

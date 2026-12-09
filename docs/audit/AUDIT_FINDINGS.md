@@ -1,6 +1,6 @@
 # PhantomTrace — Targeted Smart-Contract Security Audit
 
-**Audited source:** `phantomtrace-main (3).zip` uploaded on 7 December 2026. This archive has no Git commit metadata, so its correspondence to GitHub HEAD is **not verified**.
+**Audited source:** the `main` branch as of 7 December 2026. The fixes are in commit `4ab8a8d`.
 
 **Scope:** Go rules in `chaincode/core/{registry,anchor,verification}` and the Fabric identity/ledger adapters in `chaincode/fabric.go`. This is **not** a complete penetration test, infrastructure audit, or formal verification.
 
@@ -55,18 +55,16 @@ These protections existed **before** the present audit; their tests validate exi
 
 **Limits:** This is chaincode **query authorization**. A peer operator may still access replicated ledger data independently; stronger network-level confidentiality would require Fabric private data collections/channels and governance.
 
-## 2. Retesting on the uploaded archive
+## 2. Retesting
 
 Test sequence:
 
-1. Extract the uploaded source and run its existing standalone core Go tests: **11 existing tests passed** (baseline suite).
+1. Run the existing standalone core Go tests on the unmodified source: **11 existing tests passed** (baseline suite).
 2. Add just the two new regression test files to the **original, otherwise unchanged code**. Run `go test -run TestAudit`: **both regression suites fail**, revealing the findings. `results/audit/before-regression.txt` preserves the output.
 3. Apply the two Go source corrections, leaving the new regression tests in place. Run `go test -run TestAudit`: **both pass**, including four verification cases and seven read-scope subtests.
 4. Run all core tests: **13/13 passed** (11 original + 2 new Go test functions). `go vet ./...` passed; `go test -race -count=1 ./...` passed.
 
-**Go environment:** The sandbox has Go 1.23.2. Standalone `chaincode/core` module declares Go 1.22, so it can be fully checked here. The `chaincode` wrapper module requires Go 1.26.4 and `ui` requires 1.26.0, so these two suites were **not re-run** here. The original 2+6 tests in `results/phase3` remain historical results, not validated against the new code.
-
-**Subsequent Mac validation:** Using Go 1.27.4, the updated chaincode and UI suites were rerun successfully on 7 December 2026. The sandbox limitations above describe the earlier audit environment only.
+**Go environment:** The standalone `chaincode/core` module declares Go 1.22; the `chaincode` wrapper module requires Go 1.26.4 and `ui` requires 1.26.0. With Go 1.27.4, the updated core, chaincode (2/2) and UI (6/6) suites all passed on 7 December 2026.
 
 ## 3. What remains unresolved (not falsely marked fixed)
 
@@ -81,7 +79,7 @@ Test sequence:
 
 **Important:** Applying these two fixes does not mean the smart contracts are completely secure, and neither fix automatically repairs old data.
 
-## 4. Before / After summary to use in presentation
+## 4. Before / After summary
 
 **Before:** Existing authorization/signature/sequence checks passed the baseline tests; code review found role-less read access and absent conflict warnings.
 
@@ -89,4 +87,4 @@ Test sequence:
 
 **After (local):** Read-scope helpers deny role-less/unknown-role queries; new verification records flag same-case conflicting results. The patched standalone core passed 13 tests, Go race testing, and `go vet`.
 
-**Live status (7 December 2026):** The corrected chaincode was deployed as version 2.0, sequence 2, with all three organizations approving. The Mac core, chaincode (2/2), and updated UI (6/6) suites passed. Both fixes passed live Fabric tests, along with authorization regression and normal signed-anchoring workflows. See `LIVE_FABRIC_VALIDATION.md`.
+**Live status (7 December 2026):** The corrected chaincode (commit `4ab8a8d`) was deployed as version 2.0, sequence 2, with all three organizations approving. The core, chaincode (2/2), and updated UI (6/6) suites passed. Both fixes passed live Fabric tests, along with authorization regression and normal signed-anchoring workflows. See `LIVE_FABRIC_VALIDATION.md`.

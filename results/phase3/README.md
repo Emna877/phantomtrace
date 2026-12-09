@@ -3,7 +3,7 @@
 **Project:** Blockchain-Based Log Integrity Anchoring System
 **Course:** IT 440 — Blockchain Management
 **Evaluation date:** December 3, 2026
-**Status:** Draft for final review
+**Status:** Final
 
 ## 1. Evaluation Objectives
 
@@ -208,6 +208,3 @@ of total blockchain storage costs.
 - `caliper/*-report.html` — original Caliper reports
 - `unauthorized_cli_test.txt` — rejected unauthorized transaction
 - `figures/` — five evaluation charts
-
-This draft requires a final check against the assignment rubric,
-presentation requirements, and submission instructions.

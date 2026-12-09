@@ -9,6 +9,7 @@ OUT=${1:-$ROOT/site}
 
 rm -rf "$OUT"
 mkdir -p "$OUT"
+OUT=$(cd "$OUT" && pwd) # absolute: the Go build below runs from ui/
 (cd "$ROOT/ui" && GOOS=js GOARCH=wasm go build -trimpath -ldflags="-s -w" -o "$OUT/phantomtrace.wasm" .)
 
 GOROOT=$(go env GOROOT)

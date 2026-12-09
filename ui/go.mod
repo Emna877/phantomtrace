@@ -3,6 +3,7 @@ module github.com/phantomtrace/ui
 go 1.26.0
 
 require (
+	github.com/cloudflare/circl v1.6.5
 	github.com/hyperledger/fabric-gateway v1.13.0
 	github.com/hyperledger/fabric-protos-go-apiv2 v0.3.7
 	github.com/phantomtrace/chaincode/core v0.0.0

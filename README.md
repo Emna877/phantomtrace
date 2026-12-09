@@ -23,20 +23,23 @@ chaincode/                     one Go chaincode holding three contracts
   verification_contract.go     Verification contract (Fabric adapter)
   fabric.go                    maps the Fabric stub and client identity onto core
   chaincode_test.go            end-to-end tests through the contractapi router
-  core/                        all contract rules, Go standard library only
+  core/                        all contract rules: Go standard library, plus CIRCL for ML-DSA
     core.go                    shared interfaces, constants, access and time checks
+    collectorkey.go            collector keys and signatures: ECDSA P-256, or hybrid with ML-DSA-65
     registry/                  log sources, collector keys, chain head
     anchor/                    AnchorBatch and anchor queries (uses registry)
     verification/              RecordVerification and queries (uses anchor)
     coretest/                  in-memory ledger and identities for the tests
     testdata/                  anchors signed by the Python collector
 clients/
-  phantomtrace_client.py   collector (RFC 6962 Merkle tree, ECDSA P-256 signing) and verifier
+  phantomtrace_client.py   collector (RFC 6962 Merkle tree, ECDSA P-256 + ML-DSA-65 signing) and verifier
   gen_vectors.py           writes chaincode/core/testdata/vectors.json
   evaluate.py              tamper-detection experiment (Phase 3)
+  bench_signatures.py      cost of the post-quantum signatures
 results/
   offchain_results.json    output of evaluate.py
   chaincode_tests.txt      output of go test
+  pqc/                     post-quantum signature benchmark
 scripts/                   run inside WSL/Linux, next to fabric-samples
   deploy.sh                test network + channel + Org3, chaincode on all three orgs
   register_identities.sh   CA users with a "role" attribute in their certificate
@@ -78,6 +81,37 @@ reaches the others' data only through their Go functions:
 Clients name the contract in the function: `Anchor:AnchorBatch`,
 `Verification:RecordVerification`. A call without a prefix goes to
 `SourceRegistry`, the default contract.
+
+## Post-quantum signatures
+
+Logs are evidence that may have to hold up for years. An ECDSA signature
+recorded today could be forged later by a quantum computer running Shor's
+algorithm, which would let an attacker anchor fake batches under a stolen
+identity. A collector can therefore use a **hybrid key**: its ECDSA P-256 key
+plus an **ML-DSA-65** key (FIPS 204, NIST's lattice-based signature
+standard), registered as one PEM with two blocks:
+
+```
+-----BEGIN PUBLIC KEY-----            ECDSA P-256, as before
+-----BEGIN ML-DSA-65 PUBLIC KEY-----  raw FIPS 204 public key (1952 bytes)
+```
+
+Each anchor of such a source is signed with both, `<ecdsa hex>.<ml-dsa hex>`,
+and `AnchorBatch` accepts it only if **both** verify. A forger has to break
+ECDSA and ML-DSA, so the anchors stay secure if either one holds. ML-DSA
+signs with the context string `phantomtrace/anchor/v1`, which keeps the key
+from being used to sign anything else. The scheme is bound to the registered key: a hybrid
+source rejects an ECDSA-only signature (no downgrade), and sources with
+ECDSA-only keys work as before. Key rotation works the same for both kinds.
+
+The chaincode verifies with Cloudflare's CIRCL library, because the peers
+build it with Go 1.26 and `crypto/mldsa` arrived in Go 1.27. The tests check
+that three independent implementations agree: Python `cryptography`
+(OpenSSL) signs the test vectors, CIRCL verifies them, and Go 1.27's
+standard library cross-checks CIRCL. The cost is under 1 ms to sign and
+about 0.2 ms more to verify per batch, plus about 6.6 KB more per anchor on
+the ledger ([results/pqc/](results/pqc/README.md)). In the web console,
+"post-quantum collector key" is ticked by default when registering a source.
 
 ## Deploy on the Fabric test network
 

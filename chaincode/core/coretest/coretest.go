@@ -78,6 +78,9 @@ type Vectors struct {
 	PublicKeyPem  string           `json:"publicKeyPem"`
 	RotatedKeyPem string           `json:"rotatedKeyPem"`
 	Anchors       []map[string]any `json:"anchors"`
+	// source pq-01: hybrid ECDSA P-256 + ML-DSA-65 key and anchors
+	HybridKeyPem  string           `json:"hybridKeyPem"`
+	HybridAnchors []map[string]any `json:"hybridAnchors"`
 }
 
 // LoadVectors reads core/testdata/vectors.json; tests run from a

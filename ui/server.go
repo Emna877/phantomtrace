@@ -1,9 +1,7 @@
 package main
 
 import (
-	"crypto/ecdsa"
 	"crypto/rand"
-	"crypto/sha256"
 	"embed"
 	"encoding/hex"
 	"encoding/json"
@@ -138,7 +136,10 @@ func (s *server) info(r *http.Request, rep *reply) (any, error) {
 }
 
 func (s *server) register(r *http.Request, rep *reply) (any, error) {
-	var in struct{ Identity, SourceID, Hostname, PublicKeyPem string }
+	var in struct {
+		Identity, SourceID, Hostname, PublicKeyPem string
+		Hybrid                                     bool // UI-created key: add ML-DSA-65 (post-quantum)
+	}
 	if err := decode(r, &in); err != nil {
 		return nil, err
 	}
@@ -146,7 +147,7 @@ func (s *server) register(r *http.Request, rep *reply) (any, error) {
 	uiKey := in.PublicKeyPem == ""
 	if uiKey {
 		var err error
-		if in.PublicKeyPem, err = s.keys.PublicPEM(in.SourceID); err != nil {
+		if in.PublicKeyPem, err = s.keys.PublicPEM(in.SourceID, in.Hybrid); err != nil {
 			return nil, err
 		}
 	}
@@ -191,15 +192,14 @@ func (s *server) anchorBatch(r *http.Request, rep *reply) (any, error) {
 	batch, first := src.LastBatchNumber+1, src.LastEvent+1
 	last := first + uint64(len(events)) - 1
 	collectedAt := time.Now().UTC().Format(time.RFC3339)
-	digest := sha256.Sum256(anchor.SigningMessage(in.SourceID, batch, first, last, root, src.LastRoot, collectedAt))
-	sig, err := ecdsa.SignASN1(rand.Reader, key, digest[:])
+	sig, err := key.Sign(anchor.SigningMessage(in.SourceID, batch, first, last, root, src.LastRoot, collectedAt))
 	if err != nil {
 		return nil, err
 	}
 	var a anchor.Anchor
 	if err := s.call(rep, true, in.Identity, "Anchor:AnchorBatch", &a,
 		in.SourceID, strconv.FormatUint(batch, 10), strconv.FormatUint(first, 10), strconv.FormatUint(last, 10),
-		root, src.LastRoot, collectedAt, hex.EncodeToString(sig)); err != nil {
+		root, src.LastRoot, collectedAt, sig); err != nil {
 		return nil, err
 	}
 	return a, nil

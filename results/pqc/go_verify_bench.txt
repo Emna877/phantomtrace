@@ -1,0 +1,16 @@
+goos: windows
+goarch: amd64
+pkg: github.com/phantomtrace/chaincode/core
+cpu: 13th Gen Intel(R) Core(TM) i9-13900H
+BenchmarkVerifyECDSA-20     	   10216	     98454 ns/op	     624 B/op	      10 allocs/op
+BenchmarkVerifyECDSA-20     	   10000	    105213 ns/op	     624 B/op	      10 allocs/op
+BenchmarkVerifyECDSA-20     	   10000	    253886 ns/op	     624 B/op	      10 allocs/op
+BenchmarkVerifyECDSA-20     	    3706	    289951 ns/op	     624 B/op	      10 allocs/op
+BenchmarkVerifyECDSA-20     	    4191	    316390 ns/op	     624 B/op	      10 allocs/op
+BenchmarkVerifyHybrid-20    	    2791	    544824 ns/op	    4554 B/op	      15 allocs/op
+BenchmarkVerifyHybrid-20    	    2977	    484281 ns/op	    4554 B/op	      15 allocs/op
+BenchmarkVerifyHybrid-20    	    3762	    383213 ns/op	    4554 B/op	      15 allocs/op
+BenchmarkVerifyHybrid-20    	    3795	    442035 ns/op	    4554 B/op	      15 allocs/op
+BenchmarkVerifyHybrid-20    	    3294	    433386 ns/op	    4554 B/op	      15 allocs/op
+PASS
+ok  	github.com/phantomtrace/chaincode/core	16.652s

@@ -1,0 +1,59 @@
+{
+  "environment": {
+    "python": "3.10.11",
+    "cryptography": "50.0.2",
+    "machine": "AMD64",
+    "system": "Windows",
+    "runs": 300
+  },
+  "classic": {
+    "scheme": "ECDSA-P256",
+    "keygen": {
+      "median_ms": 0.0408,
+      "p95_ms": 0.0891
+    },
+    "sign": {
+      "median_ms": 0.0686,
+      "p95_ms": 0.1264
+    },
+    "verify_python": {
+      "median_ms": 0.1886,
+      "p95_ms": 0.3461
+    },
+    "merkle_root_1000_events": {
+      "median_ms": 2.2951,
+      "p95_ms": 3.5719
+    },
+    "public_key_pem_bytes": 178,
+    "signature_arg_bytes": 144,
+    "anchor_record_bytes": 632
+  },
+  "hybrid": {
+    "scheme": "ECDSA-P256+ML-DSA-65",
+    "keygen": {
+      "median_ms": 0.5236,
+      "p95_ms": 0.8249
+    },
+    "sign": {
+      "median_ms": 0.9173,
+      "p95_ms": 3.0758
+    },
+    "verify_python": {
+      "median_ms": 0.3172,
+      "p95_ms": 0.7583
+    },
+    "merkle_root_1000_events": {
+      "median_ms": 2.2786,
+      "p95_ms": 3.5227
+    },
+    "public_key_pem_bytes": 2895,
+    "signature_arg_bytes": 6759,
+    "anchor_record_bytes": 7251
+  },
+  "overhead": {
+    "sign_ms": 0.8487,
+    "signature_arg_bytes": 6615,
+    "anchor_record_bytes": 6619,
+    "public_key_pem_bytes": 2717
+  }
+}

@@ -6,16 +6,14 @@
 //	anchor        Anchor contract        (signed Merkle roots); uses registry
 //	verification  Verification contract  (investigator checks); uses anchor
 //
-// Everything depends only on the Go standard library so it can be unit
+// Everything depends only on the Go standard library, plus CIRCL for the
+// post-quantum ML-DSA signatures (collectorkey.go), so it can be unit
 // tested without a Fabric network. The Fabric adapter in .. maps the
 // Fabric transaction context onto the Ledger and Identity interfaces below.
 package core
 
 import (
-	"crypto/ecdsa"
-	"crypto/x509"
 	"encoding/json"
-	"encoding/pem"
 	"errors"
 	"fmt"
 	"regexp"
@@ -113,22 +111,6 @@ func Require(id Identity, msps []string, roles []string) error {
 		return fmt.Errorf("%w: %s/%s", ErrDenied, id.MSPID(), id.Role())
 	}
 	return nil
-}
-
-func ParsePublicKey(p string) (*ecdsa.PublicKey, error) {
-	block, _ := pem.Decode([]byte(p))
-	if block == nil {
-		return nil, errors.New("collector key is not PEM")
-	}
-	k, err := x509.ParsePKIXPublicKey(block.Bytes)
-	if err != nil {
-		return nil, err
-	}
-	ek, ok := k.(*ecdsa.PublicKey)
-	if !ok || ek.Curve.Params().Name != "P-256" {
-		return nil, errors.New("collector key must be ECDSA P-256")
-	}
-	return ek, nil
 }
 
 func GetJSON(l Ledger, key string, v any) (bool, error) {

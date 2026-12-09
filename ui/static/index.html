@@ -247,8 +247,9 @@ footer small { color: var(--dim); }
         <div><label for="r-src">source id</label><input type="text" id="r-src" class="src" value="web-01"></div>
         <div><label for="r-host">hostname</label><input type="text" id="r-host" value="web-01.corp.local"></div>
       </div>
+      <label class="check"><input type="checkbox" id="r-pq" checked> post-quantum collector key: ECDSA P-256 + ML-DSA-65 (FIPS 204)</label>
       <details><summary>use the collector's own public key (optional)</summary>
-        <label for="r-key">collector public key, ECDSA P-256 PEM</label>
+        <label for="r-key">collector public key: ECDSA P-256 PEM, optionally followed by an ML-DSA-65 PUBLIC KEY block</label>
         <textarea id="r-key" placeholder="-----BEGIN PUBLIC KEY-----&#10;…&#10;-----END PUBLIC KEY-----" style="min-height:110px"></textarea>
         <div class="hint">Leave empty and this console creates the collector key and keeps it, so you can anchor
           from here. A source registered with a pasted key must be anchored by its own collector.</div>
@@ -485,7 +486,7 @@ const hexs = (h) => (h ? h.slice(0, 10) + "…" + h.slice(-6) : "—");
 
 const run = {
   async register() {
-    const d = await api("POST", "/api/register", { identity: me.name, sourceId: $("#r-src").value.trim(), hostname: $("#r-host").value.trim(), publicKeyPem: $("#r-key").value.trim() });
+    const d = await api("POST", "/api/register", { identity: me.name, sourceId: $("#r-src").value.trim(), hostname: $("#r-host").value.trim(), publicKeyPem: $("#r-key").value.trim(), hybrid: $("#r-pq").checked });
     out(`<div class="verdict MATCH"><div class="big">✔ SOURCE REGISTERED</div><p>${esc(d.source.sourceId)} is ACTIVE.
       ${d.uiKey ? "This console holds its collector key: switch to <b>collector@org1</b> and anchor a batch." : "Anchor it from the collector that owns the pasted key."}</p></div>${sourceHTML(d.source)}`);
   },
@@ -500,7 +501,7 @@ const run = {
     note(`log store: kept ${a.lastEvent - a.firstEvent + 1} lines of ${a.anchorId} off-chain`);
     $("#v-anchor").value = a.anchorId;
     out(`<div class="verdict MATCH"><div class="big">✔ BATCH #${a.batchNumber} ANCHORED</div><p>events ${a.firstEvent}–${a.lastEvent} · root ${esc(hexs(a.merkleRoot))} · linked to ${esc(hexs(a.previousRoot))}</p></div>
-      <dl class="kv">${kv("anchor id", a.anchorId)}${kv("merkle root", a.merkleRoot)}${kv("previous root", a.previousRoot)}${kv("collected at", a.collectedAt)}${kv("committed at", fmtTime(a.timestamp))}${kv("transaction", a.txId)}${kv("signature", short(a.collectorSignature))}</dl>`);
+      <dl class="kv">${kv("anchor id", a.anchorId)}${kv("merkle root", a.merkleRoot)}${kv("previous root", a.previousRoot)}${kv("collected at", a.collectedAt)}${kv("committed at", fmtTime(a.timestamp))}${kv("transaction", a.txId)}${kv("signature scheme", sigScheme(a.collectorSignature))}${kv("signature", short(a.collectorSignature))}</dl>`);
   },
   async anchors() {
     const src = $("#c-src").value.trim();
@@ -541,9 +542,13 @@ const run = {
 };
 const enc = encodeURIComponent;
 const kv = (k, v) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`;
+// hybrid keys carry an ML-DSA-65 block, hybrid signatures an ML-DSA half after a "."
+const PQ = "ECDSA P-256 + ML-DSA-65 (post-quantum)";
+const keyScheme = (pem) => (pem || "").includes("ML-DSA-65 PUBLIC KEY") ? PQ : "ECDSA P-256";
+const sigScheme = (sig) => (sig || "").includes(".") ? PQ : "ECDSA P-256";
 function sourceHTML(s) {
   return `<dl class="kv">${kv("source id", s.sourceId)}<dt>status</dt><dd class="st ${esc(s.status)}">${esc(s.status)}</dd>
-    ${kv("owner", s.ownerOrg)}${kv("hostname", s.hostname)}${kv("registered", fmtTime(s.registeredAt))}
+    ${kv("owner", s.ownerOrg)}${kv("hostname", s.hostname)}${kv("collector key", keyScheme(s.collectorPublicKey))}${kv("registered", fmtTime(s.registeredAt))}
     <dt>chain head</dt><dd>batch ${s.lastBatchNumber} · event ${s.lastEvent}</dd>${kv("last root", s.lastRoot)}${kv("last anchored", fmtTime(s.lastAnchoredAt))}
     ${s.pendingKey ? `<dt>pending key</dt><dd class="dim">rotation proposed, waiting for approval</dd>` : ""}</dl>`;
 }
@@ -552,7 +557,7 @@ async function selectBlock(i) {
   $$(".blk[data-i]").forEach((b) => b.classList.toggle("sel", +b.dataset.i === i));
   $("#v-anchor").value = a.anchorId;
   const det = $("#detail");
-  det.innerHTML = `<dl class="kv" style="margin-top:10px">${kv("anchor id", a.anchorId)}${kv("merkle root", a.merkleRoot)}${kv("submitted by", a.submittedBy)}${kv("transaction", a.txId)}</dl><div id="vlist" class="hint">loading verifications…</div>
+  det.innerHTML = `<dl class="kv" style="margin-top:10px">${kv("anchor id", a.anchorId)}${kv("merkle root", a.merkleRoot)}${kv("submitted by", a.submittedBy)}${kv("signature", sigScheme(a.collectorSignature))}${kv("transaction", a.txId)}</dl><div id="vlist" class="hint">loading verifications…</div>
     <button class="btn" style="margin-top:12px" id="toVerify">verify this batch ▸</button>`;
   $("#toVerify").onclick = () => { show("verify"); loadFromStore(); };
   try {

@@ -12,6 +12,12 @@ Event bytes: one log line, UTF-8, without the trailing newline.
 Signature: ECDSA P-256 over SHA-256 of
   "sourceId|batchNumber|firstEvent|lastEvent|merkleRoot|previousRoot|collectedAt"
 DER-encoded, hex. The chaincode (anchor.SigningMessage) checks the same string.
+
+Hybrid (post-quantum) collectors also sign that message with ML-DSA-65
+(FIPS 204, context "phantomtrace/anchor/v1"); the signature is
+"<ecdsa hex>.<ml-dsa hex>" and the public key PEM carries a second
+"ML-DSA-65 PUBLIC KEY" block with the raw key. The chaincode requires both
+halves to verify (core/collectorkey.go).
 """
 from __future__ import annotations
 
@@ -20,11 +26,16 @@ import json
 from dataclasses import dataclass, asdict
 from datetime import datetime, timezone
 
+import base64
+import textwrap
+
 from cryptography.hazmat.primitives import hashes, serialization
-from cryptography.hazmat.primitives.asymmetric import ec
+from cryptography.hazmat.primitives.asymmetric import ec, mldsa
 
 GENESIS_ROOT = "0" * 64
 MAX_BATCH_EVENTS = 1000
+MLDSA_PEM_TYPE = "ML-DSA-65 PUBLIC KEY"
+MLDSA_CONTEXT = b"phantomtrace/anchor/v1"
 
 
 # ---------------- Merkle tree (RFC 6962) ----------------
@@ -112,18 +123,34 @@ class AnchorRequest:
 
 
 class Collector:
-    """Builds batches from a stream of log lines and produces signed anchors."""
+    """Builds batches from a stream of log lines and produces signed anchors.
 
-    def __init__(self, source_id: str, key: ec.EllipticCurvePrivateKey | None = None):
+    hybrid=True adds an ML-DSA-65 key next to the ECDSA one, so every anchor
+    also carries a post-quantum signature.
+    """
+
+    def __init__(self, source_id: str, key: ec.EllipticCurvePrivateKey | None = None,
+                 hybrid: bool = True, pq_key: mldsa.MLDSA65PrivateKey | None = None):
         self.source_id = source_id
         self.key = key or ec.generate_private_key(ec.SECP256R1())
+        self.pq_key = (pq_key or mldsa.MLDSA65PrivateKey.generate()) if hybrid else None
         self.batch_number = 0
         self.last_event = 0
         self.last_root = GENESIS_ROOT
 
     def public_key_pem(self) -> str:
-        return self.key.public_key().public_bytes(
+        pem = self.key.public_key().public_bytes(
             serialization.Encoding.PEM, serialization.PublicFormat.SubjectPublicKeyInfo).decode()
+        if self.pq_key is None:
+            return pem
+        b64 = "\n".join(textwrap.wrap(base64.b64encode(self.pq_key.public_key().public_bytes_raw()).decode(), 64))
+        return pem + f"-----BEGIN {MLDSA_PEM_TYPE}-----\n{b64}\n-----END {MLDSA_PEM_TYPE}-----\n"
+
+    def sign(self, msg: bytes) -> str:
+        sig = self.key.sign(msg, ec.ECDSA(hashes.SHA256())).hex()
+        if self.pq_key is not None:
+            sig += "." + self.pq_key.sign(msg, MLDSA_CONTEXT).hex()
+        return sig
 
     def close_batch(self, events: list[bytes], collected_at: str | None = None) -> AnchorRequest:
         if not 1 <= len(events) <= MAX_BATCH_EVENTS:
@@ -133,7 +160,7 @@ class Collector:
         batch = self.batch_number + 1
         first, last = self.last_event + 1, self.last_event + len(events)
         msg = signing_message(self.source_id, batch, first, last, root, self.last_root, collected_at)
-        sig = self.key.sign(msg, ec.ECDSA(hashes.SHA256())).hex()
+        sig = self.sign(msg)
         req = AnchorRequest(self.source_id, batch, first, last, root, self.last_root, collected_at, sig)
         self.batch_number, self.last_event, self.last_root = batch, last, root
         return req

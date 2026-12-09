@@ -5,9 +5,6 @@
 package anchor
 
 import (
-	"crypto/ecdsa"
-	"crypto/sha256"
-	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -49,7 +46,8 @@ func SigningMessage(sourceID string, batch, first, last uint64, root, prev, coll
 //   - the caller is the owner's collector identity and the source is ACTIVE;
 //   - batchNumber = last + 1, firstEvent = lastEvent + 1, previousRoot = last root
 //     (no gap, no fork, no reordering of anchors);
-//   - the collector signature verifies with the registered key;
+//   - the collector signature verifies with the registered key: ECDSA P-256,
+//     or ECDSA P-256 and ML-DSA-65 for a hybrid key (core.CollectorKey);
 //   - the proposal time is within 30 s of the endorser clock and not earlier
 //     than the previous anchor.
 func AnchorBatch(c core.Ctx, sourceID string, batch, first, last uint64, root, prev, collectedAt, sigHex string) (*Anchor, error) {
@@ -93,13 +91,8 @@ func AnchorBatch(c core.Ctx, sourceID string, batch, first, last uint64, root, p
 	if err != nil {
 		return nil, err
 	}
-	sig, err := hex.DecodeString(sigHex)
-	if err != nil {
-		return nil, errors.New("signature is not hex")
-	}
-	digest := sha256.Sum256(SigningMessage(sourceID, batch, first, last, root, prev, collectedAt))
-	if !ecdsa.VerifyASN1(pub, digest[:], sig) {
-		return nil, errors.New("collector signature is invalid")
+	if err := pub.Verify(SigningMessage(sourceID, batch, first, last, root, prev, collectedAt), sigHex); err != nil {
+		return nil, err
 	}
 
 	a := &Anchor{

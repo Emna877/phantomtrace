@@ -44,7 +44,7 @@ def make_event(i: int) -> bytes:
 
 
 # ---------------- build and anchor ----------------
-collector = Collector("web-01")
+collector = Collector("web-01", hybrid=False)  # Phase 3 measured ECDSA-only collectors
 store, anchors, collect_ms = {}, [], []
 ev = 0
 for b in range(1, N_BATCHES + 1):
